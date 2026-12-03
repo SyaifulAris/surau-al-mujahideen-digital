@@ -1,0 +1,336 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', serif;
+
+  --color-brand-50: #e9f5f0;
+  --color-brand-100: #cfe9df;
+  --color-brand-200: #a2d4c1;
+  --color-brand-300: #69b799;
+  --color-brand-400: #359873;
+  --color-brand-500: #1d7a5b;
+  --color-brand-600: #145a46;
+  --color-brand-700: #104a3a;
+  --color-brand-800: #0c382c;
+  --color-brand-900: #07251d;
+
+  --color-navy-50: #eef3f8;
+  --color-navy-100: #dbe5ef;
+  --color-navy-200: #b6c9dd;
+  --color-navy-300: #8aa6c4;
+  --color-navy-400: #4d6f93;
+  --color-navy-500: #2a4a6b;
+  --color-navy-600: #142c44;
+  --color-navy-700: #102438;
+  --color-navy-800: #0e1e30;
+  --color-navy-900: #08131f;
+
+  --color-gold-50: #fcf7e6;
+  --color-gold-100: #f7ecc6;
+  --color-gold-200: #efd98c;
+  --color-gold-300: #e5c45a;
+  --color-gold-400: #dbb544;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #b28f22;
+  --color-gold-700: #8a6d18;
+
+  --color-ivory: #faf8f2;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-float-slow: float 9s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-fade-up: fadeUp 0.5s ease-out both;
+  --animate-wiggle: wiggle 0.5s ease-in-out;
+  --animate-shine: shine 3.5s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.5deg);
+  }
+}
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fadeUp {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-6deg);
+  }
+  75% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes shine {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  60%,
+  100% {
+    transform: translateX(220%) skewX(-20deg);
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-ivory text-navy-700 font-sans antialiased dark:bg-navy-900 dark:text-navy-50;
+    min-height: 100dvh;
+    overscroll-behavior-y: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-gold-500);
+    outline-offset: 2px;
+    border-radius: 0.75rem;
+  }
+  button {
+    cursor: pointer;
+  }
+  ::selection {
+    background: var(--color-gold-200);
+    color: var(--color-navy-800);
+  }
+}
+
+@layer components {
+  /* Latar corak geometri Islam (bintang lapan) yang sangat halus */
+  .pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23145A46' stroke-opacity='0.07' stroke-width='1.2'%3E%3Cpath d='M32 6l7.6 18.4L58 32l-18.4 7.6L32 58l-7.6-18.4L6 32l18.4-7.6z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+  .dark .pattern-bg {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-opacity='0.06' stroke-width='1.2'%3E%3Cpath d='M32 6l7.6 18.4L58 32l-18.4 7.6L32 58l-7.6-18.4L6 32l18.4-7.6z'/%3E%3Crect x='17' y='17' width='30' height='30' transform='rotate(45 32 32)'/%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Kad "clay" 3D yang lembut */
+  .clay {
+    @apply rounded-[1.75rem] bg-white dark:bg-navy-700;
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.9),
+      inset 0 -5px 0 rgba(20, 44, 68, 0.05),
+      0 18px 36px -18px rgba(20, 44, 68, 0.35),
+      0 4px 10px -6px rgba(20, 90, 70, 0.2);
+  }
+  .dark .clay {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.07),
+      inset 0 -5px 0 rgba(0, 0, 0, 0.18),
+      0 18px 36px -18px rgba(0, 0, 0, 0.7);
+  }
+  .clay-inset {
+    @apply rounded-2xl bg-ivory dark:bg-navy-800;
+    box-shadow:
+      inset 0 3px 6px rgba(20, 44, 68, 0.08),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.8);
+  }
+  .dark .clay-inset {
+    box-shadow:
+      inset 0 3px 8px rgba(0, 0, 0, 0.35),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  /* Butang 3D */
+  .btn3d {
+    --b: var(--color-brand-600);
+    --bs: var(--color-brand-800);
+    --bt: #fff;
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl px-5 py-3 text-base font-bold transition-[transform,box-shadow] duration-100 select-none disabled:opacity-50 disabled:cursor-not-allowed;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--b) 82%, white) 0%, var(--b) 55%);
+    color: var(--bt);
+    box-shadow:
+      0 5px 0 var(--bs),
+      0 12px 20px -10px color-mix(in srgb, var(--bs) 80%, transparent),
+      inset 0 2px 0 rgba(255, 255, 255, 0.35);
+  }
+  .btn3d:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow:
+      0 1px 0 var(--bs),
+      0 4px 8px -6px var(--bs),
+      inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  }
+  .btn3d.gold {
+    --b: var(--color-gold-500);
+    --bs: var(--color-gold-700);
+    --bt: var(--color-navy-800);
+  }
+  .btn3d.navy {
+    --b: var(--color-navy-500);
+    --bs: var(--color-navy-800);
+  }
+  .btn3d.ghost {
+    --b: #ffffff;
+    --bs: #d9dfe6;
+    --bt: var(--color-navy-600);
+  }
+  .dark .btn3d.ghost {
+    --b: var(--color-navy-600);
+    --bs: var(--color-navy-900);
+    --bt: #fff;
+  }
+  .btn3d.red {
+    --b: #e05656;
+    --bs: #9f2b2b;
+  }
+  .btn3d.sm {
+    @apply min-h-10 rounded-xl px-3.5 py-2 text-sm;
+  }
+
+  /* Ikon 3D (squircle bergradien dengan sorotan) */
+  .icon3d {
+    --c1: #6ee7b7;
+    --c2: #145a46;
+    @apply relative grid place-items-center rounded-[1.35rem] text-white;
+    background:
+      radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.6), transparent 42%),
+      linear-gradient(150deg, var(--c1), var(--c2));
+    box-shadow:
+      inset 0 -6px 0 rgba(0, 0, 0, 0.16),
+      inset 0 3px 0 rgba(255, 255, 255, 0.35),
+      0 12px 18px -10px var(--c2);
+  }
+  .icon3d > svg {
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.18));
+  }
+
+  .tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  @media (hover: hover) {
+    .tilt:hover {
+      transform: perspective(700px) rotateX(5deg) rotateY(-5deg) translateY(-4px);
+    }
+  }
+  .press {
+    transition: transform 0.12s ease;
+  }
+  .press:active {
+    transform: scale(0.96);
+  }
+
+  .arabic {
+    font-family: var(--font-arabic);
+    direction: rtl;
+    unicode-bidi: isolate;
+    line-height: 2.25;
+    padding-block: 0.25em;
+    word-spacing: 0.08em;
+    overflow-wrap: break-word;
+    text-align: right;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border-2 border-navy-100 bg-white px-4 py-3 text-base text-navy-700 outline-none transition placeholder:text-navy-300 focus:border-brand-400 dark:border-navy-600 dark:bg-navy-800 dark:text-white;
+  }
+  .label {
+    @apply mb-1.5 block text-sm font-bold text-navy-600 dark:text-navy-100;
+  }
+
+  .shine {
+    @apply relative overflow-hidden;
+  }
+  .shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    width: 40%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    animation: var(--animate-shine);
+    pointer-events: none;
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+  }
+  .safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Kad memori — flip 3D sebenar */
+  .flip {
+    perspective: 800px;
+  }
+  .flip-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s cubic-bezier(0.4, 0.2, 0.2, 1);
+    transform-style: preserve-3d;
+  }
+  .flip.on .flip-inner {
+    transform: rotateY(180deg);
+  }
+  .flip-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .flip-back {
+    transform: rotateY(180deg);
+  }
+}
+
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}

@@ -1,0 +1,43 @@
+import { Link } from 'react-router-dom';
+import { BookMarked, BookOpen, Clapperboard, Landmark, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
+import { PageHeader } from '../components/ui';
+import { Mascot } from '../components/Illustrations';
+
+const ITEMS = [
+  { to: '/ilmu/panduan-solat', t: 'Panduan Solat', d: 'Asas, berjemaah & permasalahan harian', icon: Landmark, c: ['#6ee7b7', '#145a46'] },
+  { to: '/ilmu/bacaan-solat', t: 'Maksud Bacaan Solat', d: 'Arab, rumi & terjemahan ayat demi ayat', icon: BookMarked, c: ['#7dd3fc', '#0369a1'] },
+  { to: '/ilmu/fiqh', t: 'Fiqh Harian', d: 'Carian soalan & artikel Mufti WP', icon: Scale, c: ['#a5b4fc', '#4338ca'] },
+  { to: '/ilmu/fiqh#video', t: 'Video Ilmu', d: 'Saluran rasmi Jabatan Mufti WP', icon: Clapperboard, c: ['#fca5a5', '#b91c1c'] },
+  { to: '/ilmu/hadis-40', t: 'Hadis 40 Imam Nawawi', d: '42 hadis dengan pengajaran & kuiz', icon: ScrollText, c: ['#fde68a', '#b45309'] },
+  { to: '/ilmu/zikir-doa', t: 'Zikir & Doa', d: '17 kategori zikir dan doa harian', icon: Sparkles, c: ['#f9a8d4', '#be185d'] },
+  { to: '/ilmu/tasbih', t: 'Tasbih Digital', d: 'Pengira zikir 33 / 100 / tersuai', icon: CircleDot, c: ['#86efac', '#15803d'] }
+];
+
+export default function Ilmu() {
+  return (
+    <div>
+      <PageHeader title="Pusat Ilmu" subtitle="Menyuburkan ilmu, memperkukuh amal" icon={BookOpen} back={false} />
+      <div className="clay mb-5 flex items-center gap-4 bg-gradient-to-r from-brand-50 to-gold-50 p-4! dark:from-navy-700 dark:to-brand-900">
+        <div className="w-20 shrink-0 animate-float">
+          <Mascot mood="happy" />
+        </div>
+        <p className="text-sm font-semibold text-navy-600 dark:text-navy-50">
+          Kandungan berpandukan Mazhab Syafie dan pihak berautoriti agama di Malaysia. Untuk persoalan yang kompleks, rujuk Pejabat Mufti atau ustaz bertauliah.
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2">
+        {ITEMS.map((i, n) => (
+          <Link key={i.to} to={i.to} className="clay tilt press flex items-center gap-4 p-4 animate-fade-up" style={{ animationDelay: `${n * 40}ms` }}>
+            <span className="icon3d" style={{ width: 58, height: 58, ['--c1' as string]: i.c[0], ['--c2' as string]: i.c[1] }}>
+              <i.icon size={28} />
+            </span>
+            <div>
+              <p className="font-extrabold text-navy-700 dark:text-white">{i.t}</p>
+              <p className="text-sm text-navy-400 dark:text-navy-200">{i.d}</p>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}

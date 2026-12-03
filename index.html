@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Surau Al-Mujahideen Digital</title>
+    <meta name="description" content="Aplikasi rasmi komuniti Surau Al-Mujahideen, Residensi Desa Satumas, Kuala Lumpur. Waktu solat, pengumuman, jadual imam, ilmu dan permainan Islam." />
+    <meta name="theme-color" content="#145A46" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1E30" media="(prefers-color-scheme: dark)" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Al-Mujahideen" />
+    <meta property="og:title" content="Surau Al-Mujahideen Digital" />
+    <meta property="og:description" content="Mengimarahkan Surau, Menyuburkan Ilmu, Membina Ummah." />
+    <meta property="og:image" content="icons/icon-512.png" />
+    <link rel="icon" type="image/png" href="icons/favicon-64.png" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <script>
+      // Elak "kelipan" tema: gunakan tetapan tersimpan sebelum aplikasi dimuatkan
+      try {
+        var s = JSON.parse(localStorage.getItem('sam:settings') || '{}');
+        var dark = s.theme === 'dark' || (s.theme !== 'light' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+        if (s.fontScale) document.documentElement.style.fontSize = (16 * s.fontScale) + 'px';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Sila aktifkan JavaScript untuk menggunakan aplikasi Surau Al-Mujahideen Digital.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

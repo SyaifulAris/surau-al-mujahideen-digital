@@ -1,0 +1,34 @@
+{
+  "name": "surau-al-mujahideen-digital",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Surau Al-Mujahideen Digital \u2014 Mengimarahkan Surau, Menyuburkan Ilmu, Membina Ummah.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p tsconfig.json && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "prayer:fetch": "node scripts/fetch-prayer-times.mjs"
+  },
+  "dependencies": {
+    "@fontsource/amiri": "^5.3.0",
+    "@fontsource/plus-jakarta-sans": "^5.3.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "lucide-react": "^1.86.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^5.2.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~5.9",
+    "vite": "^7.3.8",
+    "vite-plugin-pwa": "^1.3.0"
+  }
+}

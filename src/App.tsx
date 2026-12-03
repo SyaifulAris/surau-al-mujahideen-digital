@@ -1,0 +1,100 @@
+import { lazy, Suspense } from 'react';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { AppLayout, PageLoading } from './layouts/AppLayout';
+import { SettingsProvider } from './hooks/useSettings';
+import { ProgressProvider } from './hooks/useProgress';
+import { AuthProvider } from './hooks/useAuth';
+import { ToastProvider } from './components/Feedback';
+import Home from './pages/Home';
+
+const L = lazy;
+
+const WaktuSolat = L(() => import('./pages/WaktuSolat'));
+const Ilmu = L(() => import('./pages/Ilmu'));
+const PanduanSolat = L(() => import('./pages/PanduanSolat'));
+const PanduanTopik = L(() => import('./pages/PanduanTopik'));
+const BacaanSolat = L(() => import('./pages/BacaanSolat'));
+const Fiqh = L(() => import('./pages/Fiqh'));
+const Hadis40 = L(() => import('./pages/Hadis40'));
+const HadisDetail = L(() => import('./pages/HadisDetail'));
+const ZikirDoa = L(() => import('./pages/ZikirDoa'));
+const Tasbih = L(() => import('./pages/Tasbih'));
+const Permainan = L(() => import('./pages/Permainan'));
+const Pencapaian = L(() => import('./pages/Pencapaian'));
+const Surau = L(() => import('./pages/Surau'));
+const Pengumuman = L(() => import('./pages/Pengumuman'));
+const JadualImam = L(() => import('./pages/JadualImam'));
+const Kalendar = L(() => import('./pages/Kalendar'));
+const Tentang = L(() => import('./pages/Tentang'));
+const Infak = L(() => import('./pages/Infak'));
+const Aduan = L(() => import('./pages/Aduan'));
+const Lagi = L(() => import('./pages/Lagi'));
+const Tetapan = L(() => import('./pages/Tetapan'));
+const Pasang = L(() => import('./pages/Pasang'));
+const GameSaf = L(() => import('./games/SafGame'));
+const GameSusun = L(() => import('./games/SusunGame'));
+const GameSenario = L(() => import('./games/SenarioGame'));
+const GamePadan = L(() => import('./games/PadanGame'));
+const GameTekaHadis = L(() => import('./games/TekaHadisGame'));
+const GameKuiz = L(() => import('./games/KuizHarian'));
+const GameDetektif = L(() => import('./games/DetektifGame'));
+const GameMemori = L(() => import('./games/MemoriGame'));
+const GameMisi = L(() => import('./games/MisiAnakSoleh'));
+const VideoKuiz = L(() => import('./games/VideoKuiz'));
+const AdminApp = L(() => import('./admin/AdminApp'));
+
+export default function App() {
+  return (
+    <SettingsProvider>
+      <AuthProvider>
+        <ProgressProvider>
+          <ToastProvider>
+            <HashRouter>
+              <Routes>
+                <Route path="/admin/*" element={<Suspense fallback={<PageLoading />}><AdminApp /></Suspense>} />
+                <Route element={<AppLayout />}>
+                  <Route index element={<Home />} />
+                  <Route path="waktu-solat" element={<WaktuSolat />} />
+                  <Route path="ilmu" element={<Ilmu />} />
+                  <Route path="ilmu/panduan-solat" element={<PanduanSolat />} />
+                  <Route path="ilmu/panduan-solat/:id" element={<PanduanTopik />} />
+                  <Route path="ilmu/bacaan-solat" element={<BacaanSolat />} />
+                  <Route path="ilmu/fiqh" element={<Fiqh />} />
+                  <Route path="ilmu/hadis-40" element={<Hadis40 />} />
+                  <Route path="ilmu/hadis-40/:no" element={<HadisDetail />} />
+                  <Route path="ilmu/zikir-doa" element={<ZikirDoa />} />
+                  <Route path="ilmu/tasbih" element={<Tasbih />} />
+                  <Route path="permainan" element={<Permainan />} />
+                  <Route path="permainan/saf" element={<GameSaf />} />
+                  <Route path="permainan/wuduk" element={<GameSusun mode="wuduk" />} />
+                  <Route path="permainan/solat" element={<GameSusun mode="solat" />} />
+                  <Route path="permainan/senario" element={<GameSenario />} />
+                  <Route path="permainan/padan" element={<GamePadan />} />
+                  <Route path="permainan/teka-hadis" element={<GameTekaHadis />} />
+                  <Route path="permainan/kuiz" element={<GameKuiz />} />
+                  <Route path="permainan/detektif" element={<GameDetektif />} />
+                  <Route path="permainan/memori" element={<GameMemori />} />
+                  <Route path="permainan/misi" element={<GameMisi />} />
+                  <Route path="permainan/video" element={<VideoKuiz />} />
+                  <Route path="permainan/video/:id" element={<VideoKuiz />} />
+                  <Route path="pencapaian" element={<Pencapaian />} />
+                  <Route path="surau" element={<Surau />} />
+                  <Route path="surau/pengumuman" element={<Pengumuman />} />
+                  <Route path="surau/jadual-imam" element={<JadualImam />} />
+                  <Route path="surau/kalendar" element={<Kalendar />} />
+                  <Route path="surau/tentang" element={<Tentang />} />
+                  <Route path="infak" element={<Infak />} />
+                  <Route path="aduan" element={<Aduan />} />
+                  <Route path="lagi" element={<Lagi />} />
+                  <Route path="tetapan" element={<Tetapan />} />
+                  <Route path="pasang" element={<Pasang />} />
+                  <Route path="*" element={<Navigate to="/" replace />} />
+                </Route>
+              </Routes>
+            </HashRouter>
+          </ToastProvider>
+        </ProgressProvider>
+      </AuthProvider>
+    </SettingsProvider>
+  );
+}

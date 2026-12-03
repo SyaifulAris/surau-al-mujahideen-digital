@@ -1,0 +1,28 @@
+# Senarai Kandungan yang Memerlukan Semakan Agama
+
+Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehingga disemak oleh ustaz/AJK agama surau atau pihak berautoriti. Selepas semakan, versi muktamad boleh dimasukkan melalui Portal Pentadbir (contoh: **Semakan Hadis 40**), yang akan dilabel "Disemak surau".
+
+## A. Teks yang diambil daripada sumber terbuka (semak ketepatan paparan)
+| Kandungan | Sumber | Fail |
+|---|---|---|
+| Teks Arab 42 Hadis 40 Imam Nawawi (termasuk sanad & catatan riwayat) | hadith-api (fawazahmed0), edisi `ara-nawawi` | `src/data/hadis40-ar.json` |
+| Teks Arab al-Fatihah, Ayat al-Kursi, al-Ikhlas, al-Falaq, an-Nas, 17:24, 14:41, 21:87, 3:173, 2:201, 20:114 | Tanzil *Quran Simple* (quran-api) | `src/data/bacaanSolat.ts`, `src/data/zikirDoa.ts` |
+| Terjemahan ayat al-Quran | Tafsir Pimpinan ar-Rahman (Basmeih) melalui quran-api | sama |
+
+## B. Draf kerja pembangun — PERLU disemak
+1. **Terjemahan Bahasa Melayu 42 Hadis 40**, tema, pengajaran, contoh aplikasi dan kuiz (`src/data/hadis40.ts`). Perhatian khusus: Hadis 8, 14, 28 (nota konteks), 38, 41 (status sanad — al-Nawawi: hasan sahih; Ibn Rajab: lemah).
+2. **Lafaz bacaan solat** selain al-Fatihah: doa iftitah (gabungan lafaz lazim Malaysia), bacaan rukuk, iktidal, sujud, duduk antara dua sujud, tasyahhud (riwayat Ibn Abbas), selawat Ibrahimiyah, doa qunut, salam — **teks Arab, transliterasi dan terjemahan** (`src/data/bacaanSolat.ts`).
+3. **Zikir & doa daripada hadis** — teks Arab, transliterasi, terjemahan, bilangan dan nombor rujukan hadis (Muslim 591, 597, 713, 2723, 2137, 2691/Bukhari 6405, Bukhari 6306, 6307, 6312, 3370, Abu Dawud 5088, 5082, 3767, 4023, Tirmidhi 3388, 3575, 1858, 3458, 3383, Ibn Hibban) (`src/data/zikirDoa.ts`).
+4. **28 topik Panduan Solat** (`src/data/panduanSolat.ts`), terutamanya:
+   - Jarak musafir "lebih kurang 81 km" (sahkan angka rasmi yang diguna pakai JAWI/Mufti WP).
+   - Kedudukan kerusi dalam saf; saf kanak-kanak (khilaf); istikhlaf; jamak kerana hajat (khilaf).
+   - Bacaan "Subḥāna man lā yanāmu wa lā yashū" dalam sujud sahwi.
+5. **Hadis sedekah** pada halaman Infak (Muslim 2588, Muslim 1631).
+6. **Permainan:** penilaian afdal/sah/tidak sah dalam *Jom Betulkan Saf*; 12 senario *Apa Perlu Saya Buat?*; 60 soalan *Kuiz Islam Harian*; item *Detektif Kesilapan*; pasangan *Memori Islam*; langkah *Susun Wuduk/Solat* (`src/data/permainan.ts`, `src/data/kuiz.ts`).
+7. **Kuiz Video Interaktif** — 7 soalan berdasarkan video sebenar surau (`src/data/videoKuiz.ts`), termasuk rujukan Sahih al-Bukhari bab mendahulukan kanan ketika masuk masjid.
+8. Nota khilaf (qunut Subuh, lafaz niat, sentuhan kulit membatalkan wuduk, "Sayyidina" dalam selawat).
+
+## C. Tidak dijana oleh aplikasi
+- Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).
+- Fatwa (aplikasi hanya memaut ke Pejabat Mufti WP; tiada jawapan hukum dijana automatik).
+- Pautan video tertentu (hanya pautan **carian** saluran rasmi Mufti WP sehingga pentadbir menambah video yang disahkan).
