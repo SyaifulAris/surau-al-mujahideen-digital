@@ -13,6 +13,18 @@ import App from './App';
 
 registerSW({ immediate: true });
 
+// Aplikasi sentiasa dibuka di paparan awam. Portal pendaftar hanya dibuka apabila pengguna
+// menekan "Login Pendaftar" dalam aplikasi (bendera sesi ditetapkan oleh AdminApp).
+// Pengecualian: pautan tetapan semula kata laluan (#/admin/reset).
+try {
+  const h = window.location.hash;
+  if (/^#\/admin(\/|$|\?)/.test(h) && !/^#\/admin\/reset/.test(h) && sessionStorage.getItem('sam:portal') !== '1') {
+    history.replaceState(null, '', `${window.location.pathname}${window.location.search}#/`);
+  }
+} catch {
+  /* sessionStorage tidak tersedia — teruskan seperti biasa */
+}
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <App />

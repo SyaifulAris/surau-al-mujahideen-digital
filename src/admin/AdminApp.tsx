@@ -45,6 +45,12 @@ const STAFF_PATHS = NAV.filter((n) => n.staff).map((n) => n.to);
 
 export default function AdminApp() {
   const { session, role, loading } = useAuth();
+  // pengguna masuk melalui butang Login Pendaftar → kekalkan portal jika halaman dimuat semula
+  try {
+    sessionStorage.setItem('sam:portal', '1');
+  } catch {
+    /* abaikan */
+  }
   if (!isSupabaseConfigured) return <NotConfigured />;
   if (loading) return <PageLoading />;
   return (

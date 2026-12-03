@@ -6,7 +6,7 @@ import { PrayerCard } from '../components/PrayerCard';
 import { HadithOfDay } from '../components/HadithOfDay';
 import { AnnouncementCard } from '../components/AnnouncementCard';
 import { DataStatus } from '../components/DataStatus';
-import { EmptyState, PendaftarBanner, SectionTitle } from '../components/ui';
+import { EmptyState, PendaftarBanner, PendaftarButton, SectionTitle } from '../components/ui';
 import { useTable } from '../hooks/useTable';
 import { usePrayerData } from '../hooks/usePrayerTimes';
 import { useNow } from '../hooks/useNow';
@@ -53,6 +53,9 @@ export default function Home() {
       {/* A. Header */}
       <section className="clay relative overflow-hidden p-0! animate-fade-up">
         <div className="absolute inset-0 bg-gradient-to-br from-brand-50 via-white to-gold-50 dark:from-navy-700 dark:via-navy-700 dark:to-brand-900" />
+        <div className="absolute right-3 top-3 z-10">
+          <PendaftarButton compact />
+        </div>
         <div className="relative grid gap-3 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
           <div>
             <LogoPair compact />

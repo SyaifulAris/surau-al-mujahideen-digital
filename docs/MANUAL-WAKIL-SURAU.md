@@ -1,6 +1,6 @@
 # Manual Wakil Surau — Login Pendaftar
 
-Akses: `https://syaifularis.github.io/surau-al-mujahideen-digital/#/admin`, atau butang **Login Pendaftar** di halaman Utama, Surau Kita, **Lagi**, serta butang **Kemas kini** di halaman Pengumuman dan Jadual Imam.
+Aplikasi sentiasa dibuka di paparan awam. Untuk masuk portal, tekan butang **Login Pendaftar** di halaman Utama, Surau Kita, **Lagi**, serta butang **Kemas kini** di halaman Pengumuman dan Jadual Imam.
 
 ## Daftar sebagai pendaftar (kali pertama)
 1. **Login Pendaftar → Daftar** → isi nama penuh, jawatan di surau, emel dan kata laluan (≥ 10 aksara, huruf + nombor).
