@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { dayOf, getCachedPrayer, getPrayerData, PRAYERS, type PrayerData, type PrayerKey, type PrayerStatus } from '../services/prayerTimes';
 import { addDays, klEpoch, todayKey } from '../utils/date';
 import { useNow } from './useNow';
@@ -27,8 +27,12 @@ export function usePrayerData() {
 
   // Muat semula apabila tarikh bertukar (tengah malam)
   const today = todayKey();
+  const tried = useRef('');
   useEffect(() => {
-    if (data && !dayOf(data, today)) refresh();
+    if (data && !dayOf(data, today) && tried.current !== today) {
+      tried.current = today; // cuba sekali sahaja bagi setiap tarikh (elak gelung)
+      refresh(true);
+    }
   }, [today, data, refresh]);
 
   return { data, status, error, loading, refresh };

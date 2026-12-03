@@ -1,5 +1,5 @@
 import { asset } from '../utils/misc';
-import { klParts, pad, todayKey } from '../utils/date';
+import { addDays, klParts, pad, todayKey } from '../utils/date';
 import { load, save } from './cache';
 import { supabase } from './supabase';
 
@@ -105,9 +105,12 @@ function merge(a: PrayerData | null, b: PrayerData): PrayerData {
   const map = new Map<string, PrayerDay>();
   for (const d of a?.days || []) map.set(d.date, d);
   for (const d of b.days) map.set(d.date, d);
-  const days = [...map.values()].sort((x, y) => x.date.localeCompare(y.date));
-  // simpan maksimum ~100 hari terkini
-  return { ...b, days: days.slice(-100) };
+  // simpan tempoh dari 7 hari lepas hingga 90 hari ke hadapan sahaja
+  const today = todayKey();
+  const from = addDays(today, -7);
+  const to = addDays(today, 90);
+  const days = [...map.values()].filter((d) => d.date >= from && d.date <= to).sort((x, y) => x.date.localeCompare(y.date));
+  return { ...b, days };
 }
 
 export function getCachedPrayer(): PrayerData | null {
