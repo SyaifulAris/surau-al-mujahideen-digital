@@ -16,7 +16,8 @@
 | Borang aduan | Pengesahan medan wajib; butang "Buka dan Hantar Emel" (mailto) | Lulus |
 | Tetapan tema gelap & saiz tulisan | Kelas `dark` + saiz fon 22px | Lulus |
 | **SQL migration** | PGlite (Postgres 16 WASM), dijalankan 2× | Lulus, idempotent |
-| **28 ujian keselamatan RLS** (`supabase/tests/rls.test.mjs`) | anon / pengguna biasa / admin / superadmin | **28/28 lulus** — awam hanya baca kandungan diterbitkan; anon tidak boleh tambah/ubah/padam; tidak boleh beri peranan kepada diri sendiri; audit tidak boleh diubah/dipadam; video tidak boleh diterbitkan tanpa kebenaran |
+| **65 ujian keselamatan RLS** (`supabase/tests/rls.test.mjs`) | anon / pengguna biasa / pendaftar / admin / superadmin | **65/65 lulus** — awam hanya baca kandungan diterbitkan; anon tidak boleh tambah/ubah/padam; tidak boleh beri peranan kepada diri sendiri; audit tidak boleh diubah/dipadam; video tidak boleh diterbitkan tanpa kebenaran |
+| **Login Pendaftar** (migration 2a/2b) | Pendaftaran kendiri → kelulusan → tarik balik | Akaun baharu tiada akses; pendaftar boleh urus pengumuman, jadual imam, imam, kalendar & poster; **tidak boleh** urus hadis, infak, maklumat surau, audit, atau meluluskan orang lain; pentadbir biasa tidak boleh melantik pentadbir |
 | PWA: manifest, service worker, ikon 192/512/maskable, apple-touch-icon | Output build (111 fail precache) | Dijana |
 
 ## ⚙️ Memerlukan konfigurasi pengguna sebelum boleh diuji sepenuhnya

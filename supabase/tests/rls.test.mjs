@@ -7,12 +7,14 @@ const q = (s, p) => db.query(s, p);
 const ex = (s) => db.exec(s);
 await ex(`
 create role anon nologin; create role authenticated nologin; create role supabase_storage_admin nologin;
-create schema auth; create table auth.users (id uuid primary key, email text);
+create schema auth; create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}'::jsonb, created_at timestamptz default now());
 create or replace function auth.uid() returns uuid language sql stable as $$ select nullif(coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb->>'sub','')::uuid $$;
 create or replace function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims', true), ''), '{}')::jsonb $$;
 grant usage on schema auth to anon, authenticated; grant execute on all functions in schema auth to anon, authenticated;
 create schema storage; create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text); alter table storage.objects enable row level security;
+create or replace function storage.foldername(name text) returns text[] language sql immutable as $$ select (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1] $$;
+grant usage on schema storage to anon, authenticated; grant all on storage.objects to authenticated; grant execute on all functions in schema storage to anon, authenticated;
 create publication supabase_realtime;
 grant usage on schema public to anon, authenticated;
 alter default privileges in schema public grant all on tables to anon, authenticated;
@@ -22,6 +24,12 @@ try { await ex(readFileSync(new URL('../migrations/20261203000000_init.sql', imp
 // run twice to check idempotency
 try { await ex(readFileSync(new URL('../migrations/20261203000000_init.sql', import.meta.url), 'utf8')); } catch (e) { console.log('MIGRATION ERROR:', e.message, e.position, e.where); process.exit(1); }
 console.log('✓ Migration ran twice (idempotent)');
+const M2A = readFileSync(new URL('../migrations/20261203100000_pendaftar_role.sql', import.meta.url), 'utf8');
+const M2B = readFileSync(new URL('../migrations/20261203100100_pendaftar.sql', import.meta.url), 'utf8');
+for (let i = 0; i < 2; i++) {
+  try { await ex(M2A); await ex(M2B); } catch (e) { console.log('MIGRATION 2 ERROR:', e.message, e.position, e.where); process.exit(1); }
+}
+console.log('✓ Pendaftar migrations ran twice (idempotent)');
 
 const SUPER = '11111111-1111-1111-1111-111111111111', USER = '22222222-2222-2222-2222-222222222222', ADMIN2 = '33333333-3333-3333-3333-333333333333';
 await ex(`insert into auth.users values ('${SUPER}','super@surau.my'),('${USER}','user@x.my'),('${ADMIN2}','ajk@surau.my')`);
@@ -80,4 +88,58 @@ await as('authenticated', ADMIN2, async () => {
 await as('authenticated', SUPER, async () => {
   await expectOk('archive_expired_announcements()', async () => { await ex(`update announcements set expires_at = now() - interval '1 day', publish_at = now() - interval '3 day' where title='Kuliah Maghrib'`); return (await q(`select archive_expired_announcements() n`)).rows[0].n + ' archived'; });
   await expectOk('audit trail sample', async () => (await q(`select action, table_name, changed_by_email from audit_logs order by id desc limit 3`)).rows.map((r) => `${r.action}/${r.table_name}/${r.changed_by_email}`).join(' | '));
+});
+
+// ===================== PENDAFTAR (registrar) =====================
+const REG = '44444444-4444-4444-4444-444444444444', REG2 = '55555555-5555-5555-5555-555555555555';
+await ex(`insert into auth.users (id, email, raw_user_meta_data) values ('${REG}','bilal@surau.my','{"full_name":"Bilal Hamid","jawatan":"Bilal"}'),('${REG2}','spam@x.my','{"full_name":"Orang Luar"}')`);
+await expectOk('profile auto-created with name & jawatan', async () => { const r = (await q(`select full_name, jawatan from profiles where id='${REG}'`)).rows[0]; return `${r.full_name} / ${r.jawatan}`; });
+await as('authenticated', REG, async () => {
+  await expectOk('new registrant has no role', async () => String((await q(`select my_role() r`)).rows[0].r));
+  await expectFail('unapproved registrant insert announcement', () => ex(`insert into announcements (title,status) values ('Belum lulus','published')`));
+  await expectFail('registrant approve self', () => ex(`select approve_registration('${REG}','pendaftar')`));
+  await expectFail('registrant list registrations (should see 0)', async () => { const r = await q(`select * from list_registrations()`); if (r.rows.length === 0) throw new Error('0 rows'); });
+  await expectOk('my_registration()', async () => JSON.stringify((await q(`select * from my_registration()`)).rows[0]));
+  await expectFail('registrant set own rejected flag', () => ex(`update profiles set rejected = false where id='${REG}'`));
+});
+await as('authenticated', ADMIN2, async () => {
+  await expectOk('admin lists registrations', async () => (await q(`select email, role from list_registrations()`)).rows.map((r) => `${r.email}:${r.role ?? 'menunggu'}`).join(', '));
+  await expectOk('admin approves bilal as pendaftar', () => ex(`select approve_registration('${REG}','pendaftar')`));
+  await expectFail('admin (non-super) grants admin role', () => ex(`select approve_registration('${REG2}','admin')`));
+  await expectFail('admin (non-super) demotes superadmin', () => ex(`select approve_registration('${SUPER}','pendaftar')`));
+  await expectOk('admin rejects spam registration', () => ex(`select reject_registration('${REG2}')`));
+});
+await as('authenticated', REG, async () => {
+  await expectOk('pendaftar my_role()', async () => (await q(`select my_role() r`)).rows[0].r);
+  await expectOk('pendaftar insert announcement', () => ex(`insert into announcements (title,status) values ('Gotong-royong Sabtu','published')`));
+  await expectOk('pendaftar sees drafts (for editing)', async () => (await q(`select count(*)::int n from announcements where status='draft'`)).rows[0].n + ' draft');
+  await expectOk('pendaftar update imam schedule', () => ex(`update imam_schedules set imam_name='Ustaz Ali', status='published' where prayer='isyak'`));
+  await expectOk('pendaftar add imam profile', () => ex(`insert into imam_profiles (name) values ('Ustaz Karim')`));
+  await expectOk('pendaftar add event', () => ex(`insert into events (title, start_date, status) values ('Kuliah Dhuha', current_date + 2, 'published')`));
+  await expectOk('pendaftar archive expired', async () => (await q(`select archive_expired_announcements() n`)).rows[0].n + ' archived');
+  await expectOk('pendaftar upload poster', () => ex(`insert into storage.objects (bucket_id, name) values ('media','poster/a.jpg')`));
+  await expectFail('pendaftar upload to thumbnail/ folder', () => ex(`insert into storage.objects (bucket_id, name) values ('media','thumbnail/a.jpg')`));
+  await expectFail('pendaftar insert daily_hadith', () => ex(`insert into daily_hadith (arabic_text, translation, source, status) values ('x','y','z','published')`));
+  await expectFail('pendaftar edit donation settings', () => ex(`insert into donation_settings (bank_name, verified) values ('X', true)`));
+  const upd = await q(`update mosque_information set name='Hacked' returning 1`);
+  console.log(upd.rows.length === 0 ? '✓ blocked: pendaftar update mosque_information (0 rows)' : '✗ pendaftar updated mosque_information'); if (upd.rows.length) process.exitCode = 1;
+  await expectFail('pendaftar read audit_logs', async () => { const r = await q(`select * from audit_logs`); if (r.rows.length === 0) throw new Error('0 rows visible'); });
+  await expectFail('pendaftar approve others', () => ex(`select approve_registration('${REG2}','pendaftar')`));
+  await expectFail('pendaftar grant_admin', () => ex(`select grant_admin('spam@x.my','admin')`));
+  await expectFail('pendaftar insert admin_roles directly', () => ex(`insert into admin_roles (user_id, role) values ('${REG}','superadmin')`));
+  await expectOk('pendaftar may update own name', () => ex(`update profiles set full_name='Bilal Hamid bin Ali' where id='${REG}'`));
+});
+await as('authenticated', REG2, async () => {
+  await expectOk('rejected user sees rejected flag', async () => String((await q(`select rejected from my_registration()`)).rows[0].rejected));
+  await expectFail('rejected user insert event', () => ex(`insert into events (title, start_date, status) values ('Spam event', current_date, 'published')`));
+});
+await as('authenticated', ADMIN2, async () => {
+  await expectOk('admin revokes pendaftar', () => ex(`select reject_registration('${REG}')`));
+});
+await as('authenticated', REG, async () => {
+  await expectFail('revoked pendaftar insert announcement', () => ex(`insert into announcements (title,status) values ('Selepas tarik balik','published')`));
+});
+await as('authenticated', SUPER, async () => {
+  await expectOk('superadmin promotes registrant to admin', () => ex(`select approve_registration('${REG2}','admin')`));
+  await expectOk('audit trail of pendaftar changes', async () => (await q(`select count(*)::int n from audit_logs where changed_by='${REG}'`)).rows[0].n + ' rows by pendaftar');
 });

@@ -17,13 +17,15 @@ import { ImamManager } from './ImamManager';
 import { DonationEditor, MosqueEditor } from './SingleEditor';
 import { VideoManager } from './VideoManager';
 import { AuditLog } from './AuditLog';
-import { Admins } from './Admins';
+import { Pendaftar } from './Pendaftar';
+import { PendingApproval } from './Login';
 
+// staff = boleh dilihat oleh pendaftar; selebihnya admin & superadmin sahaja
 const NAV = [
-  { to: '', l: 'Papan pemuka', i: LayoutDashboard },
-  { to: 'pengumuman', l: 'Pengumuman', i: Megaphone },
-  { to: 'jadual-imam', l: 'Jadual imam', i: Users },
-  { to: 'kalendar', l: 'Kalendar aktiviti', i: CalendarDays },
+  { to: '', l: 'Papan pemuka', i: LayoutDashboard, staff: true },
+  { to: 'pengumuman', l: 'Pengumuman', i: Megaphone, staff: true },
+  { to: 'jadual-imam', l: 'Jadual imam', i: Users, staff: true },
+  { to: 'kalendar', l: 'Kalendar aktiviti', i: CalendarDays, staff: true },
   { to: 'hadis', l: 'Hadis pilihan', i: ScrollText },
   { to: 'semakan-hadis', l: 'Semakan Hadis 40', i: BookOpenCheck },
   { to: 'video', l: 'Video ilmu', i: Clapperboard },
@@ -37,8 +39,9 @@ const NAV = [
   { to: 'surau', l: 'Maklumat surau', i: Info },
   { to: 'tetapan', l: 'Tetapan', i: Settings },
   { to: 'audit', l: 'Rekod perubahan', i: History },
-  { to: 'pentadbir', l: 'Pentadbir', i: ShieldCheck }
-];
+  { to: 'pendaftar', l: 'Pendaftar & kelulusan', i: ShieldCheck }
+] as { to: string; l: string; i: typeof Megaphone; staff?: boolean }[];
+const STAFF_PATHS = NAV.filter((n) => n.staff).map((n) => n.to);
 
 export default function AdminApp() {
   const { session, role, loading } = useAuth();
@@ -47,7 +50,7 @@ export default function AdminApp() {
   return (
     <Routes>
       <Route path="reset" element={<ResetPassword />} />
-      <Route path="*" element={!session ? <Login /> : !role ? <NoRole /> : <Shell />} />
+      <Route path="*" element={!session ? <Login /> : !role ? <PendingApproval /> : <Shell />} />
     </Routes>
   );
 }
@@ -57,7 +60,7 @@ function Shell() {
   const [open, setOpen] = useState(false);
   const side = (
     <nav className="flex flex-col gap-1" aria-label="Menu pentadbir">
-      {NAV.filter((n) => n.to !== 'pentadbir' || role === 'superadmin').map((n) => (
+      {NAV.filter((n) => role !== 'pendaftar' || n.staff).map((n) => (
         <NavLink
           key={n.to}
           to={`/admin${n.to ? '/' + n.to : ''}`}
@@ -80,10 +83,10 @@ function Shell() {
           <LogoSurau />
         </div>
         <span className="chip bg-navy-700 text-white">
-          <KeyRound size={13} /> Portal Pentadbir
+          <KeyRound size={13} /> Portal Pendaftar
         </span>
         <span className="ml-auto hidden text-xs text-navy-400 sm:block">
-          {session?.user.email} · {role}
+          {session?.user.email} · {role === 'pendaftar' ? 'Pendaftar' : role === 'admin' ? 'Pentadbir' : 'Superadmin'}
         </span>
         <Link to="/" className="btn3d ghost sm" title="Ke aplikasi awam">
           <Home size={16} />
@@ -110,20 +113,21 @@ function Shell() {
             <Route path="pengumuman" element={<ResourceManager cfg={ANNOUNCEMENTS} />} />
             <Route path="jadual-imam" element={<ImamManager />} />
             <Route path="kalendar" element={<ResourceManager cfg={EVENTS} />} />
-            <Route path="hadis" element={<ResourceManager cfg={DAILY_HADITH} />} />
-            <Route path="semakan-hadis" element={<ResourceManager cfg={HADITH_COLLECTION} />} />
-            <Route path="video" element={<ResourceManager cfg={VIDEOS} />} />
-            <Route path="artikel" element={<ResourceManager cfg={ARTICLES} />} />
-            <Route path="video-interaktif" element={<VideoManager />} />
-            <Route path="kuiz" element={<ResourceManager cfg={QUIZ} />} />
-            <Route path="senario" element={<ResourceManager cfg={SCENARIOS} />} />
-            <Route path="zikir" element={<ResourceManager cfg={DHIKR} />} />
-            <Route path="doa" element={<ResourceManager cfg={DUA} />} />
-            <Route path="infak" element={<DonationEditor />} />
-            <Route path="surau" element={<MosqueEditor />} />
-            <Route path="tetapan" element={<ResourceManager cfg={SETTINGS} />} />
-            <Route path="audit" element={<AuditLog />} />
-            <Route path="pentadbir" element={role === 'superadmin' ? <Admins /> : <Navigate to="/admin" />} />
+            <Route path="hadis" element={<AdminOnly><ResourceManager cfg={DAILY_HADITH} /></AdminOnly>} />
+            <Route path="semakan-hadis" element={<AdminOnly><ResourceManager cfg={HADITH_COLLECTION} /></AdminOnly>} />
+            <Route path="video" element={<AdminOnly><ResourceManager cfg={VIDEOS} /></AdminOnly>} />
+            <Route path="artikel" element={<AdminOnly><ResourceManager cfg={ARTICLES} /></AdminOnly>} />
+            <Route path="video-interaktif" element={<AdminOnly><VideoManager /></AdminOnly>} />
+            <Route path="kuiz" element={<AdminOnly><ResourceManager cfg={QUIZ} /></AdminOnly>} />
+            <Route path="senario" element={<AdminOnly><ResourceManager cfg={SCENARIOS} /></AdminOnly>} />
+            <Route path="zikir" element={<AdminOnly><ResourceManager cfg={DHIKR} /></AdminOnly>} />
+            <Route path="doa" element={<AdminOnly><ResourceManager cfg={DUA} /></AdminOnly>} />
+            <Route path="infak" element={<AdminOnly><DonationEditor /></AdminOnly>} />
+            <Route path="surau" element={<AdminOnly><MosqueEditor /></AdminOnly>} />
+            <Route path="tetapan" element={<AdminOnly><ResourceManager cfg={SETTINGS} /></AdminOnly>} />
+            <Route path="audit" element={<AdminOnly><AuditLog /></AdminOnly>} />
+            <Route path="pendaftar" element={<AdminOnly><Pendaftar /></AdminOnly>} />
+            <Route path="pentadbir" element={<Navigate to="/admin/pendaftar" replace />} />
             <Route path="*" element={<Navigate to="/admin" replace />} />
           </Routes>
         </main>
@@ -132,26 +136,11 @@ function Shell() {
   );
 }
 
-function NoRole() {
-  const { session, refreshRole } = useAuth();
-  return (
-    <Center>
-      <ShieldCheck className="mx-auto text-gold-500" size={48} />
-      <h1 className="mt-2 text-xl font-extrabold">Akaun belum diberi peranan pentadbir</h1>
-      <p className="mt-1 text-sm text-navy-400">
-        Anda log masuk sebagai <b>{session?.user.email}</b>. Minta superadmin surau memberikan peranan melalui Portal Pentadbir → Pentadbir.
-      </p>
-      <div className="mt-4 flex justify-center gap-2">
-        <button className="btn3d ghost sm" onClick={() => refreshRole()}>
-          Semak semula
-        </button>
-        <button className="btn3d red sm" onClick={() => supabase?.auth.signOut()}>
-          <LogOut size={16} /> Log keluar
-        </button>
-      </div>
-    </Center>
-  );
+function AdminOnly({ children }: { children: React.ReactNode }) {
+  const { role } = useAuth();
+  return role === 'admin' || role === 'superadmin' ? <>{children}</> : <Navigate to="/admin" replace />;
 }
+void STAFF_PATHS;
 
 function NotConfigured() {
   return (

@@ -45,12 +45,15 @@ git add . && git commit -m "Muat naik aplikasi" && git push
 
 ### 4. Jalankan SQL migration
 1. Supabase → **SQL Editor** → **New query**.
-2. Buka fail [`supabase/migrations/20261203000000_init.sql`](supabase/migrations/20261203000000_init.sql), salin **semua** kandungan, tampal, tekan **Run**.
-3. Pastikan keputusan "Success". Migration mencipta 23 jadual, polisi keselamatan (RLS), fungsi peranan, storan `media` dan rekod audit.
+2. Jalankan **tiga** fail berikut **satu demi satu, mengikut turutan** (salin semua kandungan → tampal → **Run** → pastikan "Success" → *New query* untuk fail seterusnya):
+   1. [`20261203000000_init.sql`](supabase/migrations/20261203000000_init.sql) — 23 jadual, RLS, fungsi peranan, storan `media`, rekod audit
+   2. [`20261203100000_pendaftar_role.sql`](supabase/migrations/20261203100000_pendaftar_role.sql) — peranan `pendaftar`
+   3. [`20261203100100_pendaftar.sql`](supabase/migrations/20261203100100_pendaftar.sql) — Login Pendaftar: pendaftaran kendiri + kelulusan
 
-### 5. Cipta akaun pentadbir pertama
-1. Supabase → **Authentication → Sign In / Providers** → **matikan "Allow new users to sign up"** (supaya tiada pendaftaran terbuka).
-2. **Authentication → Users → Add user → Create new user** → masukkan emel wakil surau dan kata laluan kuat (≥ 10 aksara, huruf + nombor) → tandakan *Auto Confirm User*.
+### 5. Tetapan log masuk & akaun pertama
+1. Supabase → **Authentication → Sign In / Providers → Email**: biarkan **"Allow new users to sign up" HIDUP** (untuk Login Pendaftar) dan **matikan "Confirm email"** (perkhidmatan emel percuma Supabase hanya menghantar kepada ahli pasukan projek). Akaun baharu **tiada sebarang akses** sehingga diluluskan, jadi ini selamat. Tetapkan *Minimum password length* = 10.
+2. **Authentication → URL Configuration**: *Site URL* = `https://USERNAME.github.io/surau-al-mujahideen-digital/` dan tambah URL yang sama dalam *Redirect URLs*.
+3. Buka aplikasi → **Lagi → Login Pendaftar → Daftar** → isi nama, emel dan kata laluan anda sendiri (≥ 10 aksara, huruf + nombor).
 
 ### 6. Beri peranan superadmin dengan selamat
 Di **SQL Editor**, jalankan (ganti emel):
@@ -58,7 +61,15 @@ Di **SQL Editor**, jalankan (ganti emel):
 insert into public.admin_roles (user_id, role)
 select id, 'superadmin' from auth.users where email = 'EMEL_WAKIL_SURAU@gmail.com';
 ```
-Peranan pentadbir **tidak boleh** diberi melalui aplikasi kepada diri sendiri. Selepas ini, superadmin boleh menambah wakil lain melalui **Portal Pentadbir → Pentadbir** (akaun mereka mesti dicipta/dijemput dahulu di Supabase → Authentication → Users → *Invite user*).
+Peranan **tidak boleh** diberi melalui aplikasi kepada diri sendiri. Selepas ini:
+- AJK / wakil surau mendaftar sendiri melalui **Login Pendaftar → Daftar**;
+- superadmin/pentadbir meluluskan mereka di **Portal → Pendaftar & kelulusan** → *Luluskan*.
+
+| Peranan | Boleh mengurus |
+|---|---|
+| **Pendaftar** | Pengumuman, jadual imam & senarai imam, kalendar aktiviti, poster |
+| **Pentadbir** | Semua kandungan + meluluskan/menarik balik pendaftar |
+| **Superadmin** | Semua + melantik/menarik balik pentadbir |
 
 ### 7. Masukkan environment variables (GitHub Secrets)
 1. Supabase → **Project Settings → API**: salin **Project URL** dan kunci **anon public** (atau *publishable key*).
@@ -128,10 +139,10 @@ docs/           manual pengguna, manual wakil surau, senarai semakan agama, aset
 
 ## 🔐 Keselamatan
 - Pengguna awam hanya boleh **membaca kandungan berstatus "Diterbitkan"** (RLS di pelayan).
-- Hanya akaun dalam `admin_roles` boleh menulis; peranan diberikan melalui fungsi `grant_admin` (superadmin sahaja, tidak boleh untuk diri sendiri).
+- Hanya akaun dalam `admin_roles` boleh menulis. **Pendaftar** terhad kepada pengumuman, jadual imam, kalendar dan poster; kandungan agama, infak, maklumat surau dan tetapan untuk **pentadbir** sahaja. Akaun yang mendaftar sendiri tiada akses sehingga diluluskan; tiada sesiapa boleh mengubah peranan sendiri.
 - Rekod audit dicipta oleh *trigger* dan **tidak boleh diubah atau dipadam**.
-- Muat naik fail: imej sahaja, maks 5 MB, pentadbir sahaja.
-- Tiada kata laluan atau *service key* dalam kod. Lihat [docs/LAPORAN-UJIAN.md](docs/LAPORAN-UJIAN.md) untuk 28 ujian keselamatan yang telah lulus.
+- Muat naik fail: imej sahaja, maks 5 MB; pendaftar hanya ke folder `poster/` dan `aktiviti/`.
+- Tiada kata laluan atau *service key* dalam kod. Lihat [docs/LAPORAN-UJIAN.md](docs/LAPORAN-UJIAN.md) untuk 65 ujian keselamatan yang telah lulus.
 
 ## 📄 Dokumentasi
 - [Manual Pengguna Awam](docs/MANUAL-PENGGUNA.md)

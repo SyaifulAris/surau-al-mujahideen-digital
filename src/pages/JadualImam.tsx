@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Users } from 'lucide-react';
 import { DataStatus } from '../components/DataStatus';
-import { EmptyState, PageHeader } from '../components/ui';
+import { EmptyState, PageHeader, PendaftarButton } from '../components/ui';
 import { useTable } from '../hooks/useTable';
 import { qImamRange } from '../services/content';
 import type { ImamSchedule } from '../types';
@@ -45,7 +45,7 @@ export default function JadualImam() {
 
   return (
     <div>
-      <PageHeader title="Jadual Imam Bertugas" subtitle="Dikemas kini oleh wakil surau" icon={Users} c={['#86efac', '#15803d']} />
+      <PageHeader title="Jadual Imam Bertugas" subtitle="Dikemas kini oleh wakil surau" icon={Users} c={['#86efac', '#15803d']} right={<PendaftarButton label="Kemas kini" compact />} />
       <div className="mb-3 flex flex-wrap items-center gap-2">
         <button className={cx('btn3d sm', mode !== 'minggu' && 'ghost')} onClick={() => setMode('minggu')}>
           Mingguan
@@ -115,7 +115,7 @@ export default function JadualImam() {
           </div>
         </div>
       ) : (
-        <EmptyState icon={Users} title="Jadual belum diterbitkan untuk tempoh ini" text="Wakil surau menerbitkan jadual melalui Portal Pentadbir. Perubahan dipaparkan kepada semua jemaah secara automatik." />
+        <EmptyState icon={Users} title="Jadual belum diterbitkan untuk tempoh ini" text="Wakil surau menerbitkan jadual melalui Login Pendaftar. Perubahan dipaparkan kepada semua jemaah secara automatik." />
       )}
       {notes.length > 0 && (
         <div className="clay mt-4 p-4">

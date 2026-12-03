@@ -13,7 +13,7 @@ const ITEMS = [
   { to: '/pencapaian', t: 'Pencapaian Saya', icon: Trophy, c: ['#c4b5fd', '#6d28d9'] },
   { to: '/tetapan', t: 'Tetapan Aplikasi', icon: Settings, c: ['#cbd5e1', '#334155'] },
   { to: '/pasang', t: 'Panduan Pemasangan', icon: Smartphone, c: ['#6ee7b7', '#145a46'] },
-  { to: '/admin', t: 'Login Pentadbir', icon: Lock, c: ['#94a3b8', '#142c44'] }
+  { to: '/admin', t: 'Login Pendaftar', icon: Lock, c: ['#94a3b8', '#142c44'] }
 ];
 
 export default function Lagi() {

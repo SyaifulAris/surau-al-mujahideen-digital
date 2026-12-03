@@ -97,7 +97,7 @@ export default function Kalendar() {
           <EventCard key={e.id} e={e} />
         ))}
       </div>
-      {!list.length && <EmptyState icon={CalendarDays} title={sel ? 'Tiada aktiviti pada tarikh ini' : 'Belum ada program akan datang'} text="Aktiviti diterbitkan oleh wakil surau melalui Portal Pentadbir." />}
+      {!list.length && <EmptyState icon={CalendarDays} title={sel ? 'Tiada aktiviti pada tarikh ini' : 'Belum ada program akan datang'} text="Aktiviti diterbitkan oleh wakil surau melalui Login Pendaftar." />}
       <DataStatus status={upcoming.status} updatedAt={upcoming.updatedAt} onRetry={upcoming.reload} />
     </div>
   );

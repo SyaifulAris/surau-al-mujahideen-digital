@@ -1,9 +1,16 @@
-# Manual Wakil Surau — Portal Pentadbir
+# Manual Wakil Surau — Login Pendaftar
 
-Akses: `https://USERNAME.github.io/surau-al-mujahideen-digital/#/admin` atau **Lagi → Login Pentadbir**.
+Akses: `https://syaifularis.github.io/surau-al-mujahideen-digital/#/admin`, atau butang **Login Pendaftar** di halaman Utama, Surau Kita, **Lagi**, serta butang **Kemas kini** di halaman Pengumuman dan Jadual Imam.
+
+## Daftar sebagai pendaftar (kali pertama)
+1. **Login Pendaftar → Daftar** → isi nama penuh, jawatan di surau, emel dan kata laluan (≥ 10 aksara, huruf + nombor).
+2. Skrin **"Menunggu kelulusan"** dipaparkan. Maklumkan kepada pentadbir surau.
+3. Selepas diluluskan, tekan **Semak semula** (atau log masuk semula) — menu pendaftar akan dibuka.
+
+**Pendaftar** boleh mengurus: Pengumuman, Jadual imam & senarai imam, Kalendar aktiviti (termasuk muat naik poster). Bahagian lain (kandungan agama, infak, maklumat surau, tetapan) hanya untuk pentadbir.
 
 ## Log masuk & kata laluan
-- Log masuk dengan emel dan kata laluan yang dicipta oleh superadmin.
+- Log masuk dengan emel dan kata laluan anda.
 - **Lupa kata laluan?** → masukkan emel → buka pautan dalam emel **menggunakan pelayar yang sama** → tetapkan kata laluan baharu (≥ 10 aksara, huruf + nombor).
 - Tekan **Log keluar** selepas selesai, terutama pada komputer awam.
 
@@ -53,10 +60,11 @@ Muat naik **kod QR rasmi** (PNG dikekalkan tajam), isi nama penerima, bank dan t
 ## Maklumat Surau
 Sejarah, visi, misi, jawatankuasa, kemudahan, aktiviti tetap, galeri, telefon, emel dan pautan Google Maps. Ruang kosong dipaparkan sebagai "belum dibekalkan".
 
-## Pentadbir (superadmin sahaja)
-1. Jemput akaun di Supabase → Authentication → Users → *Invite user*.
-2. Portal → **Pentadbir** → masukkan emel → pilih peranan → *Beri peranan*.
-3. *Tarik balik* untuk membuang akses. Anda tidak boleh mengubah peranan sendiri.
+## Pendaftar & kelulusan (pentadbir)
+1. Portal → **Pendaftar & kelulusan** → senarai *Menunggu kelulusan* (nama, jawatan, emel, tarikh daftar).
+2. Sahkan identiti orang tersebut (cth. AJK yang dikenali) → **Luluskan** (peranan Pendaftar) atau **Tolak**.
+3. **Tarik balik** untuk membuang akses pendaftar yang tidak lagi bertugas.
+4. Superadmin sahaja boleh **Jadikan pentadbir** atau menarik balik pentadbir. Tiada sesiapa boleh mengubah peranan sendiri.
 
 ## Rekod perubahan
 Setiap tambah/ubah/padam direkod bersama emel pentadbir dan masa. Rekod tidak boleh dipadam.

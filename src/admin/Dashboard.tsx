@@ -4,6 +4,7 @@ import { Archive, BookOpen, CalendarClock, CalendarDays, CloudDownload, Megaphon
 import { supabase } from '../services/supabase';
 import { getPrayerData, ZONE } from '../services/prayerTimes';
 import { useToast } from '../components/Feedback';
+import { useAuth } from '../hooks/useAuth';
 import { addDays, formatISO, todayKey } from '../utils/date';
 import { KUIZ } from '../data/kuiz';
 import { HADIS40 } from '../data/hadis40';
@@ -22,6 +23,8 @@ interface Stats {
 
 export function Dashboard() {
   const [s, setS] = useState<Stats | null>(null);
+  const { role } = useAuth();
+  const isAdmin = role === 'admin' || role === 'superadmin';
   const toast = useToast();
   const load = async () => {
     if (!supabase) return;
@@ -89,6 +92,7 @@ export function Dashboard() {
     <div>
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <h1 className="mr-auto text-2xl font-extrabold">Papan Pemuka</h1>
+        {!isAdmin && <span className="chip bg-brand-100 text-brand-700">Pendaftar: pengumuman · jadual imam · kalendar</span>}
         <button className="btn3d ghost sm" onClick={load}>
           <RefreshCw size={16} /> Muat semula
         </button>
@@ -101,8 +105,8 @@ export function Dashboard() {
             <Card to="/admin/pengumuman" icon={Megaphone} n={s.annActive} l="Pengumuman aktif" c="#fca5a5" />
             <Card to="/admin/pengumuman" icon={CalendarClock} n={s.annUpcoming} l="Pengumuman akan datang" c="#fdba74" />
             <Card to="/admin/kalendar" icon={CalendarDays} n={s.events.length} l="Program 30 hari" c="#fde68a" />
-            <Card to="/admin/kuiz" icon={BookOpen} n={s.content} l="Kandungan pembelajaran" c="#6ee7b7" />
-            <Card to="/admin/video" icon={Video} n={s.videos} l="Video pembelajaran" c="#a5b4fc" />
+            <Card to={isAdmin ? '/admin/kuiz' : '/admin'} icon={BookOpen} n={s.content} l="Kandungan pembelajaran" c="#6ee7b7" />
+            <Card to={isAdmin ? '/admin/video' : '/admin'} icon={Video} n={s.videos} l="Video pembelajaran" c="#a5b4fc" />
             <Card to="/admin/jadual-imam" icon={Users} n={s.imamToday.length} l="Slot imam hari ini" c="#86efac" />
           </div>
           <div className="mt-4 grid gap-4 lg:grid-cols-2">
@@ -142,9 +146,11 @@ export function Dashboard() {
               <button className="btn3d ghost sm" onClick={archive}>
                 <Archive size={16} /> Arkibkan pengumuman tamat tempoh
               </button>
-              <button className="btn3d ghost sm" onClick={cachePrayer}>
-                <CloudDownload size={16} /> Simpan sandaran waktu solat (JAKIM)
-              </button>
+              {isAdmin && (
+                <button className="btn3d ghost sm" onClick={cachePrayer}>
+                  <CloudDownload size={16} /> Simpan sandaran waktu solat (JAKIM)
+                </button>
+              )}
             </div>
           </div>
         </>

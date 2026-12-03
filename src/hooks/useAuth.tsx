@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from '../services/supabase';
 
-export type AdminRole = 'superadmin' | 'admin' | null;
+export type AdminRole = 'superadmin' | 'admin' | 'pendaftar' | null;
 interface AuthCtx {
   session: Session | null;
   role: AdminRole;
@@ -26,7 +26,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     // Peranan disahkan di pelayan melalui fungsi SQL my_role() (SECURITY DEFINER) + RLS
     const { data, error } = await supabase.rpc('my_role');
-    setRole(!error && (data === 'superadmin' || data === 'admin') ? data : null);
+    setRole(!error && (data === 'superadmin' || data === 'admin' || data === 'pendaftar') ? data : null);
   };
 
   useEffect(() => {

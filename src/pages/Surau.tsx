@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { CalendarDays, HandCoins, Info, Landmark, Megaphone, MessageSquareText, Users } from 'lucide-react';
-import { PageHeader } from '../components/ui';
+import { PageHeader, PendaftarBanner } from '../components/ui';
 import { MosqueHero } from '../components/Illustrations';
 
 const ITEMS = [
@@ -43,6 +43,7 @@ export default function Surau() {
           </Link>
         ))}
       </div>
+      <PendaftarBanner />
     </div>
   );
 }

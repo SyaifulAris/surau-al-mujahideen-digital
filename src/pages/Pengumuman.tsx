@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Archive, Megaphone } from 'lucide-react';
 import { AnnouncementCard, KATEGORI_PENGUMUMAN } from '../components/AnnouncementCard';
 import { DataStatus } from '../components/DataStatus';
-import { EmptyState, PageHeader } from '../components/ui';
+import { EmptyState, PageHeader, PendaftarButton } from '../components/ui';
 import { useTable } from '../hooks/useTable';
 import { qAnnouncements, qArchivedAnnouncements } from '../services/content';
 import type { Announcement } from '../types';
@@ -17,7 +17,7 @@ export default function Pengumuman() {
   const list = src.rows.filter((a) => cat === 'Semua' || a.category === cat);
   return (
     <div>
-      <PageHeader title="Pengumuman Surau" subtitle="Dikemas kini secara langsung oleh wakil surau" icon={Megaphone} c={['#fca5a5', '#b91c1c']} />
+      <PageHeader title="Pengumuman Surau" subtitle="Dikemas kini secara langsung oleh wakil surau" icon={Megaphone} c={['#fca5a5', '#b91c1c']} right={<PendaftarButton label="Kemas kini" compact />} />
       <div className="mb-3 flex gap-2">
         <button className={cx('btn3d sm', tab !== 'aktif' && 'ghost')} onClick={() => setTab('aktif')}>
           <Megaphone size={16} /> Terkini

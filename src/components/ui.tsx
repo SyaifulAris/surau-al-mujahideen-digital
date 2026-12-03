@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowLeft, BadgeCheck, ExternalLink, X, ShieldAlert } from 'lucide-react';
+import { ArrowLeft, BadgeCheck, ExternalLink, X, ShieldAlert, UserCog } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { cx, safeUrl } from '../utils/misc';
 import type { SourceRef } from '../types';
@@ -156,4 +156,27 @@ export function Pill({ children, tone = 'brand' }: { children: ReactNode; tone?:
     red: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-200'
   }[tone];
   return <span className={cx('chip', t)}>{children}</span>;
+}
+
+/** Butang ke Login Pendaftar (wakil surau kemas kini pengumuman / jadual imam / kalendar) */
+export function PendaftarButton({ label = 'Login Pendaftar', compact }: { label?: string; compact?: boolean }) {
+  return (
+    <Link to="/admin" className={cx('btn3d ghost sm', compact && 'px-3!')} title="Login Pendaftar — kemas kini pengumuman & jadual imam" aria-label="Login Pendaftar">
+      <UserCog size={17} />
+      <span className={compact ? 'hidden sm:inline' : undefined}>{label}</span>
+    </Link>
+  );
+}
+
+export function PendaftarBanner() {
+  return (
+    <Link to="/admin" className="clay press mt-6 flex items-center gap-3 p-3.5">
+      <Icon3D icon={UserCog} c={['#cbd5e1', '#142c44']} size={44} />
+      <div className="min-w-0 flex-1">
+        <p className="font-extrabold text-navy-700 dark:text-white">Login Pendaftar</p>
+        <p className="text-xs text-navy-400 dark:text-navy-200">Untuk wakil/AJK surau: kemas kini pengumuman, jadual imam & kalendar</p>
+      </div>
+      <span className="font-bold text-brand-600 dark:text-brand-200">→</span>
+    </Link>
+  );
 }

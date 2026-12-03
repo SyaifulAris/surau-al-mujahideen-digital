@@ -21,7 +21,7 @@ const EXTRA = [
   { to: '/aduan', label: 'Aduan & Cadangan', icon: MessageSquareText },
   { to: '/tetapan', label: 'Tetapan', icon: Settings },
   { to: '/pasang', label: 'Pasang Aplikasi', icon: Smartphone },
-  { to: '/admin', label: 'Login Pentadbir', icon: Lock }
+  { to: '/admin', label: 'Login Pendaftar', icon: Lock }
 ];
 
 export function AppLayout() {

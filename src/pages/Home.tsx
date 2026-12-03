@@ -6,7 +6,7 @@ import { PrayerCard } from '../components/PrayerCard';
 import { HadithOfDay } from '../components/HadithOfDay';
 import { AnnouncementCard } from '../components/AnnouncementCard';
 import { DataStatus } from '../components/DataStatus';
-import { EmptyState, SectionTitle } from '../components/ui';
+import { EmptyState, PendaftarBanner, SectionTitle } from '../components/ui';
 import { useTable } from '../hooks/useTable';
 import { usePrayerData } from '../hooks/usePrayerTimes';
 import { useNow } from '../hooks/useNow';
@@ -130,7 +130,7 @@ export default function Home() {
             ))}
         </div>
       ) : (
-        <EmptyState icon={Users} title="Jadual imam hari ini belum diterbitkan" text="Wakil surau mengemas kini jadual melalui Portal Pentadbir." />
+        <EmptyState icon={Users} title="Jadual imam hari ini belum diterbitkan" text="Wakil surau mengemas kini jadual melalui Login Pendaftar." />
       )}
       <DataStatus status={imam.status} updatedAt={imam.updatedAt} onRetry={imam.reload} />
 
@@ -148,6 +148,8 @@ export default function Home() {
         </div>
         <BookOpen className="hidden sm:block" />
       </Link>
+
+      <PendaftarBanner />
     </div>
   );
 }
