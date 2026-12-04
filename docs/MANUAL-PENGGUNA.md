@@ -28,6 +28,7 @@ Pilih tahap **Junior (5–8)**, **Intermediate (9–12)** atau **Advanced (13+ &
 - **Jom Betulkan Saf:** seret watak ke bulatan, atau ketik watak kemudian ketik bulatan. Tekan *Semak*. Hijau = afdal, kuning = sah tetapi kurang afdal, merah = menjejaskan kesahan solat.
 - **Kuiz Video Interaktif:** video sebenar surau berhenti sendiri, jawab soalan, kemudian *Teruskan video*.
 - **Misi Anak Soleh:** ibu bapa bantu tandakan misi harian; muat turun sijil di **Pencapaian Saya**.
+- **Jejak Sirah** — peta 6 tahap (nabi-nabi, Rasulullah ﷺ di Makkah & Madinah, para sahabat) untuk setiap peringkat Junior/Intermediate/Advanced. Dapatkan ≥50% untuk membuka tahap seterusnya; ⭐ hingga ⭐⭐⭐. Jenis soalan: Betul/Salah, pilih jawapan, *Siapakah Aku?* dan susun garis masa. Lepasi semua tahap untuk lencana **Ahli Sirah**.
 - XP & lencana disimpan pada telefon anda sahaja dan **bukan ukuran pahala**. XP harian dihadkan supaya anak tidak bermain berlebihan.
 
 ## Surau

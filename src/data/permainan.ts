@@ -432,7 +432,8 @@ export const BADGES = [
   { id: 'sahabat-hadis', nama: 'Sahabat Hadis', syarat: 'Baca 10 hadis atau skor ≥80% Teka Hadis', icon: '📜', warna: ['#fde68a', '#b45309'] },
   { id: 'anak-beradab', nama: 'Anak Beradab', syarat: 'Lengkapkan 10 Misi Anak Soleh', icon: '🌟', warna: ['#f9a8d4', '#db2777'] },
   { id: 'pencinta-ilmu', nama: 'Pencinta Ilmu', syarat: 'Kumpul 500 XP pembelajaran', icon: '📚', warna: ['#c4b5fd', '#6d28d9'] },
-  { id: 'detektif', nama: 'Detektif Cilik', syarat: 'Selesaikan satu babak Detektif Kesilapan', icon: '🔍', warna: ['#93c5fd', '#1d4ed8'] }
+  { id: 'detektif', nama: 'Detektif Cilik', syarat: 'Selesaikan satu babak Detektif Kesilapan', icon: '🔍', warna: ['#93c5fd', '#1d4ed8'] },
+  { id: 'ahli-sirah', nama: 'Ahli Sirah', syarat: 'Buka & lepasi semua 6 tahap Jejak Sirah dalam satu peringkat', icon: '🧭', warna: ['#fde68a', '#b45309'] }
 ] as const;
 export type BadgeId = (typeof BADGES)[number]['id'];
 

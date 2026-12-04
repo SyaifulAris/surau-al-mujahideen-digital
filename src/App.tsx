@@ -43,6 +43,7 @@ const GameMisi = L(() => import('./games/MisiAnakSoleh'));
 const VideoKuiz = L(() => import('./games/VideoKuiz'));
 const AdminApp = L(() => import('./admin/AdminApp'));
 const Tajwid = L(() => import('./pages/Tajwid'));
+const GameSirah = L(() => import('./games/JejakSirah'));
 const TajwidDetail = L(() => import('./pages/TajwidDetail'));
 const TajwidKuiz = L(() => import('./pages/TajwidKuiz'));
 
@@ -81,6 +82,7 @@ export default function App() {
                   <Route path="permainan/detektif" element={<GameDetektif />} />
                   <Route path="permainan/memori" element={<GameMemori />} />
                   <Route path="permainan/misi" element={<GameMisi />} />
+                  <Route path="permainan/sirah" element={<GameSirah />} />
                   <Route path="permainan/video" element={<VideoKuiz />} />
                   <Route path="permainan/video/:id" element={<VideoKuiz />} />
                   <Route path="pencapaian" element={<Pencapaian />} />

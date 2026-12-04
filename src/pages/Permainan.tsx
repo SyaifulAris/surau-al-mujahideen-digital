@@ -16,7 +16,8 @@ export const GAMES = [
   { to: '/permainan/kuiz', no: 7, t: 'Kuiz Islam Harian', d: '10 kategori, 3 tahap', e: '❓', c: ['#fca5a5', '#b91c1c'] },
   { to: '/permainan/detektif', no: 8, t: 'Detektif Kesilapan', d: 'Cari apa perlu dibetulkan', e: '🔍', c: ['#a5b4fc', '#3730a3'] },
   { to: '/permainan/memori', no: 9, t: 'Memori Islam', d: 'Kad terbalik 3D', e: '🃏', c: ['#f9a8d4', '#be185d'] },
-  { to: '/permainan/misi', no: 10, t: 'Misi Anak Soleh', d: 'Misi harian & sijil', e: '🌟', c: ['#86efac', '#15803d'] }
+  { to: '/permainan/misi', no: 10, t: 'Misi Anak Soleh', d: 'Misi harian & sijil', e: '🌟', c: ['#86efac', '#15803d'] },
+  { to: '/permainan/sirah', no: 11, t: 'Jejak Sirah', d: 'Nabi-nabi, Rasulullah ﷺ & sahabat · 6 tahap', e: '🐪', c: ['#fde68a', '#b45309'] }
 ] as const;
 
 export default function Permainan() {

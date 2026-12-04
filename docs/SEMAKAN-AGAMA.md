@@ -23,6 +23,11 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 7. **Kuiz Video Interaktif** — 7 soalan berdasarkan video sebenar surau (`src/data/videoKuiz.ts`), termasuk rujukan Sahih al-Bukhari bab mendahulukan kanan ketika masuk masjid.
 8. Nota khilaf (qunut Subuh, lafaz niat, sentuhan kulit membatalkan wuduk, "Sayyidina" dalam selawat).
 
+### Permainan Jejak Sirah (`src/data/sirah.ts`)
+- Fakta 25 nabi & rasul, sirah Nabi Muhammad ﷺ (Makkah & Madinah) dan 21 sahabat/sahabiah; ±50 soalan tulisan tangan, 7 kenyataan Betul/Salah, 13 set garis masa.
+- **82 rujukan ayat al-Quran telah disemak automatik** (kata kunci Arab wujud dalam ayat yang dirujuk). Rujukan hadis (nombor Sahih al-Bukhari/Muslim/al-Tirmizi) dan kitab sirah perlu disahkan oleh ustaz.
+- Perhatian khusus: anak yang hendak disembelih (Nabi Ismail — pandangan majoriti), "Israil" = Nabi Yaakub (tafsir), urutan zaman dalam soalan garis masa, umur Nabi ﷺ ketika berkahwin (25 tahun) dan tempoh dakwah sembunyi (±3 tahun).
+
 ### Tajwid: Hukum Mad (`src/data/tajwid.ts`)
 - 16 hukum mad (riwayat Hafs 'an 'Asim, toriq al-Syatibiyyah): takrif, cara kenal dalam mushaf, cara bacaan, kadar harakat, nota pengecualian dan penerangan setiap contoh.
 - Perlu disemak oleh guru Al-Quran bertauliah, terutamanya kadar harakat (mad jaiz munfasil 4/5, mad 'arid 2/4/6, huruf 'ain 4/6), pengecualian mad silah (25:69, 39:7) dan bacaan tashil bagi mad farqi / ءَآلْـَٔـٰنَ.
