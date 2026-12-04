@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { CalendarSync, ChevronLeft, ChevronRight, CopyPlus, Download, Eye, Loader2, Plus, Save, Send, Upload, UserPlus } from 'lucide-react';
+import { CalendarSync, ChevronLeft, ChevronRight, CopyPlus, Download, Eye, FileSpreadsheet, Loader2, Plus, Save, Send, Upload, UserPlus } from 'lucide-react';
 import { supabase } from '../services/supabase';
 import { Modal } from '../components/ui';
 import { useToast } from '../components/Feedback';
 import type { ImamProfile, PrayerSlot } from '../types';
 import { addDays, dowOf, formatTarikh, HARI, mondayOf, todayKey } from '../utils/date';
-import { parseCsv, toCsv } from '../utils/csv';
+import { parseImamCsv, toWideCsv, type ImportResult } from './imamCsv';
 import { downloadFile } from '../utils/ics';
 import { cx } from '../utils/misc';
 
@@ -29,6 +29,7 @@ export function ImamManager() {
   const [preview, setPreview] = useState(false);
   const [newImam, setNewImam] = useState('');
   const [repeat, setRepeat] = useState(4);
+  const [imp, setImp] = useState<(ImportResult & { file: string }) | null>(null);
   const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(week, i)), [week]);
   const slotFor = (d: string, s: PrayerSlot): PrayerSlot => (dowOf(d) === 5 && s === 'zohor' ? 'jumaat' : s);
 
@@ -116,27 +117,64 @@ export function ImamManager() {
     loadImams();
   };
 
+  const norm = (n: string) => n.replace(/\s+/g, ' ').trim().toLowerCase();
   const exportCsv = async () => {
-    const { data } = await supabase!.from('imam_schedules').select('date,prayer,imam_name,note,status,imam_profiles(name)').gte('date', addDays(week, -28)).lte('date', addDays(week, 34)).order('date');
-    const rows = (data || []).map((r: any) => ({ tarikh: r.date, waktu: r.prayer, imam: r.imam_profiles?.name || r.imam_name, catatan: r.note || '', status: r.status }));
-    downloadFile(`jadual-imam-${week}.csv`, '﻿' + toCsv(rows, ['tarikh', 'waktu', 'imam', 'catatan', 'status']), 'text/csv');
+    const from = addDays(week, -28);
+    const to = addDays(week, 34);
+    const { data } = await supabase!.from('imam_schedules').select('date,prayer,imam_name,imam_profiles(name)').gte('date', from).lte('date', to).order('date');
+    const m = new Map<string, string>();
+    for (const r of (data || []) as any[]) m.set(`${r.date}|${r.prayer}`, r.imam_profiles?.name || r.imam_name || '');
+    const dates = Array.from({ length: 63 }, (_, i) => addDays(from, i));
+    downloadFile(`jadual-imam-${from}-hingga-${to}.csv`, toWideCsv(dates, (d, sl) => m.get(`${d}|${sl}`) || ''), 'text/csv');
+  };
+  const downloadTemplate = () => {
+    const [y, mo] = week.split('-').map(Number);
+    const first = `${y}-${String(mo).padStart(2, '0')}-01`;
+    const n = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+    const dates = Array.from({ length: n }, (_, i) => addDays(first, i));
+    downloadFile(`templat-jadual-imam-${first.slice(0, 7)}.csv`, toWideCsv(dates, () => ''), 'text/csv');
   };
   const importCsv = async (file: File) => {
-    const rows = parseCsv(await file.text());
-    const valid: { date: string; prayer: string; imam_id: string | null; imam_name: string | null; note: string | null; status: string }[] = [];
-    const bad: number[] = [];
-    rows.forEach((r, i) => {
-      const date = r.tarikh || r.date;
-      const prayer = (r.waktu || r.prayer || '').toLowerCase();
-      const name = r.imam || r.nama || '';
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !['subuh', 'zohor', 'asar', 'maghrib', 'isyak', 'jumaat'].includes(prayer) || !name) return bad.push(i + 2);
-      const im = imams.find((x) => x.name.toLowerCase() === name.toLowerCase());
-      valid.push({ date, prayer, imam_id: im?.id || null, imam_name: im ? null : name, note: r.catatan || r.note || null, status: 'draft' });
+    const r = parseImamCsv(await file.text());
+    if (!r.format || !r.rows.length)
+      return toast('Format tidak dikenali. Gunakan lajur TARIKH,SUBUH,ZOHOR,ASAR,MAGHRIB,ISYAK (tekan "Templat CSV" untuk contoh).', 'warn');
+    setImp({ ...r, file: file.name });
+  };
+  const newNames = useMemo(() => {
+    if (!imp) return [];
+    const known = new Set(imams.map((i) => norm(i.name)));
+    const out = new Map<string, string>();
+    for (const r of imp.rows) if (!known.has(norm(r.name))) out.set(norm(r.name), r.name);
+    return [...out.values()];
+  }, [imp, imams]);
+  const confirmImport = async (status: 'draft' | 'published') => {
+    if (!imp) return;
+    setBusy(true);
+    let list = imams;
+    if (newNames.length) {
+      const { data, error } = await supabase!.from('imam_profiles').insert(newNames.map((name) => ({ name }))).select('*');
+      if (error) {
+        setBusy(false);
+        return toast(error.message, 'warn');
+      }
+      list = [...imams, ...((data as ImamProfile[]) || [])];
+    }
+    const byName = new Map(list.map((i) => [norm(i.name), i.id]));
+    const rows = imp.rows.map((r) => {
+      const id = byName.get(norm(r.name)) || null;
+      return { date: r.date, prayer: r.prayer, imam_id: id, imam_name: id ? null : r.name, note: r.note, status };
     });
-    if (!valid.length) return toast('Tiada baris sah. Format: tarikh (YYYY-MM-DD), waktu, imam, catatan.', 'warn');
-    const { error } = await supabase!.from('imam_schedules').upsert(valid, { onConflict: 'date,prayer' });
-    toast(error ? error.message : `${valid.length} baris diimport sebagai draf${bad.length ? `; baris tidak sah: ${bad.slice(0, 8).join(', ')}` : ''}.`, error ? 'warn' : 'ok');
-    loadWeek();
+    let err: string | null = null;
+    for (let i = 0; i < rows.length && !err; i += 200) {
+      const { error } = await supabase!.from('imam_schedules').upsert(rows.slice(i, i + 200), { onConflict: 'date,prayer' });
+      if (error) err = error.message;
+    }
+    setBusy(false);
+    if (err) return toast(err, 'warn');
+    toast(status === 'published' ? `${rows.length} slot diimport & diterbitkan — dipaparkan kepada jemaah sekarang.` : `${rows.length} slot diimport sebagai draf. Semak dan terbitkan setiap minggu.`);
+    setImp(null);
+    await loadImams();
+    setWeek(mondayOf(rows[0].date));
   };
 
   const active = imams.filter((i) => i.active);
@@ -173,8 +211,20 @@ export function ImamManager() {
         </span>
         <label className="btn3d ghost sm cursor-pointer">
           <Upload size={16} /> Import CSV
-          <input type="file" accept=".csv,text/csv" className="hidden" onChange={(e) => e.target.files?.[0] && importCsv(e.target.files[0])} />
+          <input
+            type="file"
+            accept=".csv,text/csv,text/plain"
+            className="hidden"
+            onChange={(e) => {
+              const f = e.target.files?.[0];
+              e.target.value = '';
+              if (f) importCsv(f);
+            }}
+          />
         </label>
+        <button className="btn3d ghost sm" onClick={downloadTemplate} title="Templat kosong untuk bulan ini">
+          <FileSpreadsheet size={16} /> Templat CSV
+        </button>
         <button className="btn3d ghost sm" onClick={exportCsv}>
           <Download size={16} /> Eksport CSV
         </button>
@@ -269,6 +319,53 @@ export function ImamManager() {
           {!imams.length && <p className="text-sm text-navy-400">Belum ada imam. Tambah nama imam yang bertugas di surau.</p>}
         </div>
       </div>
+
+      <Modal open={!!imp} onClose={() => !busy && setImp(null)} title="Semak sebelum import" wide>
+        {imp && (
+          <div className="grid gap-3 text-sm">
+            <p>
+              Fail <b>{imp.file}</b> ({imp.format === 'lebar' ? 'format jadual: TARIKH, SUBUH…ISYAK' : 'format senarai: tarikh, waktu, imam'}) —{' '}
+              <b>{imp.rows.length} slot</b> dari <b>{formatTarikh(imp.rows[0].date, { pendek: true })}</b> hingga <b>{formatTarikh(imp.rows[imp.rows.length - 1].date, { pendek: true })}</b>.
+            </p>
+            <div className="clay-inset max-h-64 overflow-auto p-2">
+              <table className="w-full text-xs">
+                <tbody>
+                  {imp.rows.slice(0, 60).map((r) => (
+                    <tr key={`${r.date}|${r.prayer}`} className="border-b border-navy-50 dark:border-navy-600">
+                      <td className="py-1 pr-2 whitespace-nowrap">
+                        {HARI[dowOf(r.date)]}, {formatTarikh(r.date, { pendek: true })}
+                      </td>
+                      <td className="pr-2 font-bold">{LBL[r.prayer]}</td>
+                      <td>{r.name}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              {imp.rows.length > 60 && <p className="mt-1 text-center text-navy-400">… dan {imp.rows.length - 60} slot lagi</p>}
+            </div>
+            {newNames.length > 0 && (
+              <p className="rounded-xl bg-brand-50 p-2 dark:bg-brand-900/30">
+                Imam baharu akan ditambah ke senarai: <b>{newNames.join(', ')}</b>
+              </p>
+            )}
+            {imp.bad.length > 0 && (
+              <p className="rounded-xl bg-gold-50 p-2 text-gold-700 dark:bg-gold-700/20">
+                Baris diabaikan: {imp.bad.slice(0, 6).map((b) => `baris ${b.line} (${b.reason})`).join('; ')}
+                {imp.bad.length > 6 ? '…' : ''}
+              </p>
+            )}
+            <p className="text-xs text-navy-400">Slot kosong dalam fail tidak mengubah jadual sedia ada. Slot pada tarikh yang sama akan digantikan. Zohor pada hari Jumaat disimpan sebagai solat Jumaat.</p>
+            <div className="flex flex-wrap gap-2">
+              <button className="btn3d" disabled={busy} onClick={() => confirmImport('published')}>
+                {busy ? <Loader2 className="animate-spin" size={16} /> : <Send size={16} />} Import & terbitkan
+              </button>
+              <button className="btn3d ghost" disabled={busy} onClick={() => confirmImport('draft')}>
+                <Save size={16} /> Import sebagai draf
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
 
       <Modal open={preview} onClose={() => setPreview(false)} title="Pratonton paparan awam" wide>
         <table className="w-full text-sm">

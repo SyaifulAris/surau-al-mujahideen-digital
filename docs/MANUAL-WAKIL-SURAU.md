@@ -37,7 +37,11 @@ Butang **Terbit** menerbitkan serta-merta. Semua peranti jemaah dikemas kini sec
 3. **Simpan draf** (kuning) → **Pratonton** → **Terbitkan minggu ini** (hijau).
 4. **Salin minggu lepas** — salin jadual minggu sebelumnya. **Ulang corak** — salin minggu ini ke 1–12 minggu seterusnya (sebagai draf).
 5. **Perubahan saat akhir:** tukar imam, isi *Catatan perubahan* (cth. "Imam asal bermusafir"), tekan *Terbitkan*.
-6. **Import CSV:** lajur `tarikh,waktu,imam,catatan` (tarikh `YYYY-MM-DD`, waktu `subuh/zohor/asar/maghrib/isyak/jumaat`). **Eksport CSV** untuk backup/cetak.
+6. **Import CSV (sebulan sekali gus):** tekan **Templat CSV** → isi dalam Excel/Google Sheets → simpan sebagai CSV → **Import CSV** → semak → **Import & terbitkan** (atau *Import sebagai draf*).
+   - Format jadual: `TARIKH,SUBUH,ZOHOR,ASAR,MAGHRIB,ISYAK` — satu baris sehari. Lajur `JUMAAT` pilihan; Zohor pada hari Jumaat disimpan sebagai solat Jumaat.
+   - Tarikh: `2026-12-01` atau `01/12/2026` (hari/bulan/tahun). Pemisah koma, titik koma atau tab diterima.
+   - Sel kosong = tiada perubahan. Nama imam baharu ditambah ke senarai secara automatik (ejaan dikekalkan).
+   - Format senarai `tarikh,waktu,imam,catatan` juga masih diterima. **Eksport CSV** menghasilkan format jadual yang sama untuk backup/cetak.
 
 ## Kalendar Aktiviti
 Tambah aktiviti dengan tarikh, masa, lokasi, poster dan pautan. Jemaah boleh menyimpan ke kalendar telefon (.ics).

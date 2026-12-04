@@ -7,12 +7,26 @@ export function toCsv(rows: Record<string, unknown>[], headers: string[]) {
   return [headers.join(','), ...rows.map((r) => headers.map((h) => cell(r[h])).join(','))].join('\r\n');
 }
 
+/** Teka pemisah daripada baris pertama (Excel di sesetengah negara menggunakan ; atau tab) */
+function guessDelimiter(t: string) {
+  const first = t.split(/\r?\n/, 1)[0] || '';
+  const count = (ch: string) => first.split(ch).length - 1;
+  const cands: [string, number][] = [
+    [',', count(',')],
+    [';', count(';')],
+    ['\t', count('\t')]
+  ];
+  cands.sort((a, b) => b[1] - a[1]);
+  return cands[0][1] > 0 ? cands[0][0] : ',';
+}
+
 export function parseCsv(text: string): Record<string, string>[] {
   const rows: string[][] = [];
   let row: string[] = [];
   let cur = '';
   let q = false;
   const t = text.replace(/^\uFEFF/, '');
+  const delim = guessDelimiter(t);
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
     if (q) {
@@ -22,7 +36,7 @@ export function parseCsv(text: string): Record<string, string>[] {
       } else if (c === '"') q = false;
       else cur += c;
     } else if (c === '"') q = true;
-    else if (c === ',') {
+    else if (c === delim) {
       row.push(cur);
       cur = '';
     } else if (c === '\n' || c === '\r') {
@@ -39,6 +53,6 @@ export function parseCsv(text: string): Record<string, string>[] {
   }
   const clean = rows.filter((r) => r.some((c) => c.trim() !== ''));
   if (!clean.length) return [];
-  const head = clean[0].map((h) => h.trim().toLowerCase());
+  const head = clean[0].map((h) => h.trim().toLowerCase().replace(/\s+/g, ' '));
   return clean.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? '').trim()])));
 }
