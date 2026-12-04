@@ -143,6 +143,17 @@ export default function Home() {
       </SectionTitle>
       <HadithOfDay />
 
+      <Link to="/ilmu/tajwid" className="clay tilt flex items-center gap-4 overflow-hidden bg-gradient-to-r from-teal-600 to-navy-700 p-5! text-white">
+        <span className="arabic text-4xl text-gold-200 animate-float">آ</span>
+        <div className="flex-1">
+          <p className="text-lg font-extrabold">
+            Tajwid: Hukum Mad <span className="chip ml-1 bg-gold-400 align-middle text-[10px] text-navy-800">BAHARU</span>
+          </p>
+          <p className="text-sm text-white/85">16 hukum mad dengan contoh ayat & audio bacaan Syeikh Al-Husary.</p>
+        </div>
+        <BookOpen className="hidden sm:block" />
+      </Link>
+
       <Link to="/permainan" className="clay tilt flex items-center gap-4 overflow-hidden bg-gradient-to-r from-violet-500 to-fuchsia-500 p-5! text-white">
         <span className="text-5xl animate-float">🎮</span>
         <div className="flex-1">

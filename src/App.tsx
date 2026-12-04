@@ -42,6 +42,9 @@ const GameMemori = L(() => import('./games/MemoriGame'));
 const GameMisi = L(() => import('./games/MisiAnakSoleh'));
 const VideoKuiz = L(() => import('./games/VideoKuiz'));
 const AdminApp = L(() => import('./admin/AdminApp'));
+const Tajwid = L(() => import('./pages/Tajwid'));
+const TajwidDetail = L(() => import('./pages/TajwidDetail'));
+const TajwidKuiz = L(() => import('./pages/TajwidKuiz'));
 
 export default function App() {
   return (
@@ -64,6 +67,9 @@ export default function App() {
                   <Route path="ilmu/hadis-40/:no" element={<HadisDetail />} />
                   <Route path="ilmu/zikir-doa" element={<ZikirDoa />} />
                   <Route path="ilmu/tasbih" element={<Tasbih />} />
+                  <Route path="ilmu/tajwid" element={<Tajwid />} />
+                  <Route path="ilmu/tajwid/kuiz" element={<TajwidKuiz />} />
+                  <Route path="ilmu/tajwid/:id" element={<TajwidDetail />} />
                   <Route path="permainan" element={<Permainan />} />
                   <Route path="permainan/saf" element={<GameSaf />} />
                   <Route path="permainan/wuduk" element={<GameSusun mode="wuduk" />} />

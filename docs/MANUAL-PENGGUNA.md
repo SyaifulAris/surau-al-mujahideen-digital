@@ -19,6 +19,7 @@ Telefon: bar bawah **Utama · Ilmu · Permainan · Surau · Lagi**. Komputer: me
 - **Panduan Solat** — asas, solat berjemaah dan permasalahan harian, dengan ilustrasi saf, sumber dan kuiz pendek.
 - **Maksud Bacaan Solat** — Arab, rumi, terjemahan ayat demi ayat; audio al-Fatihah; *Mod hafazan* menyembunyikan terjemahan (ketik untuk lihat).
 - **Fiqh Harian & Video** — taip soalan (cth. "Bagaimana solat jika sakit?") untuk mencari kandungan aplikasi, atau terus ke carian rasmi Mufti WP.
+- **Tajwid: Hukum Mad** — 16 hukum mad dengan meter harakat, contoh ayat (perkataan disorot), audio perkataan & ayat penuh (Syeikh Al-Husary), mod perlahan/ulang, dan kuiz 10 soalan.
 - **Hadis 40** — 42 hadis, cari, ♥ kegemaran, *Sambung bacaan*, kemajuan bacaan.
 - **Zikir & Doa** dan **Tasbih Digital** (sasaran 33/100/tersuai, getaran pada Android).
 

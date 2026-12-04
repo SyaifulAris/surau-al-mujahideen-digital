@@ -8,6 +8,7 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 | Teks Arab 42 Hadis 40 Imam Nawawi (termasuk sanad & catatan riwayat) | hadith-api (fawazahmed0), edisi `ara-nawawi` | `src/data/hadis40-ar.json` |
 | Teks Arab al-Fatihah, Ayat al-Kursi, al-Ikhlas, al-Falaq, an-Nas, 17:24, 14:41, 21:87, 3:173, 2:201, 20:114 | Tanzil *Quran Simple* (quran-api) | `src/data/bacaanSolat.ts`, `src/data/zikirDoa.ts` |
 | Terjemahan ayat al-Quran | Tafsir Pimpinan ar-Rahman (Basmeih) melalui quran-api | sama |
+| Teks Uthmani 39 contoh ayat Tajwid (hukum mad) + audio perkataan | Quran.com API v4; audio ayat Syeikh Al-Husary (EveryAyah.com) — semua URL audio disahkan wujud | `src/data/tajwid-ayat.json` |
 
 ## B. Draf kerja pembangun — PERLU disemak
 1. **Terjemahan Bahasa Melayu 42 Hadis 40**, tema, pengajaran, contoh aplikasi dan kuiz (`src/data/hadis40.ts`). Perhatian khusus: Hadis 8, 14, 28 (nota konteks), 38, 41 (status sanad — al-Nawawi: hasan sahih; Ibn Rajab: lemah).
@@ -21,6 +22,10 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 6. **Permainan:** penilaian afdal/sah/tidak sah dalam *Jom Betulkan Saf*; 12 senario *Apa Perlu Saya Buat?*; 60 soalan *Kuiz Islam Harian*; item *Detektif Kesilapan*; pasangan *Memori Islam*; langkah *Susun Wuduk/Solat* (`src/data/permainan.ts`, `src/data/kuiz.ts`).
 7. **Kuiz Video Interaktif** — 7 soalan berdasarkan video sebenar surau (`src/data/videoKuiz.ts`), termasuk rujukan Sahih al-Bukhari bab mendahulukan kanan ketika masuk masjid.
 8. Nota khilaf (qunut Subuh, lafaz niat, sentuhan kulit membatalkan wuduk, "Sayyidina" dalam selawat).
+
+### Tajwid: Hukum Mad (`src/data/tajwid.ts`)
+- 16 hukum mad (riwayat Hafs 'an 'Asim, toriq al-Syatibiyyah): takrif, cara kenal dalam mushaf, cara bacaan, kadar harakat, nota pengecualian dan penerangan setiap contoh.
+- Perlu disemak oleh guru Al-Quran bertauliah, terutamanya kadar harakat (mad jaiz munfasil 4/5, mad 'arid 2/4/6, huruf 'ain 4/6), pengecualian mad silah (25:69, 39:7) dan bacaan tashil bagi mad farqi / ءَآلْـَٔـٰنَ.
 
 ## C. Tidak dijana oleh aplikasi
 - Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).

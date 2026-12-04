@@ -1,0 +1,813 @@
+{
+ "source": {
+  "text": "Quran.com API v4 (teks Uthmani, KFGQPC/Tanzil)",
+  "wordAudio": "Quran.com (audio perkataan demi perkataan)",
+  "ayahAudio": "EveryAyah.com — Syeikh Mahmoud Khalil Al-Husary (murattal, riwayat Hafs)"
+ },
+ "surah": {
+  "1": "Al-Fatihah",
+  "2": "Al-Baqarah",
+  "4": "An-Nisa",
+  "6": "Al-An'am",
+  "10": "Yunus",
+  "19": "Maryam",
+  "20": "Taha",
+  "26": "Ash-Shu'ara",
+  "27": "An-Naml",
+  "38": "Sad",
+  "50": "Qaf",
+  "66": "At-Tahrim",
+  "68": "Al-Qalam",
+  "69": "Al-Haqqah",
+  "80": "'Abasa",
+  "85": "Al-Buruj",
+  "95": "At-Tin",
+  "104": "Al-Humazah",
+  "106": "Quraysh",
+  "109": "Al-Kafirun",
+  "110": "An-Nasr"
+ },
+ "examples": {
+  "asli": [
+   {
+    "key": "2:30",
+    "hl": 1,
+    "words": [
+     "وَإِذْ",
+     "قَالَ",
+     "رَبُّكَ",
+     "لِلْمَلَـٰٓئِكَةِ",
+     "إِنِّى",
+     "جَاعِلٌۭ",
+     "فِى",
+     "ٱلْأَرْضِ",
+     "خَلِيفَةًۭ ۖ",
+     "قَالُوٓا۟",
+     "أَتَجْعَلُ",
+     "فِيهَا",
+     "مَن",
+     "يُفْسِدُ",
+     "فِيهَا",
+     "وَيَسْفِكُ",
+     "ٱلدِّمَآءَ",
+     "وَنَحْنُ",
+     "نُسَبِّحُ",
+     "بِحَمْدِكَ",
+     "وَنُقَدِّسُ",
+     "لَكَ ۖ",
+     "قَالَ",
+     "إِنِّىٓ",
+     "أَعْلَمُ",
+     "مَا",
+     "لَا",
+     "تَعْلَمُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_030_002.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002030.mp3",
+    "translit": "qāla"
+   },
+   {
+    "key": "2:8",
+    "hl": 3,
+    "words": [
+     "وَمِنَ",
+     "ٱلنَّاسِ",
+     "مَن",
+     "يَقُولُ",
+     "ءَامَنَّا",
+     "بِٱللَّهِ",
+     "وَبِٱلْيَوْمِ",
+     "ٱلْـَٔاخِرِ",
+     "وَمَا",
+     "هُم",
+     "بِمُؤْمِنِينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_008_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002008.mp3",
+    "translit": "yaqūlu"
+   },
+   {
+    "key": "2:11",
+    "hl": 1,
+    "words": [
+     "وَإِذَا",
+     "قِيلَ",
+     "لَهُمْ",
+     "لَا",
+     "تُفْسِدُوا۟",
+     "فِى",
+     "ٱلْأَرْضِ",
+     "قَالُوٓا۟",
+     "إِنَّمَا",
+     "نَحْنُ",
+     "مُصْلِحُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_011_002.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002011.mp3",
+    "translit": "qīla"
+   }
+  ],
+  "tabii-harfi": [
+   {
+    "key": "20:1",
+    "hl": 0,
+    "words": [
+     "طه"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/020_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/020001.mp3",
+    "translit": "tta-ha"
+   },
+   {
+    "key": "19:1",
+    "hl": 0,
+    "words": [
+     "كٓهيعٓصٓ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/019_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/019001.mp3",
+    "translit": "kaf-ha-ya-ain-sad"
+   }
+  ],
+  "wajib-muttasil": [
+   {
+    "key": "110:1",
+    "hl": 1,
+    "words": [
+     "إِذَا",
+     "جَآءَ",
+     "نَصْرُ",
+     "ٱللَّهِ",
+     "وَٱلْفَتْحُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/110_001_002.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/110001.mp3",
+    "translit": "jāa"
+   },
+   {
+    "key": "2:19",
+    "hl": 3,
+    "words": [
+     "أَوْ",
+     "كَصَيِّبٍۢ",
+     "مِّنَ",
+     "ٱلسَّمَآءِ",
+     "فِيهِ",
+     "ظُلُمَـٰتٌۭ",
+     "وَرَعْدٌۭ",
+     "وَبَرْقٌۭ",
+     "يَجْعَلُونَ",
+     "أَصَـٰبِعَهُمْ",
+     "فِىٓ",
+     "ءَاذَانِهِم",
+     "مِّنَ",
+     "ٱلصَّوَٰعِقِ",
+     "حَذَرَ",
+     "ٱلْمَوْتِ ۚ",
+     "وَٱللَّهُ",
+     "مُحِيطٌۢ",
+     "بِٱلْكَـٰفِرِينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_019_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002019.mp3",
+    "translit": "l-samāi"
+   }
+  ],
+  "jaiz-munfasil": [
+   {
+    "key": "109:2",
+    "hl": 0,
+    "words": [
+     "لَآ",
+     "أَعْبُدُ",
+     "مَا",
+     "تَعْبُدُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/109_002_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/109002.mp3",
+    "translit": "lā"
+   },
+   {
+    "key": "95:4",
+    "hl": 3,
+    "words": [
+     "لَقَدْ",
+     "خَلَقْنَا",
+     "ٱلْإِنسَـٰنَ",
+     "فِىٓ",
+     "أَحْسَنِ",
+     "تَقْوِيمٍۢ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/095_004_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/095004.mp3",
+    "translit": "fī"
+   },
+   {
+    "key": "66:6",
+    "hl": 3,
+    "words": [
+     "يَـٰٓأَيُّهَا",
+     "ٱلَّذِينَ",
+     "ءَامَنُوا۟",
+     "قُوٓا۟",
+     "أَنفُسَكُمْ",
+     "وَأَهْلِيكُمْ",
+     "نَارًۭا",
+     "وَقُودُهَا",
+     "ٱلنَّاسُ",
+     "وَٱلْحِجَارَةُ",
+     "عَلَيْهَا",
+     "مَلَـٰٓئِكَةٌ",
+     "غِلَاظٌۭ",
+     "شِدَادٌۭ",
+     "لَّا",
+     "يَعْصُونَ",
+     "ٱللَّهَ",
+     "مَآ",
+     "أَمَرَهُمْ",
+     "وَيَفْعَلُونَ",
+     "مَا",
+     "يُؤْمَرُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/066_006_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/066006.mp3",
+    "translit": "qū"
+   }
+  ],
+  "badal": [
+   {
+    "key": "2:9",
+    "hl": 3,
+    "words": [
+     "يُخَـٰدِعُونَ",
+     "ٱللَّهَ",
+     "وَٱلَّذِينَ",
+     "ءَامَنُوا۟",
+     "وَمَا",
+     "يَخْدَعُونَ",
+     "إِلَّآ",
+     "أَنفُسَهُمْ",
+     "وَمَا",
+     "يَشْعُرُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_009_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002009.mp3",
+    "translit": "āmanū"
+   },
+   {
+    "key": "106:2",
+    "hl": 0,
+    "words": [
+     "إِۦلَـٰفِهِمْ",
+     "رِحْلَةَ",
+     "ٱلشِّتَآءِ",
+     "وَٱلصَّيْفِ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/106_002_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/106002.mp3",
+    "translit": "īlāfihim"
+   }
+  ],
+  "silah-towilah": [
+   {
+    "key": "104:3",
+    "hl": 2,
+    "words": [
+     "يَحْسَبُ",
+     "أَنَّ",
+     "مَالَهُۥٓ",
+     "أَخْلَدَهُۥ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/104_003_003.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/104003.mp3",
+    "translit": "mālahu"
+   },
+   {
+    "key": "2:255",
+    "hl": 23,
+    "words": [
+     "ٱللَّهُ",
+     "لَآ",
+     "إِلَـٰهَ",
+     "إِلَّا",
+     "هُوَ",
+     "ٱلْحَىُّ",
+     "ٱلْقَيُّومُ ۚ",
+     "لَا",
+     "تَأْخُذُهُۥ",
+     "سِنَةٌۭ",
+     "وَلَا",
+     "نَوْمٌۭ ۚ",
+     "لَّهُۥ",
+     "مَا",
+     "فِى",
+     "ٱلسَّمَـٰوَٰتِ",
+     "وَمَا",
+     "فِى",
+     "ٱلْأَرْضِ ۗ",
+     "مَن",
+     "ذَا",
+     "ٱلَّذِى",
+     "يَشْفَعُ",
+     "عِندَهُۥٓ",
+     "إِلَّا",
+     "بِإِذْنِهِۦ ۚ",
+     "يَعْلَمُ",
+     "مَا",
+     "بَيْنَ",
+     "أَيْدِيهِمْ",
+     "وَمَا",
+     "خَلْفَهُمْ ۖ",
+     "وَلَا",
+     "يُحِيطُونَ",
+     "بِشَىْءٍۢ",
+     "مِّنْ",
+     "عِلْمِهِۦٓ",
+     "إِلَّا",
+     "بِمَا",
+     "شَآءَ ۚ",
+     "وَسِعَ",
+     "كُرْسِيُّهُ",
+     "ٱلسَّمَـٰوَٰتِ",
+     "وَٱلْأَرْضَ ۖ",
+     "وَلَا",
+     "يَـُٔودُهُۥ",
+     "حِفْظُهُمَا ۚ",
+     "وَهُوَ",
+     "ٱلْعَلِىُّ",
+     "ٱلْعَظِيمُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_255_024.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002255.mp3",
+    "translit": "ʿindahu"
+   }
+  ],
+  "arid-lissukun": [
+   {
+    "key": "1:2",
+    "hl": 3,
+    "words": [
+     "ٱلْحَمْدُ",
+     "لِلَّهِ",
+     "رَبِّ",
+     "ٱلْعَـٰلَمِينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/001_002_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/001002.mp3",
+    "translit": "l-ʿālamīna"
+   },
+   {
+    "key": "1:4",
+    "hl": 2,
+    "words": [
+     "مَـٰلِكِ",
+     "يَوْمِ",
+     "ٱلدِّينِ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/001_004_003.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/001004.mp3",
+    "translit": "l-dīni"
+   },
+   {
+    "key": "1:5",
+    "hl": 3,
+    "words": [
+     "إِيَّاكَ",
+     "نَعْبُدُ",
+     "وَإِيَّاكَ",
+     "نَسْتَعِينُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/001_005_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/001005.mp3",
+    "translit": "nastaʿīnu"
+   }
+  ],
+  "lin": [
+   {
+    "key": "106:1",
+    "hl": 1,
+    "words": [
+     "لِإِيلَـٰفِ",
+     "قُرَيْشٍ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/106_001_002.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/106001.mp3",
+    "translit": "qurayshin"
+   },
+   {
+    "key": "106:3",
+    "hl": 3,
+    "words": [
+     "فَلْيَعْبُدُوا۟",
+     "رَبَّ",
+     "هَـٰذَا",
+     "ٱلْبَيْتِ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/106_003_004.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/106003.mp3",
+    "translit": "l-bayti"
+   },
+   {
+    "key": "106:4",
+    "hl": 6,
+    "words": [
+     "ٱلَّذِىٓ",
+     "أَطْعَمَهُم",
+     "مِّن",
+     "جُوعٍۢ",
+     "وَءَامَنَهُم",
+     "مِّنْ",
+     "خَوْفٍۭ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/106_004_007.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/106004.mp3",
+    "translit": "khawfin"
+   }
+  ],
+  "lazim-kalimi-muthaqqal": [
+   {
+    "key": "1:7",
+    "hl": 8,
+    "words": [
+     "صِرَٰطَ",
+     "ٱلَّذِينَ",
+     "أَنْعَمْتَ",
+     "عَلَيْهِمْ",
+     "غَيْرِ",
+     "ٱلْمَغْضُوبِ",
+     "عَلَيْهِمْ",
+     "وَلَا",
+     "ٱلضَّآلِّينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/001_007_009.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/001007.mp3",
+    "translit": "l-ḍālīna"
+   },
+   {
+    "key": "69:1",
+    "hl": 0,
+    "words": [
+     "ٱلْحَآقَّةُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/069_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/069001.mp3",
+    "translit": "al-ḥāqatu"
+   },
+   {
+    "key": "80:33",
+    "hl": 2,
+    "words": [
+     "فَإِذَا",
+     "جَآءَتِ",
+     "ٱلصَّآخَّةُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/080_033_003.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/080033.mp3",
+    "translit": "l-ṣākhatu"
+   }
+  ],
+  "lazim-kalimi-mukhaffaf": [
+   {
+    "key": "10:51",
+    "hl": 6,
+    "words": [
+     "أَثُمَّ",
+     "إِذَا",
+     "مَا",
+     "وَقَعَ",
+     "ءَامَنتُم",
+     "بِهِۦٓ ۚ",
+     "ءَآلْـَٔـٰنَ",
+     "وَقَدْ",
+     "كُنتُم",
+     "بِهِۦ",
+     "تَسْتَعْجِلُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/010_051_007.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/010051.mp3",
+    "translit": "āl'āna"
+   },
+   {
+    "key": "10:91",
+    "hl": 0,
+    "words": [
+     "ءَآلْـَٔـٰنَ",
+     "وَقَدْ",
+     "عَصَيْتَ",
+     "قَبْلُ",
+     "وَكُنتَ",
+     "مِنَ",
+     "ٱلْمُفْسِدِينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/010_091_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/010091.mp3",
+    "translit": "āl'āna"
+   }
+  ],
+  "lazim-harfi-muthaqqal": [
+   {
+    "key": "2:1",
+    "hl": 0,
+    "words": [
+     "الٓمٓ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002001.mp3",
+    "translit": "alif-lam-meem"
+   },
+   {
+    "key": "26:1",
+    "hl": 0,
+    "words": [
+     "طسٓمٓ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/026_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/026001.mp3",
+    "translit": "tta-seen-meem"
+   }
+  ],
+  "lazim-harfi-mukhaffaf": [
+   {
+    "key": "50:1",
+    "hl": 0,
+    "words": [
+     "قٓ ۚ",
+     "وَٱلْقُرْءَانِ",
+     "ٱلْمَجِيدِ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/050_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/050001.mp3",
+    "translit": "qaf"
+   },
+   {
+    "key": "68:1",
+    "hl": 0,
+    "words": [
+     "نٓ ۚ",
+     "وَٱلْقَلَمِ",
+     "وَمَا",
+     "يَسْطُرُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/068_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/068001.mp3",
+    "translit": "noon"
+   },
+   {
+    "key": "38:1",
+    "hl": 0,
+    "words": [
+     "صٓ ۚ",
+     "وَٱلْقُرْءَانِ",
+     "ذِى",
+     "ٱلذِّكْرِ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/038_001_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/038001.mp3",
+    "translit": "sad"
+   }
+  ],
+  "silah-qasirah": [
+   {
+    "key": "110:3",
+    "hl": 4,
+    "words": [
+     "فَسَبِّحْ",
+     "بِحَمْدِ",
+     "رَبِّكَ",
+     "وَٱسْتَغْفِرْهُ ۚ",
+     "إِنَّهُۥ",
+     "كَانَ",
+     "تَوَّابًۢا"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/110_003_005.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/110003.mp3",
+    "translit": "innahu"
+   },
+   {
+    "key": "85:13",
+    "hl": 0,
+    "words": [
+     "إِنَّهُۥ",
+     "هُوَ",
+     "يُبْدِئُ",
+     "وَيُعِيدُ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/085_013_001.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/085013.mp3",
+    "translit": "innahu"
+   }
+  ],
+  "iwad": [
+   {
+    "key": "110:3",
+    "hl": 6,
+    "words": [
+     "فَسَبِّحْ",
+     "بِحَمْدِ",
+     "رَبِّكَ",
+     "وَٱسْتَغْفِرْهُ ۚ",
+     "إِنَّهُۥ",
+     "كَانَ",
+     "تَوَّابًۢا"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/110_003_007.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/110003.mp3",
+    "translit": "tawwāban"
+   },
+   {
+    "key": "110:2",
+    "hl": 6,
+    "words": [
+     "وَرَأَيْتَ",
+     "ٱلنَّاسَ",
+     "يَدْخُلُونَ",
+     "فِى",
+     "دِينِ",
+     "ٱللَّهِ",
+     "أَفْوَاجًۭا"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/110_002_007.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/110002.mp3",
+    "translit": "afwājan"
+   }
+  ],
+  "tamkin": [
+   {
+    "key": "4:86",
+    "hl": 1,
+    "words": [
+     "وَإِذَا",
+     "حُيِّيتُم",
+     "بِتَحِيَّةٍۢ",
+     "فَحَيُّوا۟",
+     "بِأَحْسَنَ",
+     "مِنْهَآ",
+     "أَوْ",
+     "رُدُّوهَآ ۗ",
+     "إِنَّ",
+     "ٱللَّهَ",
+     "كَانَ",
+     "عَلَىٰ",
+     "كُلِّ",
+     "شَىْءٍ",
+     "حَسِيبًا"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/004_086_002.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/004086.mp3",
+    "translit": "ḥuyyītum"
+   },
+   {
+    "key": "2:61",
+    "hl": 51,
+    "words": [
+     "وَإِذْ",
+     "قُلْتُمْ",
+     "يَـٰمُوسَىٰ",
+     "لَن",
+     "نَّصْبِرَ",
+     "عَلَىٰ",
+     "طَعَامٍۢ",
+     "وَٰحِدٍۢ",
+     "فَٱدْعُ",
+     "لَنَا",
+     "رَبَّكَ",
+     "يُخْرِجْ",
+     "لَنَا",
+     "مِمَّا",
+     "تُنۢبِتُ",
+     "ٱلْأَرْضُ",
+     "مِنۢ",
+     "بَقْلِهَا",
+     "وَقِثَّآئِهَا",
+     "وَفُومِهَا",
+     "وَعَدَسِهَا",
+     "وَبَصَلِهَا ۖ",
+     "قَالَ",
+     "أَتَسْتَبْدِلُونَ",
+     "ٱلَّذِى",
+     "هُوَ",
+     "أَدْنَىٰ",
+     "بِٱلَّذِى",
+     "هُوَ",
+     "خَيْرٌ ۚ",
+     "ٱهْبِطُوا۟",
+     "مِصْرًۭا",
+     "فَإِنَّ",
+     "لَكُم",
+     "مَّا",
+     "سَأَلْتُمْ ۗ",
+     "وَضُرِبَتْ",
+     "عَلَيْهِمُ",
+     "ٱلذِّلَّةُ",
+     "وَٱلْمَسْكَنَةُ",
+     "وَبَآءُو",
+     "بِغَضَبٍۢ",
+     "مِّنَ",
+     "ٱللَّهِ ۗ",
+     "ذَٰلِكَ",
+     "بِأَنَّهُمْ",
+     "كَانُوا۟",
+     "يَكْفُرُونَ",
+     "بِـَٔايَـٰتِ",
+     "ٱللَّهِ",
+     "وَيَقْتُلُونَ",
+     "ٱلنَّبِيِّـۧنَ",
+     "بِغَيْرِ",
+     "ٱلْحَقِّ ۗ",
+     "ذَٰلِكَ",
+     "بِمَا",
+     "عَصَوا۟",
+     "وَّكَانُوا۟",
+     "يَعْتَدُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/002_061_052.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/002061.mp3",
+    "translit": "l-nabiyīna"
+   }
+  ],
+  "farqi": [
+   {
+    "key": "6:143",
+    "hl": 9,
+    "words": [
+     "ثَمَـٰنِيَةَ",
+     "أَزْوَٰجٍۢ ۖ",
+     "مِّنَ",
+     "ٱلضَّأْنِ",
+     "ٱثْنَيْنِ",
+     "وَمِنَ",
+     "ٱلْمَعْزِ",
+     "ٱثْنَيْنِ ۗ",
+     "قُلْ",
+     "ءَآلذَّكَرَيْنِ",
+     "حَرَّمَ",
+     "أَمِ",
+     "ٱلْأُنثَيَيْنِ",
+     "أَمَّا",
+     "ٱشْتَمَلَتْ",
+     "عَلَيْهِ",
+     "أَرْحَامُ",
+     "ٱلْأُنثَيَيْنِ ۖ",
+     "نَبِّـُٔونِى",
+     "بِعِلْمٍ",
+     "إِن",
+     "كُنتُمْ",
+     "صَـٰدِقِينَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/006_143_010.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/006143.mp3",
+    "translit": "āldhakarayni"
+   },
+   {
+    "key": "10:59",
+    "hl": 13,
+    "words": [
+     "قُلْ",
+     "أَرَءَيْتُم",
+     "مَّآ",
+     "أَنزَلَ",
+     "ٱللَّهُ",
+     "لَكُم",
+     "مِّن",
+     "رِّزْقٍۢ",
+     "فَجَعَلْتُم",
+     "مِّنْهُ",
+     "حَرَامًۭا",
+     "وَحَلَـٰلًۭا",
+     "قُلْ",
+     "ءَآللَّهُ",
+     "أَذِنَ",
+     "لَكُمْ ۖ",
+     "أَمْ",
+     "عَلَى",
+     "ٱللَّهِ",
+     "تَفْتَرُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/010_059_014.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/010059.mp3",
+    "translit": "āllahu"
+   },
+   {
+    "key": "27:59",
+    "hl": 8,
+    "words": [
+     "قُلِ",
+     "ٱلْحَمْدُ",
+     "لِلَّهِ",
+     "وَسَلَـٰمٌ",
+     "عَلَىٰ",
+     "عِبَادِهِ",
+     "ٱلَّذِينَ",
+     "ٱصْطَفَىٰٓ ۗ",
+     "ءَآللَّهُ",
+     "خَيْرٌ",
+     "أَمَّا",
+     "يُشْرِكُونَ"
+    ],
+    "wordAudio": "https://audio.qurancdn.com/wbw/027_059_009.mp3",
+    "ayahAudio": "https://everyayah.com/data/Husary_128kbps/027059.mp3",
+    "translit": "āllahu"
+   }
+  ]
+ }
+}
