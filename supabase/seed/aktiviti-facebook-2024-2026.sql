@@ -1,0 +1,112 @@
+-- Arkib aktiviti Surau Al-Mujahideen, Residensi Desa Satumas
+-- Sumber: hantaran awam halaman Facebook surau (https://www.facebook.com/profile.php?id=61577579201283),
+-- Jun 2025 – Sep 2026, disemak pada 24 Dis 2026. Ringkasan ditulis semula; nama jemaah persendirian tidak dimasukkan.
+-- Gambar & video tidak disalin (kebenaran jemaah/kanak-kanak) — setiap rekod memaut ke hantaran asal.
+-- Selamat dijalankan semula: rekod dengan link_url yang sama tidak diduplikasi.
+
+insert into public.events (title, description, category, start_date, end_date, start_time, end_time, location, link_url, status)
+select v.title, v.description, v.category, v.start_date::date, v.end_date::date, v.start_time::time, v.end_time::time, v.location, v.link_url, 'published'
+from (values
+  ('Pengukuran arah kiblat oleh Pejabat Mufti Wilayah Persekutuan',
+   $$Wakil Pejabat Mufti Wilayah Persekutuan dan Masjid Al-Muhsinin mengukur serta mengesahkan arah kiblat surau melalui Sistem e-Kiblat dengan peralatan berketepatan tinggi. Arah kiblat rasmi surau: 292° 33′ 24″.$$,
+   'Penambahbaikan surau', '2024-03-27', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/915823197795912/'),
+  ('Sambutan Maal Hijrah 1447H',
+   $$Bacaan doa akhir tahun 1446H bermula 7.15 malam, diikuti solat Maghrib berjemaah, doa awal tahun 1447H serta bacaan Yasin dan doa.$$,
+   'Hari kebesaran Islam', '2025-06-26', null, '19:15', null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid02AE9XakggJxp19BshppAYUVb4z6R1eSEQ3GyoZe46gJeGR6kNKHUiLsnAvyoeZH7il&id=61577579201283'),
+  ('Solat sunat hajat & bacaan Yasin',
+   $$Solat hajat dan bacaan Yasin atas hajat seorang jemaah, mendoakan keafiatan ahli keluarganya. AJK dan para jemaah turut mendoakan bersama.$$,
+   'Majlis doa & tahlil', '2025-06-29', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/61577579201283/videos/2528559340870019/'),
+  ('Mesyuarat kontinjen perarakan Maulidur Rasul',
+   $$Persediaan kontinjen Surau Al-Mujahideen untuk perarakan sambutan Maulidur Rasul peringkat Masjid Al-Muhsinin.$$,
+   'Mesyuarat & pengurusan', '2025-09-12', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/61577579201283/videos/1255541763040668/'),
+  ('Kontinjen surau dalam Perarakan Maulidur Rasul 1447H',
+   $$Kali pertama kontinjen Surau Al-Mujahideen menyertai perarakan sambutan Maulidur Rasul peringkat Masjid Al-Muhsinin, Taman Danau Desa.$$,
+   'Hari kebesaran Islam', '2025-09-21', null, null, null, 'Masjid Al-Muhsinin, Taman Danau Desa', 'https://www.facebook.com/61577579201283/videos/4036318320013149/'),
+  ('Sambutan Maulidur Rasul 1447H peringkat surau',
+   $$Selepas Maghrib: ceramah perdana oleh Ust. Wan Rahim, lantunan selawat oleh pasukan selawat selepas Isyak, penyampaian cenderahati oleh Pengerusi surau dan jamuan untuk seisi keluarga.$$,
+   'Hari kebesaran Islam', '2025-09-27', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0trmu8aYAxPwTKd18Sgsrhaa5Cj58ihw8iw1Lf5r8NxqCrEFXvWS36xswwMJmptKtl&id=61577579201283'),
+  ('Penyertaan Karnival Sukan Piala MAM 2025',
+   $$Wakil surau dan Residensi Desa Satumas bertanding dalam karnival sukan anjuran Masjid Al-Muhsinin sempena Hari Sukan Negara:
+• Futsal — pasukan Residensi Desa Satumas FC
+• Bowling (18 Okt) — pasukan Mujahideen Kota & Lucky Bowlers
+• Badminton — wakil Residensi Desa Satumas
+• Sukaneka penutup karnival (2 Nov) — ahli kariah surau hadir memeriahkan$$,
+   'Sukan & riadah', '2025-10-01', '2025-11-02', null, null, 'Masjid Al-Muhsinin, Taman Danau Desa', 'https://www.facebook.com/permalink.php?story_fbid=pfbid02uavqRay1sqSjExp1qtpWxm3bC5gqqzf3Je7a8Zomhu1ETPBZyfgZMuDovEh2dcpEl&id=61577579201283'),
+  ('Majlis tahlil dan doa',
+   $$Tahlil dan doa di surau atas jemputan keluarga seorang jemaah.$$,
+   'Majlis doa & tahlil', '2026-01-24', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0oxihtg7U75oujfkjEA5iwJ9CyTfAyY1Ej2edS5FFoJtVifXYQYeTdHDZ2pL8e9V2l&id=61577579201283'),
+  ('AGM Surau 2026 (Annual General Musyawarah)',
+   $$Aturcara: solat Maghrib berjemaah, pembentangan aktiviti dan kewangan surau, pelantikan AJK, usul pengimarahan surau dan jamuan potluck. Turut hadir Ustaz Zul (Naqib/Ketua Imam) dan Ustaz Hafiz (Timbalan Ketua Imam), pegawai Masjid Al-Muhsinin, yang berkongsi nasihat untuk memakmurkan surau.$$,
+   'Mesyuarat & pengurusan', '2026-01-28', null, '19:15', null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid02CaDwzWixtzVQmfZQDqkkj7pBSetPJ1KjzFZy3xaCbzrQDXb7r9Bpv9XXYfTiBErwl&id=61577579201283'),
+  ('Kemudahan baharu: rak kasut & almari besi',
+   $$Hasil sumbangan tabung surau: rak kasut bertempat duduk di ruang lelaki dan wanita, almari besi untuk barangan surau, dan almari besi baharu (menggantikan almari kayu) bagi menyimpan Al-Quran dan Iqra kelas mengaji anak-anak.$$,
+   'Penambahbaikan surau', '2026-02-05', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0wYqUbRhDSETC3wYyXcxb9xLhLQWBFqRb5gPXXhL9kQ6ags1LsvtbTsg8yNd9fmfol&id=61577579201283'),
+  ('Program Tadarus Al-Quran Ramadan',
+   $$Tadarus Al-Quran beramai-ramai setiap malam selepas Isyak, bermula 14 Feb 2026 dan diteruskan sepanjang Ramadan.$$,
+   'Program Ramadan', '2026-02-14', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/4164825450458386/'),
+  ('Solat Terawih berjemaah & moreh Ramadan 1447H',
+   $$Terawih bermula malam 1 Ramadan (18 Feb 2026) dan diteruskan setiap malam, diikuti tadarus Al-Quran serta moreh sumbangan para penginfak.$$,
+   'Program Ramadan', '2026-02-18', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/1247094720706490/'),
+  ('Sehari bersama Al-Quran: Dari Tahajjud hingga Terawih (Nuzul Al-Quran)',
+   $$Sempena 17 Ramadan: qiyamullail dan sahur berjemaah buat julung kalinya bermula 4.30 pagi, solat Subuh berjemaah dan perkongsian hadis, tadarus, solat Zohor dan Asar berjemaah, tahlil sebelum berbuka, dan Iftar Perdana bersama kira-kira 80 jemaah pelbagai peringkat umur.$$,
+   'Program Ramadan', '2026-03-07', null, '04:30', null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0GXg8jYKcqQWGVRhQ7vjhgBb2h9LZmAjvr1BhgnaSTyFjum4ueNxSjX2mnoiH74Npl&id=61577579201283'),
+  ('Qiyamullail malam 23 Ramadan & edaran bubur lambuk',
+   $$Qiyamullail dan sahur berjemaah bermula 4.30 pagi, diikuti Subuh berjemaah dan bacaan hadis. Petangnya (5.00 ptg), 200 pek bubur lambuk dari Kampung Baru KL diedarkan kepada penduduk hasil infak jemaah.$$,
+   'Program Ramadan', '2026-03-13', null, '04:30', null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0WjED2d8ypx9PXFsmqGbQifadrPc9sC2gukCzmMJrbEK8HYqBUat4JpTERjSEnHC4l&id=61577579201283'),
+  ('Program Bimbingan Solat Sempurna',
+   $$Pemantapan solat secara santai dan praktikal bersama Ustaz Dr. Rohaily bin Abd Rahman (Penolong Pengarah JAKIM dan penulis buku). Sesuai untuk semua peringkat umur; jamuan disediakan.$$,
+   'Majlis ilmu', '2026-05-10', null, '08:00', '12:30', 'Ruang Solat Utama, Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid02xLA6zK1XH4D5B1ctsJeBEccp3ave8qTNvj5e5PMYqXYihS7EQYZday56Em74uSjpl&id=61577579201283'),
+  ('Pertandingan Badminton Al-Mujahideen 2026',
+   $$Anjuran surau bersama RDSM Badminton Club, terbuka kepada semua warga RDSM termasuk bukan Muslim (undian kumpulan pada 8 Mei). Dimulakan dengan Subuh berjemaah dan perkongsian tentang sihat dalam Islam, diikuti acara junior.
+Juara: The Hamzah Smasher · Naib juara: Khalid Force · Ketiga: Ibn Sina Squad · Keempat: Jazari Strikes$$,
+   'Sukan & riadah', '2026-05-17', null, '06:00', null, 'Surau dan Dewan RDSM', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0EYZuFvqALBz4aUmZGun6VHS4VRpiBLfhSKRffQYCHDPXjspLar5Rg41XYcrmu2rsl&id=61577579201283'),
+  ('Iftar Perdana Hari Arafah & takbir Aidiladha',
+   $$Berbuka puasa bersama sempena Hari Arafah untuk semua penduduk seisi keluarga, diikuti takbir raya Aidiladha di surau.$$,
+   'Hari kebesaran Islam', '2026-05-26', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid035CSt5SXb3PVdG9LfFKTVxMxhpznzEnzeD5uj9KmRuQ2cQdDZN6UD1YZGrj9usHiHl&id=61577579201283'),
+  ('Kempen Infak Karpet & Pengimarahan Surau',
+   $$Kutipan dana untuk karpet baharu demi keselesaan jemaah dan anak-anak mengaji (1 bahagian = RM50).$$,
+   'Penambahbaikan surau', '2026-06-02', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/1788313962152536/'),
+  ('Sambutan Maal Hijrah 1448H',
+   $$Bacaan doa awal tahun 1448H dan solat sunat hajat, serta Bicara Subuh 1 Muharram bertajuk "Muharram Cahaya Baru" oleh Ustaz Faris Imadi. Makanan disediakan.$$,
+   'Hari kebesaran Islam', '2026-06-17', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid026uaFTuKpuAL7133NNW2LMEAVu5yT39dHQfcq2eL7fcBb9NY7sC5of17hM9E9hvGl&id=61577579201283'),
+  ('Rutin harian bacaan hadis & Tilawah Al-Mulk',
+   $$Surau memulakan bacaan hadis setiap hari selepas Maghrib dan Subuh, serta Tilawah Surah Al-Mulk selepas Isyak.$$,
+   'Majlis ilmu', '2026-06-19', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/4456055454611224/'),
+  ('Pemasangan karpet baharu surau',
+   $$Karpet khas dipasang demi keselesaan jemaah, hasil kempen infak karpet.$$,
+   'Penambahbaikan surau', '2026-07-22', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0RvrNG2KTR4uX5Cix8g5KrPidFrUPBc3891HQqwuDM6YmTKpR4RgUK1Zk15RHKvhal&id=61577579201283'),
+  ('Bicara Subuh: Antara Dua Hijrah',
+   $$Bersama Al-Fadhil Ust. Zaim Zamri — menelaah kisah hijrah Nabi Musa A.S. dan Bani Israel dari Mesir ke Baitul Maqdis serta hijrah Nabi SAW (rujukan: Asy-Syu'ara' 26:61–62, Al-Baqarah 2:61, Taha 20:88). Sarapan disediakan.$$,
+   'Majlis ilmu', '2026-07-25', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid029CC4RVLQdqsiCjymhcF4Av54cV1R2ouiBQHvU5HatTKm3mgvMqRxgq9fRmS8Xz5El&id=61577579201283'),
+  ('Rehlah & hiking keluarga di Bukit Gasing',
+   $$Jemaah dan AJK surau membawa keluarga menyertai program rehlah dan hiking anjuran Masjid Al-Muhsinin.$$,
+   'Sukan & riadah', '2026-07-26', null, null, null, 'Bukit Gasing', 'https://www.facebook.com/reel/1330826652565288/'),
+  ('Sistem PA baharu surau',
+   $$Sistem PA baharu dipasang hasil sumbangan tabung surau, untuk keselesaan jemaah ketika beribadah.$$,
+   'Penambahbaikan surau', '2026-08-01', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0rbwYXnNAmY28ggAtWjHjcrgXXaaNb4HdaNBiwkoCjy9qq7oeMruc9ExR4hLfrApzl&id=61577579201283'),
+  ('Bacaan Yasin & tahlil malam Jumaat',
+   $$Bacaan Yasin dan tahlil selepas Maghrib atas hajat keluarga seorang jemaah, dengan juadah dan potluck untuk merapatkan silaturahim.$$,
+   'Majlis doa & tahlil', '2026-08-13', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid0R5GeU1fmwELnGeyAoYqEdVp9RcrqoUMhb8HTCwTVnodhidY4WgV442TQSJK7Q5Uql&id=61577579201283'),
+  ('Program Bacaan Al-Quran 1 Hari 1 Muka Surat',
+   $$Program baharu surau: bacaan Al-Quran satu muka surat sehari berserta terjemahan, dipandu oleh Ust. Bahrin.$$,
+   'Majlis ilmu', '2026-09-10', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/reel/1827765878639628/'),
+  ('Sambutan Maulidur Rasul 1448H peringkat surau',
+   $$Ceramah oleh Al-Fadhil Hafiz Ustaz Wan Adam bertajuk "Mencintai Rasulullah, Syariat Ditaati dan Manhaj Diteladani", diserikan dengan lantunan selawat. Dihadiri lebih 100 jemaah.$$,
+   'Hari kebesaran Islam', '2026-09-19', null, null, null, 'Surau Al-Mujahideen', 'https://www.facebook.com/permalink.php?story_fbid=pfbid031Zfsq4FTT5vBEu2p5HbJv8e2GUcie94YCMjk1vUYyaDkFaSiovw2S6nRshAiaJGTl&id=61577579201283')
+) as v(title, description, category, start_date, end_date, start_time, end_time, location, link_url)
+where not exists (select 1 from public.events e where e.link_url = v.link_url);
+
+-- Aktiviti tetap (dipaparkan di halaman Tentang Surau)
+update public.mosque_information set activities = array[
+  'Solat fardu berjemaah',
+  'Bacaan hadis selepas solat Maghrib dan Subuh',
+  'Tilawah Surah Al-Mulk selepas solat Isyak',
+  'Bacaan Al-Quran 1 hari 1 muka surat berserta terjemahan (dipandu Ust. Bahrin)',
+  'Bicara Subuh bersama penceramah jemputan',
+  'Kelas mengaji Al-Quran & Iqra anak-anak',
+  'Bacaan Yasin, tahlil & solat hajat atas jemputan jemaah',
+  'Program Ramadan: Terawih, tadarus selepas Isyak, moreh, qiyamullail & Iftar Perdana',
+  'Sambutan Maal Hijrah, Maulidur Rasul, Nuzul Al-Quran & Hari Arafah',
+  'Edaran bubur lambuk & jamuan komuniti',
+  'Sukan & riadah: Pertandingan Badminton Al-Mujahideen, Karnival Sukan Piala MAM'
+], updated_at = now();
