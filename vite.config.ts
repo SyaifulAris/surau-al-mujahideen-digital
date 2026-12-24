@@ -40,7 +40,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,png,svg,jpg,woff2,json}'],
-          globIgnores: ['**/videos/**', '**/*vietnamese*', '**/404.html'],
+          globIgnores: ['**/videos/**', '**/images/aktiviti/**', '**/*vietnamese*', '**/404.html'],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
           navigateFallback: 'index.html',
           cleanupOutdatedCaches: true,
@@ -57,6 +57,15 @@ export default defineConfig(({ command, mode, isPreview }) => {
                 cacheName: 'waktu-solat-api',
                 networkTimeoutSeconds: 6,
                 expiration: { maxEntries: 12, maxAgeSeconds: 60 * 60 * 24 * 45 }
+              }
+            },
+            {
+              urlPattern: ({ url }) => url.pathname.includes('/images/aktiviti/'),
+              handler: 'CacheFirst',
+              options: {
+                cacheName: 'gambar-aktiviti',
+                expiration: { maxEntries: 250, maxAgeSeconds: 60 * 60 * 24 * 60 },
+                cacheableResponse: { statuses: [0, 200] }
               }
             },
             {

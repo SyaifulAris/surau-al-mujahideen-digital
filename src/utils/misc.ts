@@ -1,5 +1,5 @@
 export function cx(...c: (string | false | null | undefined)[]) {
-  return c.filter(Boolean).join(" ");
+  return c.filter(Boolean).join(' ');
 }
 
 /** Kocok deterministik (seed) — supaya susunan pilihan stabil dalam satu sesi */
@@ -31,28 +31,20 @@ export function hashStr(s: string) {
 }
 
 /** Kocok pilihan jawapan dan kembalikan indeks jawapan baharu */
-export function shuffleOptions(
-  options: string[],
-  answer: number,
-  seed: number,
-) {
-  const idx = seededShuffle(
-    options.map((_, i) => i),
-    seed,
-  );
+export function shuffleOptions(options: string[], answer: number, seed: number) {
+  const idx = seededShuffle(options.map((_, i) => i), seed);
   return { options: idx.map((i) => options[i]), answer: idx.indexOf(answer) };
 }
 
 export const BASE = import.meta.env.BASE_URL;
-export const asset = (p: string) =>
-  p.startsWith("http") ? p : `${BASE}${p.replace(/^\//, "")}`;
+export const asset = (p: string) => (p.startsWith('http') ? p : `${BASE}${p.replace(/^\//, '')}`);
 
 export function youtubeId(url: string): string | null {
   try {
     const u = new URL(url);
-    if (u.hostname === "youtu.be") return u.pathname.slice(1) || null;
-    if (u.hostname.endsWith("youtube.com")) {
-      if (u.pathname === "/watch") return u.searchParams.get("v");
+    if (u.hostname === 'youtu.be') return u.pathname.slice(1) || null;
+    if (u.hostname.endsWith('youtube.com')) {
+      if (u.pathname === '/watch') return u.searchParams.get('v');
       const m = u.pathname.match(/^\/(embed|shorts|live)\/([\w-]{6,})/);
       if (m) return m[2];
     }
@@ -62,19 +54,13 @@ export function youtubeId(url: string): string | null {
   return null;
 }
 
-export const ytThumb = (id: string) =>
-  `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+export const ytThumb = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 
 export function safeUrl(url: string | null | undefined): string | null {
   if (!url) return null;
   try {
     const u = new URL(url, window.location.href);
-    return u.protocol === "https:" ||
-      u.protocol === "http:" ||
-      u.protocol === "mailto:" ||
-      u.protocol === "tel:"
-      ? u.href
-      : null;
+    return u.protocol === 'https:' || u.protocol === 'http:' || u.protocol === 'mailto:' || u.protocol === 'tel:' ? u.href : null;
   } catch {
     return null;
   }
@@ -82,7 +68,7 @@ export function safeUrl(url: string | null | undefined): string | null {
 
 export function vibrate(ms: number | number[]) {
   try {
-    if ("vibrate" in navigator) navigator.vibrate(ms);
+    if ('vibrate' in navigator) navigator.vibrate(ms);
   } catch {
     /* tidak disokong (contoh: iPhone) */
   }
@@ -92,13 +78,10 @@ export function vibrate(ms: number | number[]) {
 export function assetUrl(path: string | null | undefined): string | null {
   if (!path) return null;
   if (/^https?:\/\//i.test(path)) return safeUrl(path);
-  if (/^[\w./-]+$/.test(path) && !path.includes(".."))
-    return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, "")}`;
+  if (/^[\w./-]+$/.test(path) && !path.includes('..')) return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
   return null;
 }
 
 /** Halaman Facebook rasmi Surau Al-Mujahideen, Residensi Desa Satumas */
-export const FB_SURAU =
-  "https://www.facebook.com/profile.php?id=61577579201283";
-export const isFacebook = (url: string | null | undefined) =>
-  !!url && /^https:\/\/(www\.|web\.|m\.)?facebook\.com\//i.test(url);
+export const FB_SURAU = 'https://www.facebook.com/profile.php?id=61577579201283';
+export const isFacebook = (url: string | null | undefined) => !!url && /^https:\/\/(www\.|web\.|m\.)?facebook\.com\//i.test(url);

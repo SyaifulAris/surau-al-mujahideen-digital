@@ -30,6 +30,11 @@ for (let i = 0; i < 2; i++) {
   try { await ex(M2A); await ex(M2B); } catch (e) { console.log('MIGRATION 2 ERROR:', e.message, e.position, e.where); process.exit(1); }
 }
 console.log('✓ Pendaftar migrations ran twice (idempotent)');
+const M3 = readFileSync(new URL('../migrations/20261224100000_event_photos.sql', import.meta.url), 'utf8');
+for (let i = 0; i < 2; i++) {
+  try { await ex(M3); } catch (e) { console.log('MIGRATION 3 ERROR:', e.message, e.position, e.where); process.exit(1); }
+}
+console.log('✓ Event photos migration ran twice (idempotent)');
 
 const SUPER = '11111111-1111-1111-1111-111111111111', USER = '22222222-2222-2222-2222-222222222222', ADMIN2 = '33333333-3333-3333-3333-333333333333';
 await ex(`insert into auth.users values ('${SUPER}','super@surau.my'),('${USER}','user@x.my'),('${ADMIN2}','ajk@surau.my')`);
@@ -143,3 +148,19 @@ await as('authenticated', SUPER, async () => {
   await expectOk('superadmin promotes registrant to admin', () => ex(`select approve_registration('${REG2}','admin')`));
   await expectOk('audit trail of pendaftar changes', async () => (await q(`select count(*)::int n from audit_logs where changed_by='${REG}'`)).rows[0].n + ' rows by pendaftar');
 });
+
+// --- Arkib aktiviti + album gambar (seed FB) ---
+{
+  const SEED = readFileSync(new URL('../seed/aktiviti-facebook-2024-2026.sql', import.meta.url), 'utf8');
+  await ex('reset role');
+  await ex(SEED); await ex(SEED); // boleh dijalankan semula tanpa pendua
+  const r = (await db.query(`select count(*)::int n, count(*) filter (where cardinality(photos) > 0)::int berfoto, coalesce(sum(cardinality(photos)),0)::int foto from public.events where link_url like '%facebook.com%'`)).rows[0];
+  console.log(r.n === 27 && r.berfoto === 24 && r.foto === 88 ? '✓ seed arkib: 27 aktiviti, 24 beralbum, 88 gambar' : '✗ seed arkib salah ' + JSON.stringify(r)); if (!(r.n === 27 && r.foto === 88)) process.exitCode = 1;
+  await expectFail('photos javascript: URL', () => db.query(`insert into public.events (title, start_date, photos) values ('Ujian foto', '2026-01-01', array['javascript:alert(1)'])`));
+  await expectFail('photos http (bukan https)', () => db.query(`insert into public.events (title, start_date, photos) values ('Ujian foto', '2026-01-01', array['http://x.com/a.jpg'])`));
+  await expectFail('photos > 24', () => db.query(`insert into public.events (title, start_date, photos) select 'Ujian foto', '2026-01-01', array_agg('images/a' || g || '.jpg') from generate_series(1,25) g`));
+  await expectOk('photos https + relatif', async () => (await db.query(`insert into public.events (title, start_date, photos) values ('Ujian foto', '2026-01-01', array['images/aktiviti/x.jpg','https://jzevcbynhrtdecieqsmm.supabase.co/storage/v1/object/public/media/aktiviti/a.jpg']) returning cardinality(photos) n`)).rows[0].n);
+  const anon = await as('anon', null, async () => (await db.query(`select count(*)::int n from public.events where cardinality(photos) > 0`)).rows[0].n);
+  console.log(anon >= 24 ? '✓ anon boleh baca album aktiviti terbit' : '✗ anon tidak nampak album'); if (anon < 24) process.exitCode = 1;
+}
+

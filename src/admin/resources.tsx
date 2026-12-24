@@ -58,7 +58,7 @@ export const EVENTS: ResourceConfig = {
   workflow: 'simple',
   order: { column: 'start_date' },
   searchKeys: ['title', 'description', 'category', 'location'],
-  defaults: { title: '', category: KATEGORI_AKTIVITI[0], status: 'draft', location: 'Surau Al-Mujahideen' },
+  defaults: { title: '', category: KATEGORI_AKTIVITI[0], status: 'draft', location: 'Surau Al-Mujahideen', photos: [] },
   fields: [
     { key: 'title', label: 'Tajuk aktiviti', type: 'text', required: true },
     { key: 'category', label: 'Kategori', type: 'select', options: KATEGORI_AKTIVITI, half: true },
@@ -69,6 +69,7 @@ export const EVENTS: ResourceConfig = {
     { key: 'end_time', label: 'Masa tamat', type: 'time', half: true },
     { key: 'description', label: 'Penerangan', type: 'textarea' },
     { key: 'poster_url', label: 'Poster', type: 'image', folder: 'aktiviti' },
+    { key: 'photos', label: 'Album gambar aktiviti', type: 'gallery', folder: 'aktiviti' },
     { key: 'link_url', label: 'Pautan', type: 'url' }
   ],
   primary: (r) => s(r.title),

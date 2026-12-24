@@ -110,3 +110,32 @@ update public.mosque_information set activities = array[
   'Edaran bubur lambuk & jamuan komuniti',
   'Sukan & riadah: Pertandingan Badminton Al-Mujahideen, Karnival Sukan Piala MAM'
 ], updated_at = now();
+
+-- Album gambar (daripada hantaran FB yang sama; disimpan dalam app di public/images/aktiviti/).
+-- Tidak dimasukkan: poster ber-QR bayaran/infak, poster bernombor telefon, papan nama peserta, gambar kabur/berulang, hantaran acara junior.
+update public.events e set photos = v.photos from (values
+  ('reel/915823197795912', array['images/aktiviti/kiblat-2024-1.jpg', 'images/aktiviti/kiblat-2024-2.jpg', 'images/aktiviti/kiblat-2024-3.jpg']::text[]),
+  ('pfbid02AE9X', array['images/aktiviti/maal-hijrah-1447-1.jpg', 'images/aktiviti/maal-hijrah-1447-2.jpg', 'images/aktiviti/maal-hijrah-1447-3.jpg', 'images/aktiviti/maal-hijrah-1447-4.jpg']::text[]),
+  ('videos/1255541763040668', array['images/aktiviti/kontinjen-mesyuarat-2025-1.jpg']::text[]),
+  ('videos/4036318320013149', array['images/aktiviti/perarakan-maulidur-1447-1.jpg', 'images/aktiviti/perarakan-maulidur-1447-2.jpg']::text[]),
+  ('pfbid0trmu8a', array['images/aktiviti/maulidur-1447-1.jpg', 'images/aktiviti/maulidur-1447-2.jpg', 'images/aktiviti/maulidur-1447-3.jpg', 'images/aktiviti/maulidur-1447-4.jpg', 'images/aktiviti/maulidur-1447-5.jpg', 'images/aktiviti/maulidur-1447-6.jpg']::text[]),
+  ('pfbid02uavqR', array['images/aktiviti/karnival-mam-2025-1.jpg', 'images/aktiviti/karnival-mam-2025-2.jpg', 'images/aktiviti/karnival-mam-2025-3.jpg', 'images/aktiviti/karnival-mam-2025-4.jpg', 'images/aktiviti/karnival-mam-2025-5.jpg', 'images/aktiviti/karnival-mam-2025-6.jpg']::text[]),
+  ('pfbid0oxihtg', array['images/aktiviti/tahlil-jan-2026-1.jpg', 'images/aktiviti/tahlil-jan-2026-2.jpg']::text[]),
+  ('pfbid02CaDwz', array['images/aktiviti/agm-2026-1.jpg', 'images/aktiviti/agm-2026-2.jpg']::text[]),
+  ('pfbid0wYqUbR', array['images/aktiviti/rak-kasut-2026-1.jpg', 'images/aktiviti/rak-kasut-2026-2.jpg', 'images/aktiviti/rak-kasut-2026-3.jpg']::text[]),
+  ('reel/4164825450458386', array['images/aktiviti/tadarus-2026-1.jpg', 'images/aktiviti/tadarus-2026-2.jpg', 'images/aktiviti/tadarus-2026-3.jpg', 'images/aktiviti/tadarus-2026-4.jpg']::text[]),
+  ('reel/1247094720706490', array['images/aktiviti/terawih-2026-1.jpg', 'images/aktiviti/terawih-2026-2.jpg', 'images/aktiviti/terawih-2026-3.jpg', 'images/aktiviti/terawih-2026-4.jpg', 'images/aktiviti/terawih-2026-5.jpg', 'images/aktiviti/terawih-2026-6.jpg', 'images/aktiviti/terawih-2026-7.jpg', 'images/aktiviti/terawih-2026-8.jpg']::text[]),
+  ('pfbid0GXg8jY', array['images/aktiviti/nuzul-2026-1.jpg', 'images/aktiviti/nuzul-2026-2.jpg', 'images/aktiviti/nuzul-2026-3.jpg', 'images/aktiviti/nuzul-2026-4.jpg', 'images/aktiviti/nuzul-2026-5.jpg']::text[]),
+  ('pfbid0WjED2d', array['images/aktiviti/qiyam-bubur-2026-1.jpg', 'images/aktiviti/qiyam-bubur-2026-2.jpg', 'images/aktiviti/qiyam-bubur-2026-3.jpg', 'images/aktiviti/qiyam-bubur-2026-4.jpg', 'images/aktiviti/qiyam-bubur-2026-5.jpg']::text[]),
+  ('pfbid0EYZuFv', array['images/aktiviti/badminton-2026-1.jpg', 'images/aktiviti/badminton-2026-2.jpg', 'images/aktiviti/badminton-2026-3.jpg', 'images/aktiviti/badminton-2026-4.jpg', 'images/aktiviti/badminton-2026-5.jpg', 'images/aktiviti/badminton-2026-6.jpg', 'images/aktiviti/badminton-2026-7.jpg', 'images/aktiviti/badminton-2026-8.jpg']::text[]),
+  ('pfbid035CSt5', array['images/aktiviti/arafah-2026-1.jpg', 'images/aktiviti/arafah-2026-2.jpg', 'images/aktiviti/arafah-2026-3.jpg', 'images/aktiviti/arafah-2026-4.jpg']::text[]),
+  ('pfbid026uaFT', array['images/aktiviti/maal-hijrah-1448-1.jpg', 'images/aktiviti/maal-hijrah-1448-2.jpg', 'images/aktiviti/maal-hijrah-1448-3.jpg', 'images/aktiviti/maal-hijrah-1448-4.jpg']::text[]),
+  ('reel/4456055454611224', array['images/aktiviti/hadis-rutin-2026-1.jpg']::text[]),
+  ('pfbid0RvrNG2', array['images/aktiviti/karpet-2026-1.jpg', 'images/aktiviti/karpet-2026-2.jpg', 'images/aktiviti/karpet-2026-3.jpg']::text[]),
+  ('pfbid029CC4R', array['images/aktiviti/bicara-subuh-jul-2026-1.jpg', 'images/aktiviti/bicara-subuh-jul-2026-2.jpg', 'images/aktiviti/bicara-subuh-jul-2026-3.jpg', 'images/aktiviti/bicara-subuh-jul-2026-4.jpg', 'images/aktiviti/bicara-subuh-jul-2026-5.jpg']::text[]),
+  ('reel/1330826652565288', array['images/aktiviti/bukit-gasing-2026-1.jpg', 'images/aktiviti/bukit-gasing-2026-2.jpg']::text[]),
+  ('pfbid0rbwYXn', array['images/aktiviti/pa-sistem-2026-1.jpg', 'images/aktiviti/pa-sistem-2026-2.jpg']::text[]),
+  ('pfbid0R5GeU1', array['images/aktiviti/yasin-ogos-2026-1.jpg', 'images/aktiviti/yasin-ogos-2026-2.jpg', 'images/aktiviti/yasin-ogos-2026-3.jpg']::text[]),
+  ('reel/1827765878639628', array['images/aktiviti/quran-1-muka-2026-1.jpg']::text[]),
+  ('pfbid031Zfsq', array['images/aktiviti/maulidur-1448-1.jpg', 'images/aktiviti/maulidur-1448-2.jpg', 'images/aktiviti/maulidur-1448-3.jpg', 'images/aktiviti/maulidur-1448-4.jpg']::text[])
+) as v(k, photos) where e.link_url like '%' || v.k || '%' and e.photos = '{}'::text[];

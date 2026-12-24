@@ -68,7 +68,7 @@ export function FieldInput({ f, value, onChange, rec, setRec }: { f: Field; valu
           <div className="grid grid-cols-3 gap-2">
             {list.map((u, i) => (
               <div key={u} className="relative">
-                <img src={u} alt="" className="aspect-square w-full rounded-xl object-cover" />
+                <img src={assetUrl(u) || ''} alt="" className="aspect-square w-full rounded-xl object-cover" />
                 <button type="button" onClick={() => onChange(list.filter((_, j) => j !== i))} className="absolute right-1 top-1 grid size-7 place-items-center rounded-full bg-red-500 text-white" aria-label="Buang">
                   <X size={14} />
                 </button>

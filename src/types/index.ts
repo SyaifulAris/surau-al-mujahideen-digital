@@ -121,6 +121,7 @@ export interface EventItem {
   location: string | null;
   poster_url: string | null;
   link_url: string | null;
+  photos?: string[] | null;
   status: ContentStatus;
 }
 
