@@ -73,3 +73,11 @@ export function vibrate(ms: number | number[]) {
     /* tidak disokong (contoh: iPhone) */
   }
 }
+
+/** Laluan aset dalam aplikasi (cth. "images/ajk/a.jpg") atau URL penuh (https://…) → URL selamat */
+export function assetUrl(path: string | null | undefined): string | null {
+  if (!path) return null;
+  if (/^https?:\/\//i.test(path)) return safeUrl(path);
+  if (/^[\w./-]+$/.test(path) && !path.includes('..')) return `${import.meta.env.BASE_URL}${path.replace(/^\/+/, '')}`;
+  return null;
+}

@@ -28,9 +28,9 @@ function SingleEditor({ table, title, fields, note }: { table: string; title: st
       let v = rec[f.key];
       if (f.type === 'lines') v = ((v as string[]) || []).map((x) => x.trim()).filter(Boolean);
       if (f.type === 'committee')
-        v = ((v as { jawatan: string; nama: string; telefon?: string | null }[]) || [])
+        v = ((v as { jawatan: string; nama: string; telefon?: string | null; foto?: string | null }[]) || [])
           .filter((c) => c.jawatan.trim() || c.nama.trim())
-          .map((c) => ({ jawatan: c.jawatan.trim(), nama: c.nama.trim(), telefon: (c.telefon || '').replace(/[^\d+]/g, '') || null }));
+          .map((c) => ({ jawatan: c.jawatan.trim(), nama: c.nama.trim(), telefon: (c.telefon || '').replace(/[^\d+]/g, '') || null, foto: c.foto || null }));
       if (typeof v === 'string') v = v.trim() || null;
       body[f.key] = v ?? null;
     }

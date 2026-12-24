@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ImagePlus, Loader2, Plus, Trash2, X } from 'lucide-react';
 import { uploadMedia } from '../services/supabase';
-import { cx } from '../utils/misc';
+import { assetUrl, cx } from '../utils/misc';
 
 export type FieldType = 'text' | 'textarea' | 'date' | 'time' | 'datetime' | 'select' | 'checkbox' | 'image' | 'url' | 'number' | 'lines' | 'options' | 'committee' | 'gallery' | 'arabic' | 'json';
 
@@ -115,8 +115,8 @@ export function FieldInput({ f, value, onChange, rec, setRec }: { f: Field; valu
       );
     }
     case 'committee': {
-      const list = (value as { jawatan: string; nama: string; telefon?: string | null }[]) || [];
-      const set = (i: number, k: 'jawatan' | 'nama' | 'telefon', v: string) => onChange(list.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+      const list = (value as { jawatan: string; nama: string; telefon?: string | null; foto?: string | null }[]) || [];
+      const set = (i: number, k: 'jawatan' | 'nama' | 'telefon' | 'foto', v: string | null) => onChange(list.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
       const move = (i: number, d: -1 | 1) => {
         const n = [...list];
         const j = i + d;
@@ -127,7 +127,8 @@ export function FieldInput({ f, value, onChange, rec, setRec }: { f: Field; valu
       return (
         <div className="grid gap-2">
           {list.map((c, i) => (
-            <div key={i} className="grid gap-2 rounded-2xl bg-navy-50/60 p-2 sm:grid-cols-[1fr_1.4fr_1fr_auto] dark:bg-navy-800/50">
+            <div key={i} className="grid gap-2 rounded-2xl bg-navy-50/60 p-2 sm:grid-cols-[auto_1fr_1.4fr_1fr_auto] dark:bg-navy-800/50">
+              <FotoAhli value={c.foto ?? null} onChange={(v) => set(i, 'foto', v)} />
               <input className="input py-2" placeholder="Jawatan (cth. Pengerusi)" value={c.jawatan} onChange={(e) => set(i, 'jawatan', e.target.value)} />
               <input className="input py-2" placeholder="Nama penuh" value={c.nama} onChange={(e) => set(i, 'nama', e.target.value)} />
               <input className="input py-2" type="tel" inputMode="tel" placeholder="No. telefon (pilihan)" value={c.telefon ?? ''} onChange={(e) => set(i, 'telefon', e.target.value)} />
@@ -144,7 +145,7 @@ export function FieldInput({ f, value, onChange, rec, setRec }: { f: Field; valu
               </div>
             </div>
           ))}
-          <button type="button" className="btn3d ghost sm w-fit" onClick={() => onChange([...list, { jawatan: '', nama: '', telefon: '' }])}>
+          <button type="button" className="btn3d ghost sm w-fit" onClick={() => onChange([...list, { jawatan: '', nama: '', telefon: '', foto: null }])}>
             <Plus size={15} /> Tambah ahli
           </button>
         </div>
@@ -201,6 +202,43 @@ export function ImageUpload({ value, onChange, folder, label = 'Muat naik gambar
       </label>
       <p className="mt-1 text-xs text-navy-400">PNG/JPG/WEBP, maks 5 MB. Imej dimampatkan secara automatik.</p>
       {err && <p className="mt-1 text-sm text-red-600">{err}</p>}
+    </div>
+  );
+}
+
+/** Foto kecil ahli AJK: pratonton + muat naik ke storan (folder ajk/) */
+function FotoAhli({ value, onChange }: { value: string | null; onChange: (v: string | null) => void }) {
+  const [busy, setBusy] = useState(false);
+  const src = assetUrl(value);
+  return (
+    <div className="flex items-center gap-1.5">
+      <label className={cx('relative grid h-14 w-11 cursor-pointer place-items-center overflow-hidden rounded-xl border-2 border-dashed border-navy-200 bg-white text-navy-300 dark:bg-navy-700', busy && 'opacity-60')} title="Muat naik foto">
+        {src ? <img src={src} alt="" className="h-full w-full object-cover" /> : busy ? <Loader2 className="animate-spin" size={16} /> : <ImagePlus size={16} />}
+        <input
+          type="file"
+          accept="image/png,image/jpeg,image/webp"
+          className="hidden"
+          disabled={busy}
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            e.target.value = '';
+            if (!file) return;
+            setBusy(true);
+            try {
+              onChange(await uploadMedia(file, 'ajk'));
+            } catch (x) {
+              alert((x as Error).message);
+            } finally {
+              setBusy(false);
+            }
+          }}
+        />
+      </label>
+      {value && (
+        <button type="button" className="text-xs text-red-500" onClick={() => onChange(null)} aria-label="Buang foto">
+          <X size={14} />
+        </button>
+      )}
     </div>
   );
 }

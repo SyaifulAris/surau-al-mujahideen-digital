@@ -1,6 +1,6 @@
 import { MessageCircle, Phone } from 'lucide-react';
 import type { AhliAJK } from '../types';
-import { cx } from '../utils/misc';
+import { assetUrl, cx } from '../utils/misc';
 
 /** Nombor Malaysia → { papar: "011-2616 3172", tel: "+601126163172", wa: "601126163172" } */
 export function formatTelefon(raw?: string | null) {
@@ -37,22 +37,29 @@ const WARNA: [string, string][] = [
 function Ahli({ a, t }: { a: AhliAJK; t: number }) {
   const tel = formatTelefon(a.telefon);
   const [c1, c2] = WARNA[t];
+  const foto = assetUrl(a.foto);
   return (
-    <div className={cx('clay relative flex w-full flex-col items-center p-3 text-center', t === 0 && 'sm:max-w-xs')}>
-      <span
-        className="icon3d mb-2 text-lg font-extrabold text-white"
-        style={{ width: t === 0 ? 64 : 52, height: t === 0 ? 64 : 52, ['--c1' as string]: c1, ['--c2' as string]: c2 }}
-        aria-hidden
-      >
-        {inisial(a.nama) || '؟'}
-      </span>
+    <div className={cx('clay relative flex w-full flex-col items-center p-3 text-center', t === 0 && 'sm:max-w-xs', t === 1 && 'px-1.5 sm:px-3')}>
+      {foto ? (
+        <span className="mb-2 block overflow-hidden rounded-2xl p-[3px] shadow-lg" style={{ background: `linear-gradient(145deg, ${c1}, ${c2})`, width: t === 0 ? 104 : 84 }}>
+          <img src={foto} alt={`Foto ${a.nama}`} loading="lazy" className="aspect-[4/5] w-full rounded-[13px] bg-white object-cover object-top" />
+        </span>
+      ) : (
+        <span
+          className="icon3d mb-2 text-lg font-extrabold text-white"
+          style={{ width: t === 0 ? 72 : 60, height: t === 0 ? 72 : 60, ['--c1' as string]: c1, ['--c2' as string]: c2 }}
+          aria-hidden
+        >
+          {inisial(a.nama) || '؟'}
+        </span>
+      )}
       <span className="chip mb-1 text-[11px]" style={{ background: `${c1}55`, color: c2 }}>
         {a.jawatan || 'AJK'}
       </span>
-      <p className={cx('font-extrabold leading-tight text-navy-700 dark:text-white', t === 0 ? 'text-base' : 'text-sm')}>{a.nama}</p>
+      <p className={cx('font-extrabold leading-tight text-navy-700 dark:text-white', t === 0 ? 'text-base' : t === 1 ? 'text-xs sm:text-sm' : 'text-sm')}>{a.nama}</p>
       {tel ? (
         <>
-          <p className="mt-0.5 text-xs font-semibold text-navy-400 dark:text-navy-200">{tel.papar}</p>
+          <p className="mt-0.5 text-[11px] font-semibold text-navy-400 sm:text-xs dark:text-navy-200">{tel.papar}</p>
           <div className="mt-2 flex gap-1.5">
             <a href={`tel:${tel.tel}`} className="btn3d navy sm px-3!" aria-label={`Panggil ${a.nama}`}>
               <Phone size={15} />
@@ -65,7 +72,7 @@ function Ahli({ a, t }: { a: AhliAJK; t: number }) {
           </div>
         </>
       ) : (
-        <p className="mt-0.5 text-[11px] italic text-navy-300">Hubungi melalui Pengerusi / Setiausaha</p>
+        <p className="mt-0.5 text-[11px] italic text-navy-300">Hubungi melalui Setiausaha</p>
       )}
     </div>
   );
@@ -87,7 +94,7 @@ export function CartaAJK({ list }: { list: AhliAJK[] }) {
             <div
               className={cx(
                 'grid justify-items-center gap-3 rounded-3xl',
-                t === 0 ? 'grid-cols-1' : row.length === 1 ? 'grid-cols-1' : row.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3',
+                t === 0 || row.length === 1 ? 'grid-cols-1' : row.length === 2 ? 'grid-cols-2' : row.length === 3 ? 'grid-cols-3' : 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4',
                 i > 0 && 'border-t-2 border-gold-200 pt-4 dark:border-gold-800'
               )}
             >

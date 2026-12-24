@@ -200,6 +200,7 @@ export interface AhliAJK {
   jawatan: string;
   nama: string;
   telefon?: string | null;
+  foto?: string | null;
 }
 
 export interface MosqueInfo {
