@@ -43,6 +43,9 @@ const GameMisi = L(() => import('./games/MisiAnakSoleh'));
 const VideoKuiz = L(() => import('./games/VideoKuiz'));
 const AdminApp = L(() => import('./admin/AdminApp'));
 const Tajwid = L(() => import('./pages/Tajwid'));
+const Quran = L(() => import('./pages/Quran'));
+const QuranSurah = L(() => import('./pages/QuranSurah'));
+const QuranAyat = L(() => import('./pages/QuranAyat'));
 const GameSirah = L(() => import('./games/JejakSirah'));
 const TajwidDetail = L(() => import('./pages/TajwidDetail'));
 const TajwidKuiz = L(() => import('./pages/TajwidKuiz'));
@@ -68,6 +71,9 @@ export default function App() {
                   <Route path="ilmu/hadis-40/:no" element={<HadisDetail />} />
                   <Route path="ilmu/zikir-doa" element={<ZikirDoa />} />
                   <Route path="ilmu/tasbih" element={<Tasbih />} />
+                  <Route path="ilmu/quran" element={<Quran />} />
+                  <Route path="ilmu/quran/ayat/:id" element={<QuranAyat />} />
+                  <Route path="ilmu/quran/:no" element={<QuranSurah />} />
                   <Route path="ilmu/tajwid" element={<Tajwid />} />
                   <Route path="ilmu/tajwid/kuiz" element={<TajwidKuiz />} />
                   <Route path="ilmu/tajwid/:id" element={<TajwidDetail />} />

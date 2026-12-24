@@ -69,6 +69,15 @@ export default defineConfig(({ command, mode, isPreview }) => {
               }
             },
             {
+              urlPattern: ({ url }) => url.hostname === 'api.quran.com' || url.hostname === 'api.alquran.cloud',
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'quran-teks',
+                expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 365 },
+                cacheableResponse: { statuses: [200] }
+              }
+            },
+            {
               urlPattern: ({ url }) => url.hostname === 'i.ytimg.com' || url.hostname === 'img.youtube.com',
               handler: 'CacheFirst',
               options: {

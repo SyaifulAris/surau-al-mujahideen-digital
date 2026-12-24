@@ -23,6 +23,12 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 7. **Kuiz Video Interaktif** — 7 soalan berdasarkan video sebenar surau (`src/data/videoKuiz.ts`), termasuk rujukan Sahih al-Bukhari bab mendahulukan kanan ketika masuk masjid.
 8. Nota khilaf (qunut Subuh, lafaz niat, sentuhan kulit membatalkan wuduk, "Sayyidina" dalam selawat).
 
+### Al-Quran & Tazkirah (`src/data/quran.ts`)
+- **Ringkasan & tema 114 surah** ditulis untuk aplikasi ini — perlu disemak ustaz (terutama kenyataan kelebihan surah: al-Kahfi pada hari Jumaat, as-Sajdah & al-A‘la dalam solat, al-Mulk pada waktu malam, al-Ikhlas menyamai sepertiga al-Quran).
+- **29 ayat pilihan + tazkirah & pengajaran** — teks Arab Rasm Uthmani daripada Quran.com API (tersimpan dalam `quran-data.json`); rujukan hadis: Muslim 395, 810; al-Bukhari 645, 2311.
+- **Al-Quran Lengkap**: teks & terjemahan Abdullah Muhammad Basmeih dimuatkan terus daripada Quran.com API semasa dibaca (sandaran: api.alquran.cloud) — aplikasi tidak menyimpan atau mengubah teks terjemahan.
+- Klasifikasi Makkiyyah/Madaniyyah dan nama maksud surah mengikut Quran.com (beberapa nama maksud dibetulkan: at-Taubah, Taha, Ghafir, al-Masad).
+
 ### Permainan Jejak Sirah (`src/data/sirah.ts`)
 - Fakta 25 nabi & rasul, sirah Nabi Muhammad ﷺ (Makkah & Madinah) dan 21 sahabat/sahabiah; ±50 soalan tulisan tangan, 7 kenyataan Betul/Salah, 13 set garis masa.
 - **82 rujukan ayat al-Quran telah disemak automatik** (kata kunci Arab wujud dalam ayat yang dirujuk). Rujukan hadis (nombor Sahih al-Bukhari/Muslim/al-Tirmizi) dan kitab sirah perlu disahkan oleh ustaz.
