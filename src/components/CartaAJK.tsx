@@ -1,0 +1,103 @@
+import { MessageCircle, Phone } from 'lucide-react';
+import type { AhliAJK } from '../types';
+import { cx } from '../utils/misc';
+
+/** Nombor Malaysia → { papar: "011-2616 3172", tel: "+601126163172", wa: "601126163172" } */
+export function formatTelefon(raw?: string | null) {
+  let d = (raw || '').replace(/\D/g, '');
+  if (!d) return null;
+  if (d.startsWith('60')) d = '0' + d.slice(2);
+  if (!d.startsWith('0') || d.length < 9 || d.length > 11) return { papar: raw!, tel: raw!, wa: null as string | null };
+  const papar = d.length === 11 ? `${d.slice(0, 3)}-${d.slice(3, 7)} ${d.slice(7)}` : d.length === 10 ? `${d.slice(0, 3)}-${d.slice(3, 6)} ${d.slice(6)}` : d;
+  const intl = '60' + d.slice(1);
+  return { papar, tel: '+' + intl, wa: d.startsWith('01') ? intl : null };
+}
+
+const SKIP = new Set(['bin', 'binti', 'bt', 'bt.', 'b.', 'bte', 'al']);
+const inisial = (nama: string) =>
+  nama
+    .split(/\s+/)
+    .filter((w) => w && !SKIP.has(w.toLowerCase()))
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('');
+
+const tier = (j: string) => {
+  const s = j.toLowerCase();
+  if (/^(pengerusi|nazir|ketua)\b/.test(s) && !/timbalan|naib|penolong/.test(s)) return 0;
+  if (/timbalan|naib|setiausaha|bendahari|penolong|imam/.test(s)) return 1;
+  return 2;
+};
+const WARNA: [string, string][] = [
+  ['#fde68a', '#b45309'],
+  ['#6ee7b7', '#145a46'],
+  ['#93c5fd', '#1e3a8a']
+];
+
+function Ahli({ a, t }: { a: AhliAJK; t: number }) {
+  const tel = formatTelefon(a.telefon);
+  const [c1, c2] = WARNA[t];
+  return (
+    <div className={cx('clay relative flex w-full flex-col items-center p-3 text-center', t === 0 && 'sm:max-w-xs')}>
+      <span
+        className="icon3d mb-2 text-lg font-extrabold text-white"
+        style={{ width: t === 0 ? 64 : 52, height: t === 0 ? 64 : 52, ['--c1' as string]: c1, ['--c2' as string]: c2 }}
+        aria-hidden
+      >
+        {inisial(a.nama) || '؟'}
+      </span>
+      <span className="chip mb-1 text-[11px]" style={{ background: `${c1}55`, color: c2 }}>
+        {a.jawatan || 'AJK'}
+      </span>
+      <p className={cx('font-extrabold leading-tight text-navy-700 dark:text-white', t === 0 ? 'text-base' : 'text-sm')}>{a.nama}</p>
+      {tel ? (
+        <>
+          <p className="mt-0.5 text-xs font-semibold text-navy-400 dark:text-navy-200">{tel.papar}</p>
+          <div className="mt-2 flex gap-1.5">
+            <a href={`tel:${tel.tel}`} className="btn3d navy sm px-3!" aria-label={`Panggil ${a.nama}`}>
+              <Phone size={15} />
+            </a>
+            {tel.wa && (
+              <a href={`https://wa.me/${tel.wa}`} target="_blank" rel="noopener noreferrer" className="btn3d sm px-3!" aria-label={`WhatsApp ${a.nama}`}>
+                <MessageCircle size={15} />
+              </a>
+            )}
+          </div>
+        </>
+      ) : (
+        <p className="mt-0.5 text-[11px] italic text-navy-300">Hubungi melalui Pengerusi / Setiausaha</p>
+      )}
+    </div>
+  );
+}
+
+export function CartaAJK({ list }: { list: AhliAJK[] }) {
+  const tiers = [0, 1, 2].map((t) => list.filter((a) => tier(a.jawatan) === t)).filter((x) => x.length);
+  return (
+    <div className="grid gap-0">
+      {tiers.map((row, i) => {
+        const t = tier(row[0].jawatan);
+        return (
+          <div key={i}>
+            {i > 0 && (
+              <div className="flex justify-center" aria-hidden>
+                <span className="h-5 w-0.5 bg-gold-300 dark:bg-gold-700" />
+              </div>
+            )}
+            <div
+              className={cx(
+                'grid justify-items-center gap-3 rounded-3xl',
+                t === 0 ? 'grid-cols-1' : row.length === 1 ? 'grid-cols-1' : row.length === 2 ? 'grid-cols-2' : 'grid-cols-2 sm:grid-cols-3',
+                i > 0 && 'border-t-2 border-gold-200 pt-4 dark:border-gold-800'
+              )}
+            >
+              {row.map((a, k) => (
+                <Ahli key={k} a={a} t={t} />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+}

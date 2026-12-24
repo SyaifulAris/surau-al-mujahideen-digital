@@ -27,7 +27,10 @@ function SingleEditor({ table, title, fields, note }: { table: string; title: st
     for (const f of fields) {
       let v = rec[f.key];
       if (f.type === 'lines') v = ((v as string[]) || []).map((x) => x.trim()).filter(Boolean);
-      if (f.type === 'committee') v = ((v as { jawatan: string; nama: string }[]) || []).filter((c) => c.jawatan.trim() || c.nama.trim());
+      if (f.type === 'committee')
+        v = ((v as { jawatan: string; nama: string; telefon?: string | null }[]) || [])
+          .filter((c) => c.jawatan.trim() || c.nama.trim())
+          .map((c) => ({ jawatan: c.jawatan.trim(), nama: c.nama.trim(), telefon: (c.telefon || '').replace(/[^\d+]/g, '') || null }));
       if (typeof v === 'string') v = v.trim() || null;
       body[f.key] = v ?? null;
     }
@@ -103,7 +106,7 @@ export function MosqueEditor() {
         { key: 'history', label: 'Sejarah penubuhan', type: 'textarea' },
         { key: 'vision', label: 'Visi', type: 'textarea', half: true },
         { key: 'mission', label: 'Misi', type: 'textarea', half: true },
-        { key: 'committee', label: 'Jawatankuasa', type: 'committee' },
+        { key: 'committee', label: 'Jawatankuasa (carta organisasi)', type: 'committee', help: 'Susun ikut hierarki: Pengerusi, Timbalan, Setiausaha, Bendahari, kemudian AJK. Nombor telefon dipaparkan kepada umum (butang panggil & WhatsApp) — masukkan hanya dengan izin ahli.' },
         { key: 'facilities', label: 'Kemudahan (satu setiap baris)', type: 'lines', half: true },
         { key: 'activities', label: 'Aktiviti tetap (satu setiap baris)', type: 'lines', half: true },
         { key: 'gallery', label: 'Galeri gambar', type: 'gallery', folder: 'galeri' },

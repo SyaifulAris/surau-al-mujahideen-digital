@@ -115,19 +115,36 @@ export function FieldInput({ f, value, onChange, rec, setRec }: { f: Field; valu
       );
     }
     case 'committee': {
-      const list = (value as { jawatan: string; nama: string }[]) || [];
+      const list = (value as { jawatan: string; nama: string; telefon?: string | null }[]) || [];
+      const set = (i: number, k: 'jawatan' | 'nama' | 'telefon', v: string) => onChange(list.map((x, j) => (j === i ? { ...x, [k]: v } : x)));
+      const move = (i: number, d: -1 | 1) => {
+        const n = [...list];
+        const j = i + d;
+        if (j < 0 || j >= n.length) return;
+        [n[i], n[j]] = [n[j], n[i]];
+        onChange(n);
+      };
       return (
         <div className="grid gap-2">
           {list.map((c, i) => (
-            <div key={i} className="flex gap-2">
-              <input className="input py-2" placeholder="Jawatan" value={c.jawatan} onChange={(e) => onChange(list.map((x, j) => (j === i ? { ...x, jawatan: e.target.value } : x)))} />
-              <input className="input py-2" placeholder="Nama" value={c.nama} onChange={(e) => onChange(list.map((x, j) => (j === i ? { ...x, nama: e.target.value } : x)))} />
-              <button type="button" className="text-red-500" onClick={() => onChange(list.filter((_, j) => j !== i))} aria-label="Buang">
-                <Trash2 size={18} />
-              </button>
+            <div key={i} className="grid gap-2 rounded-2xl bg-navy-50/60 p-2 sm:grid-cols-[1fr_1.4fr_1fr_auto] dark:bg-navy-800/50">
+              <input className="input py-2" placeholder="Jawatan (cth. Pengerusi)" value={c.jawatan} onChange={(e) => set(i, 'jawatan', e.target.value)} />
+              <input className="input py-2" placeholder="Nama penuh" value={c.nama} onChange={(e) => set(i, 'nama', e.target.value)} />
+              <input className="input py-2" type="tel" inputMode="tel" placeholder="No. telefon (pilihan)" value={c.telefon ?? ''} onChange={(e) => set(i, 'telefon', e.target.value)} />
+              <div className="flex items-center gap-1">
+                <button type="button" className="rounded-lg px-1.5 text-navy-400 disabled:opacity-30" disabled={i === 0} onClick={() => move(i, -1)} aria-label="Naik">
+                  ▲
+                </button>
+                <button type="button" className="rounded-lg px-1.5 text-navy-400 disabled:opacity-30" disabled={i === list.length - 1} onClick={() => move(i, 1)} aria-label="Turun">
+                  ▼
+                </button>
+                <button type="button" className="text-red-500" onClick={() => onChange(list.filter((_, j) => j !== i))} aria-label="Buang">
+                  <Trash2 size={18} />
+                </button>
+              </div>
             </div>
           ))}
-          <button type="button" className="btn3d ghost sm w-fit" onClick={() => onChange([...list, { jawatan: '', nama: '' }])}>
+          <button type="button" className="btn3d ghost sm w-fit" onClick={() => onChange([...list, { jawatan: '', nama: '', telefon: '' }])}>
             <Plus size={15} /> Tambah ahli
           </button>
         </div>

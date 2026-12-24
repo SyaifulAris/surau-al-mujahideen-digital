@@ -59,7 +59,7 @@ export function AppLayout() {
         </div>
       </aside>
 
-      <main className="mx-auto w-full max-w-3xl px-4 pb-32 pt-4 sm:px-6 lg:ml-72 lg:max-w-4xl lg:pb-12 xl:max-w-5xl lg:pt-8 safe-top">
+      <main className="mx-auto w-full max-w-3xl px-4 pb-32 pt-4 sm:px-6 lg:ml-72 lg:w-auto lg:max-w-4xl lg:pb-12 xl:max-w-5xl lg:pt-8 safe-top">
         <Suspense fallback={<PageLoading />}>
           <Outlet />
         </Suspense>

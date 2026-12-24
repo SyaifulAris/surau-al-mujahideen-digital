@@ -6,6 +6,7 @@ import { useTable } from '../hooks/useTable';
 import { qSingle } from '../services/content';
 import type { MosqueInfo } from '../types';
 import { safeUrl } from '../utils/misc';
+import { CartaAJK } from '../components/CartaAJK';
 
 const PH = ({ children = 'Maklumat belum dibekalkan oleh pihak surau.' }: { children?: string }) => <p className="rounded-xl bg-gold-50 px-3 py-2 text-sm italic text-gold-700 dark:bg-gold-700/20 dark:text-gold-200">⏳ {children}</p>;
 export const EMAIL_RASMI = 'surau.almujahideen@gmail.com';
@@ -27,23 +28,40 @@ export default function Tentang() {
         {!m?.address && <p className="mt-1 text-xs text-navy-400">Alamat penuh belum disahkan.</p>}
         <p className="mt-2 italic text-navy-500">Mengimarahkan Surau, Menyuburkan Ilmu, Membina Ummah.</p>
       </Card>
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Section icon={History} t="Sejarah penubuhan">{m?.history ? <p className="whitespace-pre-line text-sm">{m.history}</p> : <PH />}</Section>
-        <Section icon={Eye} t="Visi">{m?.vision ? <p className="text-sm">{m.vision}</p> : <PH />}</Section>
-        <Section icon={Target} t="Misi">{m?.mission ? <p className="whitespace-pre-line text-sm">{m.mission}</p> : <PH />}</Section>
-        <Section icon={Users} t="Jawatankuasa surau">
-          {m?.committee?.length ? (
-            <ul className="space-y-1 text-sm">
-              {m.committee.map((c, i) => (
-                <li key={i} className="flex justify-between gap-2 border-b border-navy-50 pb-1 dark:border-navy-600">
-                  <span className="text-navy-400">{c.jawatan}</span> <b className="text-right">{c.nama}</b>
-                </li>
-              ))}
-            </ul>
+      <div className="mb-4 grid gap-4 sm:grid-cols-2">
+        <div className="clay relative overflow-hidden bg-gradient-to-br from-brand-600 to-navy-700 p-5! text-white">
+          <p className="mb-2 flex items-center gap-2 font-extrabold text-gold-200">
+            <Eye size={19} /> Visi
+          </p>
+          {m?.vision ? <p className="text-lg font-bold leading-snug">“{m.vision}”</p> : <PH />}
+          <span className="pointer-events-none absolute -bottom-6 -right-4 text-8xl opacity-10" aria-hidden>
+            🕌
+          </span>
+        </div>
+        <Section icon={Target} t="Misi">
+          {m?.mission ? (
+            <ol className="grid gap-2 text-sm">
+              {m.mission
+                .split(/\n+/)
+                .map((x) => x.replace(/^\s*(\d+[.)]|[-•])\s*/, '').trim())
+                .filter(Boolean)
+                .map((x, i) => (
+                  <li key={i} className="flex gap-2">
+                    <span className="grid size-6 shrink-0 place-items-center rounded-full bg-gold-100 text-xs font-extrabold text-gold-700 dark:bg-gold-700/30 dark:text-gold-100">{i + 1}</span>
+                    <span>{x}</span>
+                  </li>
+                ))}
+            </ol>
           ) : (
-            <PH>Senarai jawatankuasa belum dibekalkan.</PH>
+            <PH />
           )}
         </Section>
+      </div>
+      <Section icon={Users} t="Carta Organisasi AJK Surau" className="mb-4">
+        {m?.committee?.length ? <CartaAJK list={m.committee} /> : <PH>Senarai jawatankuasa belum dibekalkan.</PH>}
+      </Section>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Section icon={History} t="Sejarah penubuhan">{m?.history ? <p className="whitespace-pre-line text-sm">{m.history}</p> : <PH />}</Section>
         <Section icon={Building2} t="Kemudahan">
           {m?.facilities?.length ? (
             <div className="flex flex-wrap gap-1.5">

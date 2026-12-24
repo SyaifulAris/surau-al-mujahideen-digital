@@ -196,6 +196,12 @@ export interface DonationSettings {
   updated_at: string;
 }
 
+export interface AhliAJK {
+  jawatan: string;
+  nama: string;
+  telefon?: string | null;
+}
+
 export interface MosqueInfo {
   id: string;
   name: string | null;
@@ -203,7 +209,7 @@ export interface MosqueInfo {
   history: string | null;
   vision: string | null;
   mission: string | null;
-  committee: { jawatan: string; nama: string }[] | null;
+  committee: AhliAJK[] | null;
   facilities: string[] | null;
   activities: string[] | null;
   gallery: string[] | null;
