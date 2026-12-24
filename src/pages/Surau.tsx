@@ -2,6 +2,10 @@ import { Link } from 'react-router-dom';
 import { CalendarDays, HandCoins, Info, Landmark, Megaphone, MessageSquareText, Users } from 'lucide-react';
 import { PageHeader, PendaftarBanner } from '../components/ui';
 import { MosqueHero } from '../components/Illustrations';
+import { PengurusanStrip } from '../components/CartaAJK';
+import { useTable } from '../hooks/useTable';
+import { qSingle } from '../services/content';
+import type { MosqueInfo } from '../types';
 
 const ITEMS = [
   { to: '/surau/pengumuman', t: 'Pengumuman', d: 'Makluman & program terkini', icon: Megaphone, c: ['#fca5a5', '#b91c1c'] },
@@ -9,10 +13,11 @@ const ITEMS = [
   { to: '/surau/kalendar', t: 'Kalendar Aktiviti', d: 'Kuliah, program & sambutan', icon: CalendarDays, c: ['#fdba74', '#c2410c'] },
   { to: '/infak', t: 'Jom Infak', d: 'Bersama mengimarahkan surau', icon: HandCoins, c: ['#fcd34d', '#a16207'] },
   { to: '/aduan', t: 'Aduan & Cadangan', d: 'Suara jemaah untuk surau', icon: MessageSquareText, c: ['#93c5fd', '#1d4ed8'] },
-  { to: '/surau/tentang', t: 'Tentang Surau', d: 'Sejarah, visi & jawatankuasa', icon: Info, c: ['#cbd5e1', '#334155'] }
+  { to: '/surau/tentang', t: 'Tentang Surau', d: 'Visi, misi & carta organisasi AJK', icon: Info, c: ['#cbd5e1', '#334155'] }
 ];
 
 export default function Surau() {
+  const { rows } = useTable<MosqueInfo>('mosque-info', qSingle('mosque_information'), { realtime: ['mosque_information'] });
   return (
     <div>
       <PageHeader title="Surau Kita" subtitle="Surau Al-Mujahideen, Residensi Desa Satumas" icon={Landmark} back={false} />
@@ -30,6 +35,7 @@ export default function Surau() {
           </p>
         </div>
       </div>
+      {rows[0]?.committee?.length ? <PengurusanStrip list={rows[0].committee} /> : null}
       <div className="grid gap-3 sm:grid-cols-2">
         {ITEMS.map((i) => (
           <Link key={i.to} to={i.to} className="clay tilt press flex items-center gap-4 p-4">

@@ -11,7 +11,18 @@ import './index.css';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 
-registerSW({ immediate: true });
+// Kemas kini automatik: semak versi baharu setiap 20 minit dan setiap kali aplikasi dibuka semula
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    const check = () => {
+      if (navigator.onLine) reg.update().catch(() => undefined);
+    };
+    setInterval(check, 20 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
+  }
+});
 
 // Aplikasi sentiasa dibuka di paparan awam. Portal pendaftar hanya dibuka apabila pengguna
 // menekan "Login Pendaftar" dalam aplikasi (bendera sesi ditetapkan oleh AdminApp).

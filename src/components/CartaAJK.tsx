@@ -1,4 +1,5 @@
-import { MessageCircle, Phone } from 'lucide-react';
+import { ChevronRight, MessageCircle, Phone, Users } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import type { AhliAJK } from '../types';
 import { assetUrl, cx } from '../utils/misc';
 
@@ -106,5 +107,44 @@ export function CartaAJK({ list }: { list: AhliAJK[] }) {
         );
       })}
     </div>
+  );
+}
+
+/** Jalur ringkas pengurusan tertinggi (foto) — untuk halaman Surau Kita */
+export function PengurusanStrip({ list }: { list: AhliAJK[] }) {
+  const atas = list.filter((a) => tier(a.jawatan) <= 1).slice(0, 4);
+  const lain = list.length - atas.length;
+  if (!atas.length) return null;
+  return (
+    <Link to="/surau/tentang?ajk=1" className="clay tilt press mb-5 block p-4">
+      <p className="mb-3 flex items-center gap-2 font-extrabold">
+        <Users size={19} className="text-brand-500" /> Pengurusan Surau <span className="ml-auto flex items-center text-xs font-bold text-brand-600 dark:text-brand-200">Carta penuh <ChevronRight size={15} /></span>
+      </p>
+      <div className="grid grid-cols-4 gap-2">
+        {atas.map((a, i) => {
+          const t = tier(a.jawatan);
+          const foto = assetUrl(a.foto);
+          const [c1, c2] = WARNA[t];
+          return (
+            <div key={i} className="flex flex-col items-center text-center">
+              {foto ? (
+                <span className="block w-full max-w-[84px] overflow-hidden rounded-2xl p-[3px] shadow" style={{ background: `linear-gradient(145deg, ${c1}, ${c2})` }}>
+                  <img src={foto} alt={`Foto ${a.nama}`} loading="lazy" className="aspect-[4/5] w-full rounded-[13px] bg-white object-cover object-top" />
+                </span>
+              ) : (
+                <span className="icon3d font-extrabold text-white" style={{ width: 56, height: 56, ['--c1' as string]: c1, ['--c2' as string]: c2 }}>
+                  {inisial(a.nama)}
+                </span>
+              )}
+              <span className="mt-1 text-[10px] font-bold uppercase leading-tight tracking-wide" style={{ color: c2 }}>
+                {a.jawatan}
+              </span>
+              <span className="line-clamp-2 text-[11px] font-semibold leading-tight text-navy-600 dark:text-navy-100">{a.nama.split(/\s+(bin|binti)\s+/i)[0]}</span>
+            </div>
+          );
+        })}
+      </div>
+      {lain > 0 && <p className="mt-2 text-center text-xs text-navy-400">+ {lain} ahli jawatankuasa lagi</p>}
+    </Link>
   );
 }

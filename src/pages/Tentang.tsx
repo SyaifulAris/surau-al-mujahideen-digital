@@ -7,6 +7,8 @@ import { qSingle } from '../services/content';
 import type { MosqueInfo } from '../types';
 import { safeUrl } from '../utils/misc';
 import { CartaAJK } from '../components/CartaAJK';
+import { useEffect, useRef } from 'react';
+import { useLocation } from 'react-router-dom';
 
 const PH = ({ children = 'Maklumat belum dibekalkan oleh pihak surau.' }: { children?: string }) => <p className="rounded-xl bg-gold-50 px-3 py-2 text-sm italic text-gold-700 dark:bg-gold-700/20 dark:text-gold-200">⏳ {children}</p>;
 export const EMAIL_RASMI = 'surau.almujahideen@gmail.com';
@@ -15,6 +17,12 @@ const MAPS_SEARCH = 'https://www.google.com/maps/search/?api=1&query=' + encodeU
 export default function Tentang() {
   const { rows, status, updatedAt, reload } = useTable<MosqueInfo>('mosque-info', qSingle('mosque_information'), { realtime: ['mosque_information'] });
   const m = rows[0];
+  const loc = useLocation();
+  const cartaRef = useRef<HTMLDivElement>(null);
+  const adaAjk = !!m?.committee?.length;
+  useEffect(() => {
+    if (adaAjk && new URLSearchParams(loc.search).has('ajk')) setTimeout(() => cartaRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+  }, [adaAjk, loc.search]);
   const maps = safeUrl(m?.maps_url) || MAPS_SEARCH;
   return (
     <div>
@@ -57,9 +65,11 @@ export default function Tentang() {
           )}
         </Section>
       </div>
-      <Section icon={Users} t="Carta Organisasi AJK Surau" className="mb-4">
-        {m?.committee?.length ? <CartaAJK list={m.committee} /> : <PH>Senarai jawatankuasa belum dibekalkan.</PH>}
-      </Section>
+      <div ref={cartaRef} className="scroll-mt-4">
+        <Section icon={Users} t="Carta Organisasi AJK Surau 2024–2027" className="mb-4">
+          {m?.committee?.length ? <CartaAJK list={m.committee} /> : <PH>Senarai jawatankuasa belum dibekalkan.</PH>}
+        </Section>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <Section icon={History} t="Sejarah penubuhan">{m?.history ? <p className="whitespace-pre-line text-sm">{m.history}</p> : <PH />}</Section>
         <Section icon={Building2} t="Kemudahan">
