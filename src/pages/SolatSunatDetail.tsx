@@ -91,6 +91,11 @@ export default function SolatSunatDetail() {
             </table>
           </div>
         )}
+        {s.id === 'tarawih' && (
+          <Link to="/ilmu/puasa?t=tarawih" className="btn3d ghost sm mt-3">
+            📢 Bacaan bilal, Doa Kamilin & tahlil witir
+          </Link>
+        )}
         {s.id === 'tasbih' && (
           <Link to="/ilmu/tasbih" className="btn3d ghost sm mt-3">
             <CircleDot size={16} /> Buka tasbih digital

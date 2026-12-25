@@ -59,6 +59,14 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 - Ditanda **khilaf/dhaif**: hadis solat hajat (Ibn Majah 1384) dan solat tasbih (riwayat Abu Dawud, Ibn Majah & al-Tirmizi — dinilai hasan oleh sebahagian ulama, dhaif oleh yang lain; dilabel dhaif dengan nota khilaf); lafaz niat (sunat menurut mazhab Syafie).
 - Sengaja **tidak dimasukkan** kerana tiada sumber muktamad yang disemak: doa dhuha versi panjang, solat awwabin, senarai tawassul wali dalam tahlil.
 
+### Puasa & Ramadan (`src/data/puasa.ts`, `puasa-ayat.json`, `puasa-doa.json`)
+- **Sejarah**: makna puasa, peringkat pensyariatan (‘Asyura → Syaaban 2H dengan pilihan fidyah → mansuh → keringanan waktu malam 2:187), 9 kali Ramadan Nabi SAW, peristiwa Ramadan (Nuzul al-Quran, Badar, zakat fitrah, Fathu Makkah, Lailatul Qadar). Dalil: al-Bukhari 1131, 2002, 2004, 4507, 1915; al-Nawawi (al-Majmu‘); Jabatan Mufti Pulau Pinang.
+- **Ayat**: al-Baqarah 183–187, al-Qadr 1–5, al-‘Alaq 1–5 (Quran.com, Basmeih) — tazkirah ringkas ditulis untuk aplikasi.
+- **Tatacara & niat**: syarat wajib/sah, rukun, 8 pembatal (Mufti WP Irsyad #111), perkara tidak membatalkan, rukhsah, kaffarah (al-Bukhari 1936). Lafaz niat harian dan niat sebulan (pandangan Maliki, sebagai berjaga-jaga) — **semak baris Arab niat**.
+- **Sunat & doa**: sahur, melewatkan sahur, menyegerakan berbuka, berbuka dengan kurma, menjaga lidah dll. Doa: sambut Ramadan (doa salaf — dilabel susunan ulama), anak bulan, berbuka “Allāhumma laka ṣumtu” (**mursal/daif**, dibenarkan menurut Mufti WP Irsyad #289), “Dhahabaẓ-ẓama’u”, doa Lailatul Qadar.
+- **Kelebihan & amalan**: hadis sahih/hasan sahaja dengan nombor hadis.
+- **Tarawih (amalan Malaysia)**: bacaan bilal sebelum mula, selepas setiap 2 rakaat (set “Faḍlan minallāh” / “Subḥānal-malikil-ma‘būd”), doa imam selepas setiap 4 rakaat, sebutan Khulafa’ al-Rasyidin, seruan witir, **Doa Kamilin**, tahlil dan doa selepas witir — **disalin daripada teks bergambar Panduan Solat Sunat Tarawih JAKIM (cetakan 2009), perlu disemak imam/bilal surau**. Dalam Doa Kamilin, cetakan JAKIM tertulis “fī hādhihil-lailah…”; aplikasi menggunakan lafaz lazim “fī hādhasy-syahrisy-syarīfil-mubārak”.
+
 ## C. Tidak dijana oleh aplikasi
 - Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).
 - Fatwa (aplikasi hanya memaut ke Pejabat Mufti WP; tiada jawapan hukum dijana automatik).

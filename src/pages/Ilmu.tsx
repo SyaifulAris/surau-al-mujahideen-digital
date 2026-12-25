@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
-import { BookAudio, Calculator, BookHeart, BookMarked, BookOpenText, BookOpen, Clapperboard, HandHeart, Landmark, MoonStar, NotebookText, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
+import { BookAudio, Calculator, Moon, BookHeart, BookMarked, BookOpenText, BookOpen, Clapperboard, HandHeart, Landmark, MoonStar, NotebookText, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { Mascot } from '../components/Illustrations';
 
 const ITEMS = [
   { to: '/ilmu/panduan-solat', t: 'Panduan Solat', d: 'Asas, berjemaah & permasalahan harian', icon: Landmark, c: ['#6ee7b7', '#145a46'] },
+  { to: '/ilmu/puasa', t: 'Puasa & Ramadan', d: 'Sejarah, ayat, niat, sunat, kelebihan, amalan, tarawih & doa selepas tarawih', icon: Moon, c: ['#fde68a', '#1e3a5f'] },
   { to: '/ilmu/solat-sunat', t: 'Solat Sunat Pilihan', d: 'Tatacara 14 solat sunat — tahajjud, taubat, hajat, tasbih, gerhana…', icon: MoonStar, c: ['#a5b4fc', '#4338ca'] },
   { to: '/ilmu/bacaan-solat', t: 'Maksud Bacaan Solat', d: 'Arab, rumi & terjemahan ayat demi ayat', icon: BookMarked, c: ['#7dd3fc', '#0369a1'] },
   { to: '/ilmu/quran', t: 'Al-Quran & Tazkirah', d: 'Ringkasan 114 surah, al-Quran lengkap + terjemahan Melayu, ayat pilihan & tazkirah', icon: BookOpenText, c: ['#6ee7b7', '#145a46'] },
