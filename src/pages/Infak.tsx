@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Download, HandCoins, Maximize2, QrCode, Share2, ShieldCheck } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Calculator, ChevronRight, Download, HandCoins, Maximize2, QrCode, Share2, ShieldCheck } from 'lucide-react';
 import { LogoSurau } from '../components/Logos';
 import { DataStatus } from '../components/DataStatus';
 import { Arabic, Card, Modal, PageHeader, ReviewBadge } from '../components/ui';
@@ -106,6 +107,17 @@ export default function Infak() {
           {!d.verified && <p className="mt-2 text-sm font-bold text-gold-700">Maklumat ini belum disahkan oleh pentadbir.</p>}
         </Card>
       )}
+
+      <Link to="/zakat" className="clay tilt press mt-4 flex items-center gap-3 p-3.5!">
+        <span className="icon3d" style={{ width: 46, height: 46, borderRadius: 15, ['--c1' as string]: '#fde68a', ['--c2' as string]: '#b45309' }}>
+          <Calculator size={21} />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-extrabold text-navy-700 dark:text-white">Bayar zakat? Kira dahulu</span>
+          <span className="block text-sm text-navy-500 dark:text-navy-100">Panduan & kalkulator rasmi PPZ-MAIWP</span>
+        </span>
+        <ChevronRight size={18} className="shrink-0 text-navy-300" />
+      </Link>
 
       <h2 className="mb-2 mt-6 text-lg font-extrabold">🌱 Kelebihan bersedekah</h2>
       <div className="grid gap-3">

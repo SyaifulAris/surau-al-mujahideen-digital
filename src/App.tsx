@@ -32,6 +32,7 @@ const JadualImam = L(() => import('./pages/JadualImam'));
 const Kalendar = L(() => import('./pages/Kalendar'));
 const Tentang = L(() => import('./pages/Tentang'));
 const Infak = L(() => import('./pages/Infak'));
+const Zakat = L(() => import('./pages/Zakat'));
 const Aduan = L(() => import('./pages/Aduan'));
 const Lagi = L(() => import('./pages/Lagi'));
 const Tetapan = L(() => import('./pages/Tetapan'));
@@ -108,6 +109,7 @@ export default function App() {
                   <Route path="surau/kalendar" element={<Kalendar />} />
                   <Route path="surau/tentang" element={<Tentang />} />
                   <Route path="infak" element={<Infak />} />
+                  <Route path="zakat" element={<Zakat />} />
                   <Route path="aduan" element={<Aduan />} />
                   <Route path="lagi" element={<Lagi />} />
                   <Route path="tetapan" element={<Tetapan />} />

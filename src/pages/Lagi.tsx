@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ChevronRight, Ellipsis, HandCoins, Lock, MessageSquareText, Settings, Smartphone, Sparkles, ScrollText, Trophy, CalendarRange, CircleDot } from 'lucide-react';
+import { Calculator, ChevronRight, Ellipsis, HandCoins, Lock, MessageSquareText, Settings, Smartphone, Sparkles, ScrollText, Trophy, CalendarRange, CircleDot } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { LogoPair } from '../components/Logos';
 
@@ -9,6 +9,7 @@ const ITEMS = [
   { to: '/ilmu/tasbih', t: 'Tasbih Digital', icon: CircleDot, c: ['#86efac', '#15803d'] },
   { to: '/waktu-solat', t: 'Jadual Waktu Solat Bulanan', icon: CalendarRange, c: ['#a5b4fc', '#3730a3'] },
   { to: '/infak', t: 'Jom Infak', icon: HandCoins, c: ['#fcd34d', '#a16207'] },
+  { to: '/zakat', t: 'Zakat — Panduan & Kalkulator (PPZ-MAIWP)', icon: Calculator, c: ['#fde68a', '#b45309'] },
   { to: '/aduan', t: 'Aduan & Cadangan', icon: MessageSquareText, c: ['#93c5fd', '#1d4ed8'] },
   { to: '/pencapaian', t: 'Pencapaian Saya', icon: Trophy, c: ['#c4b5fd', '#6d28d9'] },
   { to: '/tetapan', t: 'Tetapan Aplikasi', icon: Settings, c: ['#cbd5e1', '#334155'] },
