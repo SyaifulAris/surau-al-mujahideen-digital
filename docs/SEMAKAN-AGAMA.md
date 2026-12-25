@@ -38,6 +38,27 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 - 16 hukum mad (riwayat Hafs 'an 'Asim, toriq al-Syatibiyyah): takrif, cara kenal dalam mushaf, cara bacaan, kadar harakat, nota pengecualian dan penerangan setiap contoh.
 - Perlu disemak oleh guru Al-Quran bertauliah, terutamanya kadar harakat (mad jaiz munfasil 4/5, mad 'arid 2/4/6, huruf 'ain 4/6), pengecualian mad silah (25:69, 39:7) dan bacaan tashil bagi mad farqi / ءَآلْـَٔـٰنَ.
 
+### Surah Pilihan (`src/data/surahPilihan.ts`)
+- 15 surah/ayat lazim diamalkan (al-Fatihah, al-Baqarah, 2 ayat akhir al-Baqarah, 10 ayat akhir Ali ‘Imran, al-Kahfi, Yasin, as-Sajdah, ar-Rahman, al-Waqi‘ah, al-Mulk, al-Insan, al-A‘la, al-Kafirun, al-Ikhlas, al-Mu‘awwidzatain) dengan amalan (bila dibaca) dan kelebihan berserta nombor hadis.
+- Setiap kelebihan dilabel **status**: al-Quran / sahih / hasan / **dhaif** / pandangan ulama. Semak terutama: kelebihan **Yasin** dan **al-Waqi‘ah** (dilabel dhaif dengan nota bahawa ulama membenarkan beramal dengan hadis dhaif untuk fadha’il), ar-Rahman (riwayat al-Tirmizi 3291), al-Mulk (al-Tirmizi 2891, hasan).
+
+### Doa Pilihan (`src/data/doaPilihan.ts`, `src/data/hisn-doa.json`)
+- 9 kategori: selepas solat, surau & azan, tandas & wuduk, rumah & perjalanan, majlis & ukhuwah, awal & akhir tahun, kesusahan & sakit, puasa & hujan, untuk si mati.
+- Teks Arab doa hadis diambil daripada **Hisnul Muslim** (hisnmuslim.com) dan halaman Pejabat Mufti WP; transliterasi rumi & terjemahan Melayu ditulis untuk aplikasi ini — **perlu disemak**.
+- Doa yang **disusun ulama** (bukan lafaz hadis) dilabel "Susunan ulama": **Doa Rabitah** (al-Ma’thurat, Hasan al-Banna), **Doa Akhir Tahun & Awal Tahun** (amalan Nusantara; teks merujuk NU Online/Maslakul Akhyar). Semak ejaan baris kedua-dua doa ini dan nota bahawa ia tidak warid daripada Nabi ﷺ.
+- Doa ketika hujan dan berbuka puasa (“Dhahaba al-ẓama’…” — Abu Dawud 2357). Doa qunut (Abu Dawud 1425) dimuatkan dalam halaman Solat Witir.
+
+### Bacaan Tahlil (`src/data/tahlil.ts`, `src/data/ilmu-ayat.json`)
+- 27 langkah mengikut susunan tahlil lazim di Nusantara (Majmu‘ Syarif / NU Online): al-Fatihah, 3 Qul + tahlil-takbir, awal al-Baqarah, 2:163, Ayat al-Kursi, 2:284–286, *irhamna* ×7, Hud 73, al-Ahzab 33 & 56, selawat, *hasbunallah*, istighfar, *lā ilāha illallāh* ×100, syahadah, tasbih, al-Fatihah, dan **doa arwah** (teks NU tahlil ringkas, ejaan dibetulkan).
+- Teks ayat al-Quran: Rasm Uthmani daripada Quran.com (terjemahan Basmeih); ayat yang dibaca sebahagian (Hud 73, al-Ahzab 33, Ali ‘Imran 173, al-Anfal 40, al-Baqarah 201) ditanda "sebahagian".
+- **Perlu disemak imam surau**: susunan & bilangan ulangan supaya sama dengan amalan surau, dan doa arwah (boleh digantikan dengan teks yang diguna imam).
+
+### Solat Sunat Pilihan (`src/data/solatSunat.ts`)
+- 14 solat: tahiyyatul masjid, rawatib, dhuha, tahajjud, witir, taubat, hajat, istikharah, tasbih, gerhana (kusuf/khusuf), tarawih, hari raya, istisqa’, sunat wuduk — setiap satu dengan hukum, waktu, bilangan rakaat, lafaz niat (rumi + maksud), langkah, doa, dalil dan rujukan.
+- Rujukan utama: **Panduan Qiamullail JAKIM** (tahajjud, hajat, taubat, tasbih, witir), **Panduan Solat Tarawih JAKIM**, Pejabat Mufti WP (dhuha, istikharah, hajat, tasbih, gerhana, hari raya, waktu larangan, lafaz niat).
+- Ditanda **khilaf/dhaif**: hadis solat hajat (Ibn Majah 1384) dan solat tasbih (riwayat Abu Dawud, Ibn Majah & al-Tirmizi — dinilai hasan oleh sebahagian ulama, dhaif oleh yang lain; dilabel dhaif dengan nota khilaf); lafaz niat (sunat menurut mazhab Syafie).
+- Sengaja **tidak dimasukkan** kerana tiada sumber muktamad yang disemak: doa dhuha versi panjang, solat awwabin, senarai tawassul wali dalam tahlil.
+
 ## C. Tidak dijana oleh aplikasi
 - Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).
 - Fatwa (aplikasi hanya memaut ke Pejabat Mufti WP; tiada jawapan hukum dijana automatik).

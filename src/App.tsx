@@ -18,6 +18,11 @@ const Fiqh = L(() => import('./pages/Fiqh'));
 const Hadis40 = L(() => import('./pages/Hadis40'));
 const HadisDetail = L(() => import('./pages/HadisDetail'));
 const ZikirDoa = L(() => import('./pages/ZikirDoa'));
+const SurahPilihan = L(() => import('./pages/SurahPilihan'));
+const DoaPilihan = L(() => import('./pages/DoaPilihan'));
+const Tahlil = L(() => import('./pages/Tahlil'));
+const SolatSunat = L(() => import('./pages/SolatSunat'));
+const SolatSunatDetail = L(() => import('./pages/SolatSunatDetail'));
 const Tasbih = L(() => import('./pages/Tasbih'));
 const Permainan = L(() => import('./pages/Permainan'));
 const Pencapaian = L(() => import('./pages/Pencapaian'));
@@ -70,6 +75,11 @@ export default function App() {
                   <Route path="ilmu/hadis-40" element={<Hadis40 />} />
                   <Route path="ilmu/hadis-40/:no" element={<HadisDetail />} />
                   <Route path="ilmu/zikir-doa" element={<ZikirDoa />} />
+                  <Route path="ilmu/surah-pilihan" element={<SurahPilihan />} />
+                  <Route path="ilmu/doa-pilihan" element={<DoaPilihan />} />
+                  <Route path="ilmu/tahlil" element={<Tahlil />} />
+                  <Route path="ilmu/solat-sunat" element={<SolatSunat />} />
+                  <Route path="ilmu/solat-sunat/:id" element={<SolatSunatDetail />} />
                   <Route path="ilmu/tasbih" element={<Tasbih />} />
                   <Route path="ilmu/quran" element={<Quran />} />
                   <Route path="ilmu/quran/ayat/:id" element={<QuranAyat />} />

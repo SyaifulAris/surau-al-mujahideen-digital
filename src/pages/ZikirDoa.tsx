@@ -32,6 +32,14 @@ export default function ZikirDoa() {
           </Link>
         }
       />
+      <div className="mb-3 grid grid-cols-2 gap-2">
+        <Link to="/ilmu/doa-pilihan" className="clay tilt press flex items-center gap-2 p-3! text-sm font-extrabold text-pink-700 dark:text-pink-200">
+          🤲 Doa Pilihan →
+        </Link>
+        <Link to="/ilmu/tahlil" className="clay tilt press flex items-center gap-2 p-3! text-sm font-extrabold text-indigo-700 dark:text-indigo-200">
+          📜 Bacaan Tahlil →
+        </Link>
+      </div>
       <div className="scrollbar-none -mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1">
         {KATEGORI_ZIKIR.map((k) => (
           <button key={k} onClick={() => setCat(k)} className={cx('btn3d sm shrink-0', cat !== k && 'ghost')}>

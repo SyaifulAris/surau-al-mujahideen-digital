@@ -30,6 +30,16 @@ export default function Quran() {
         <p className="text-2xl font-extrabold text-gold-200">Iqra’ — Bacalah!</p>
         <p className="mt-1 text-sm text-white/85">Ringkasan setiap surah, al-Quran lengkap dengan terjemahan bahasa Melayu dan bacaan Syeikh Al-Husary, serta ayat-ayat pilihan berserta tazkirah ringkas.</p>
       </div>
+      <Link to="/ilmu/surah-pilihan" className="clay tilt press mb-4 flex items-center gap-3 p-3.5!">
+        <span className="text-2xl" aria-hidden>
+          📗
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-extrabold text-navy-700 dark:text-white">Surah Pilihan</span>
+          <span className="block text-sm text-navy-500 dark:text-navy-100">Al-Kahfi, Yasin, as-Sajdah, ar-Rahman, al-Mulk — amalan & kelebihan</span>
+        </span>
+        <ChevronRight size={18} className="shrink-0 text-navy-300" />
+      </Link>
 
       {terakhir && tSurah && (
         <Link to={`/ilmu/quran/${terakhir.surah}?ayat=${terakhir.ayat}`} className="clay tilt press mb-4 flex items-center gap-3 bg-gold-50! p-4! dark:bg-navy-700!">

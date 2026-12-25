@@ -1,17 +1,21 @@
 import { Link } from 'react-router-dom';
-import { BookAudio, BookMarked, BookOpenText, BookOpen, Clapperboard, Landmark, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
+import { BookAudio, BookHeart, BookMarked, BookOpenText, BookOpen, Clapperboard, HandHeart, Landmark, MoonStar, NotebookText, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { Mascot } from '../components/Illustrations';
 
 const ITEMS = [
   { to: '/ilmu/panduan-solat', t: 'Panduan Solat', d: 'Asas, berjemaah & permasalahan harian', icon: Landmark, c: ['#6ee7b7', '#145a46'] },
+  { to: '/ilmu/solat-sunat', t: 'Solat Sunat Pilihan', d: 'Tatacara 14 solat sunat — tahajjud, taubat, hajat, tasbih, gerhana…', icon: MoonStar, c: ['#a5b4fc', '#4338ca'] },
   { to: '/ilmu/bacaan-solat', t: 'Maksud Bacaan Solat', d: 'Arab, rumi & terjemahan ayat demi ayat', icon: BookMarked, c: ['#7dd3fc', '#0369a1'] },
   { to: '/ilmu/quran', t: 'Al-Quran & Tazkirah', d: 'Ringkasan 114 surah, al-Quran lengkap + terjemahan Melayu, ayat pilihan & tazkirah', icon: BookOpenText, c: ['#6ee7b7', '#145a46'] },
+  { to: '/ilmu/surah-pilihan', t: 'Surah Pilihan', d: 'Al-Kahfi, Yasin, as-Sajdah, ar-Rahman, al-Mulk… amalan & kelebihan', icon: BookHeart, c: ['#6ee7b7', '#0f766e'] },
   { to: '/ilmu/tajwid', t: 'Tajwid: Hukum Mad', d: '16 hukum mad, contoh ayat, audio bacaan & kuiz', icon: BookAudio, c: ['#5eead4', '#0f766e'] },
   { to: '/ilmu/fiqh', t: 'Fiqh Harian', d: 'Carian soalan & artikel Mufti WP', icon: Scale, c: ['#a5b4fc', '#4338ca'] },
   { to: '/ilmu/fiqh#video', t: 'Video Ilmu', d: 'Saluran rasmi Jabatan Mufti WP', icon: Clapperboard, c: ['#fca5a5', '#b91c1c'] },
   { to: '/ilmu/hadis-40', t: 'Hadis 40 Imam Nawawi', d: '42 hadis dengan pengajaran & kuiz', icon: ScrollText, c: ['#fde68a', '#b45309'] },
   { to: '/ilmu/zikir-doa', t: 'Zikir & Doa', d: '17 kategori zikir dan doa harian', icon: Sparkles, c: ['#f9a8d4', '#be185d'] },
+  { to: '/ilmu/doa-pilihan', t: 'Doa Pilihan', d: 'Selepas solat, rabitah, masuk/keluar surau & tandas, awal/akhir tahun…', icon: HandHeart, c: ['#f9a8d4', '#9d174d'] },
+  { to: '/ilmu/tahlil', t: 'Bacaan Tahlil', d: 'Tahlil lengkap & doa arwah, mod bacaan dan pengira', icon: NotebookText, c: ['#c4b5fd', '#6d28d9'] },
   { to: '/ilmu/tasbih', t: 'Tasbih Digital', d: 'Pengira zikir 33 / 100 / tersuai', icon: CircleDot, c: ['#86efac', '#15803d'] }
 ];
 
