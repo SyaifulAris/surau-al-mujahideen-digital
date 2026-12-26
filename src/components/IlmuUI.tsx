@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Copy, RotateCcw } from 'lucide-react';
+import { useState, type ReactNode } from 'react';
+import { Copy, PlayCircle, RotateCcw } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { Arabic } from './ui';
 import { useToast } from './Feedback';
 import { useSettings } from '../hooks/useSettings';
@@ -8,6 +9,8 @@ import { cx, vibrate } from '../utils/misc';
 import { angkaArab } from './QuranUI';
 import { LABEL_STATUS, type StatusDalil } from '../data/doaPilihan';
 import type { Ayat } from '../data/tahlil';
+import type { Dalil, Item } from '../data/puasa';
+import type { Niat } from '../data/solatSunat';
 
 const WARNA_STATUS: Record<StatusDalil, string> = {
   quran: 'bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-100',
@@ -99,5 +102,103 @@ export function PengiraUlang({ jumlah, label }: { jumlah: number; label?: string
       )}
       {label && <span className="text-xs text-navy-400 dark:text-navy-200">{label}</span>}
     </div>
+  );
+}
+
+/* ───────── komponen bab ilmu (Puasa, Qurban & Haji) ───────── */
+export function Tajuk({ children }: { children: ReactNode }) {
+  return <h2 className="mb-2 mt-6 text-lg font-extrabold text-navy-700 first:mt-0 dark:text-white">{children}</h2>;
+}
+
+export function SenaraiDalil({ dalil }: { dalil: Dalil[] }) {
+  return (
+    <ul className="mt-2 space-y-2">
+      {dalil.map((d) => (
+        <li key={d.teks} className="rounded-2xl bg-ivory p-3 dark:bg-navy-800">
+          <div className="mb-1">
+            <StatusPill s={d.status} />
+          </div>
+          <p className="text-sm leading-relaxed text-navy-700 dark:text-navy-50">{d.teks}</p>
+          <p className="mt-1 text-xs font-semibold text-navy-400 dark:text-navy-200">📚 {d.sumber}</p>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function SenaraiItem({ items, lg = 2 }: { items: Item[]; lg?: 1 | 2 }) {
+  return (
+    <div className={cx('grid gap-3', lg === 2 && 'lg:grid-cols-2')}>
+      {items.map((it) => (
+        <article key={it.t} className="clay p-4 animate-fade-up">
+          <div className="flex items-start gap-3">
+            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold-50 text-2xl dark:bg-navy-700" aria-hidden>
+              {it.e}
+            </span>
+            <div className="min-w-0 flex-1">
+              <h3 className="font-extrabold text-navy-700 dark:text-white">{it.t}</h3>
+              <p className="text-sm leading-relaxed text-navy-600 dark:text-navy-100">{it.d}</p>
+            </div>
+          </div>
+          {it.dalil && <SenaraiDalil dalil={it.dalil} />}
+        </article>
+      ))}
+    </div>
+  );
+}
+
+export function Senarai({ items, tanda = '•', className }: { items: string[]; tanda?: string; className?: string }) {
+  return (
+    <ul className={cx('space-y-1.5 text-[0.95rem] leading-relaxed text-navy-700 dark:text-navy-50', className)}>
+      {items.map((x, i) => (
+        <li key={x} className="flex gap-2">
+          <span className="shrink-0 font-extrabold text-brand-600 dark:text-gold-300">{tanda === '#' ? `${i + 1}.` : tanda}</span>
+          <span>{x}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function NiatKad({ niat }: { niat: Niat[] }) {
+  const { settings } = useSettings();
+  return (
+    <div className="grid gap-3 lg:grid-cols-2">
+      {niat.map((n) => (
+        <article key={n.ar} className="clay p-4">
+          {n.label && <p className="mb-1 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-gold-300">{n.label}</p>}
+          <Arabic size="text-2xl sm:text-3xl" className="leading-[2.1]">
+            {n.ar}
+          </Arabic>
+          {settings.showRumi && <p className="mt-1 text-sm italic text-brand-700 dark:text-brand-200">{n.rumi}</p>}
+          <p className="mt-1 text-[0.95rem] text-navy-600 dark:text-navy-50">“{n.ms}”</p>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** Kad ayat al-Quran dengan terjemahan, tazkirah & pautan dengar */
+export function AyatKad({ tajuk, rujukan, ayat, tazkirah, surah, mula }: { tajuk: string; rujukan: string; ayat: Ayat[]; tazkirah: string; surah: number; mula: number }) {
+  return (
+    <article className="clay p-4 animate-fade-up">
+      <div className="mb-2 flex flex-wrap items-center gap-2">
+        <h3 className="mr-auto font-extrabold text-navy-700 dark:text-white">{tajuk}</h3>
+        <span className="chip bg-brand-100 text-brand-800 dark:bg-brand-900/50 dark:text-brand-100">📖 {rujukan}</span>
+      </div>
+      <AyatArab ayat={ayat} />
+      <div className="mt-2 space-y-1 text-sm leading-relaxed text-navy-600 dark:text-navy-100">
+        {ayat.map((x) => (
+          <p key={x.n}>
+            <span className="font-bold text-gold-700 dark:text-gold-200">({x.n}) </span>
+            {x.ms}
+          </p>
+        ))}
+      </div>
+      <p className="mt-3 rounded-2xl bg-gold-50 p-3 text-sm leading-relaxed text-navy-700 dark:bg-navy-800 dark:text-navy-50">💡 {tazkirah}</p>
+      <Link to={`/ilmu/quran/${surah}?ayat=${mula}`} className="btn3d ghost sm mt-3">
+        <PlayCircle size={16} /> Baca & dengar dalam al-Quran
+      </Link>
+    </article>
   );
 }

@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Calculator, ChevronLeft, ChevronRight, ExternalLink, Moon, PlayCircle } from 'lucide-react';
 import { Arabic, PageHeader, ReviewBadge } from '../components/ui';
-import { AyatArab, DoaKad, StatusPill } from '../components/IlmuUI';
+import { AyatArab, DoaKad, NiatKad, Senarai, SenaraiDalil, SenaraiItem, Tajuk } from '../components/IlmuUI';
 import { useSettings } from '../hooks/useSettings';
 import { cx } from '../utils/misc';
-import type { Niat } from '../data/solatSunat';
 import {
   AMALAN_RAMADAN,
   AYAT_PUASA,
@@ -45,8 +44,6 @@ import {
   TIDAK_BATAL,
   WITIR_SERUAN,
   ayatPuasa,
-  type Dalil,
-  type Item,
   type Seruan,
   type TabPuasa
 } from '../data/puasa';
@@ -106,79 +103,6 @@ export default function Puasa() {
         })()}
       </div>
       <p className="mt-2 text-xs text-navy-400">{NOTA_PUASA}</p>
-    </div>
-  );
-}
-
-/* ───────── komponen kecil ───────── */
-function Tajuk({ children }: { children: ReactNode }) {
-  return <h2 className="mb-2 mt-6 text-lg font-extrabold text-navy-700 first:mt-0 dark:text-white">{children}</h2>;
-}
-
-function SenaraiDalil({ dalil }: { dalil: Dalil[] }) {
-  return (
-    <ul className="mt-2 space-y-2">
-      {dalil.map((d) => (
-        <li key={d.teks} className="rounded-2xl bg-ivory p-3 dark:bg-navy-800">
-          <div className="mb-1">
-            <StatusPill s={d.status} />
-          </div>
-          <p className="text-sm leading-relaxed text-navy-700 dark:text-navy-50">{d.teks}</p>
-          <p className="mt-1 text-xs font-semibold text-navy-400 dark:text-navy-200">📚 {d.sumber}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function SenaraiItem({ items, lg = 2 }: { items: Item[]; lg?: 1 | 2 }) {
-  return (
-    <div className={cx('grid gap-3', lg === 2 && 'lg:grid-cols-2')}>
-      {items.map((it) => (
-        <article key={it.t} className="clay p-4 animate-fade-up">
-          <div className="flex items-start gap-3">
-            <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-gold-50 text-2xl dark:bg-navy-700" aria-hidden>
-              {it.e}
-            </span>
-            <div className="min-w-0 flex-1">
-              <h3 className="font-extrabold text-navy-700 dark:text-white">{it.t}</h3>
-              <p className="text-sm leading-relaxed text-navy-600 dark:text-navy-100">{it.d}</p>
-            </div>
-          </div>
-          {it.dalil && <SenaraiDalil dalil={it.dalil} />}
-        </article>
-      ))}
-    </div>
-  );
-}
-
-function Senarai({ items, tanda = '•', className }: { items: string[]; tanda?: string; className?: string }) {
-  return (
-    <ul className={cx('space-y-1.5 text-[0.95rem] leading-relaxed text-navy-700 dark:text-navy-50', className)}>
-      {items.map((x, i) => (
-        <li key={x} className="flex gap-2">
-          <span className="shrink-0 font-extrabold text-brand-600 dark:text-gold-300">{tanda === '#' ? `${i + 1}.` : tanda}</span>
-          <span>{x}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function NiatKad({ niat }: { niat: Niat[] }) {
-  const { settings } = useSettings();
-  return (
-    <div className="grid gap-3 lg:grid-cols-2">
-      {niat.map((n) => (
-        <article key={n.ar} className="clay p-4">
-          {n.label && <p className="mb-1 text-xs font-extrabold uppercase tracking-wide text-brand-700 dark:text-gold-300">{n.label}</p>}
-          <Arabic size="text-2xl sm:text-3xl" className="leading-[2.1]">
-            {n.ar}
-          </Arabic>
-          {settings.showRumi && <p className="mt-1 text-sm italic text-brand-700 dark:text-brand-200">{n.rumi}</p>}
-          <p className="mt-1 text-[0.95rem] text-navy-600 dark:text-navy-50">“{n.ms}”</p>
-        </article>
-      ))}
     </div>
   );
 }

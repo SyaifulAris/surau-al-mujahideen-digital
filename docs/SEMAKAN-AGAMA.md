@@ -67,6 +67,13 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 - **Kelebihan & amalan**: hadis sahih/hasan sahaja dengan nombor hadis.
 - **Tarawih (amalan Malaysia)**: bacaan bilal sebelum mula, selepas setiap 2 rakaat (set “Faḍlan minallāh” / “Subḥānal-malikil-ma‘būd”), doa imam selepas setiap 4 rakaat, sebutan Khulafa’ al-Rasyidin, seruan witir, **Doa Kamilin**, tahlil dan doa selepas witir — **disalin daripada teks bergambar Panduan Solat Sunat Tarawih JAKIM (cetakan 2009), perlu disemak imam/bilal surau**. Dalam Doa Kamilin, cetakan JAKIM tertulis “fī hādhihil-lailah…”; aplikasi menggunakan lafaz lazim “fī hādhasy-syahrisy-syarīfil-mubārak”.
 
+### Qurban, Haji & Zulhijjah (`src/data/qurban.ts`, `qurban-ayat.json`, `qurban-doa.json`)
+- **Zulhijjah**: bulan haram (at-Taubah 36; al-Bukhari 3197), kelebihan 10 hari (al-Bukhari 969; Ibn Hibban 3853), hari Arafah (Muslim 1162, 1348), hari al-Nahr (Abu Dawud 1765), hari Tasyriq (Muslim 1141); amalan 10 hari (Ahmad 5446 — dilabel hasan; puasa 1–9 Zulhijjah Abu Dawud 2437 — dilabel hasan); puasa Arafah ikut tarikh Malaysia (Mufti WP #61); nota hadis palsu fadhilat harian (Irsyad al-Hadith #401).
+- **Takbir raya**: lafaz lazim mazhab Syafie — **semak** dengan lafaz yang dibaca di surau. Waktu takbir mursal/muqayyad mengikut al-Fiqh al-Manhaji.
+- **Qurban**: hukum (sunat muakkad & kifayah — Mufti WP #23, #39, #49), umur haiwan (al-Kafi #1357; al-Fiqh al-Manhaji), 7 bahagian (Muslim 1318), 4 kecacatan (Abu Dawud 2802), waktu (Mufti WP #15, #91), larangan kuku/rambut (Muslim 1977; #66), wakalah (#14), agihan (#23, #27), larangan jual/upah (al-Bukhari 1717; Muslim 1317). Hadis kelebihan korban al-Tirmizi 1493 dilabel **daif**. Contoh lafaz niat & akad wakalah dalam bahasa Melayu ditulis untuk aplikasi — **perlu disemak**.
+- **Haji & umrah**: rukun & wajib haji mengikut Nota KAH Tabung Haji 1446H; jenis haji; perjalanan 8–13 Zulhijjah (ringkasan umum); talbiyah, doa Rukun Yamani & doa Arafah (Hisnul Muslim).
+- **Platform qurban**: senarai penyedia (TH, Maybank Islamic MyQurban, Bank Rakyat Tabung Qurban, Agrobank Agro Korban-i, EZ Qurban, QurbanAid, IKHLAS, MyQurbani) disemak 26 Disember 2026 daripada laman rasmi & laporan media — **bukan pengesahan atau saranan surau**; harga/tarikh tutup berubah setiap tahun dan perlu dikemas kini menjelang Zulhijjah.
+
 ## C. Tidak dijana oleh aplikasi
 - Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).
 - Fatwa (aplikasi hanya memaut ke Pejabat Mufti WP; tiada jawapan hukum dijana automatik).

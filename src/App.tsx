@@ -24,6 +24,7 @@ const Tahlil = L(() => import('./pages/Tahlil'));
 const SolatSunat = L(() => import('./pages/SolatSunat'));
 const SolatSunatDetail = L(() => import('./pages/SolatSunatDetail'));
 const Puasa = L(() => import('./pages/Puasa'));
+const QurbanHaji = L(() => import('./pages/QurbanHaji'));
 const Tasbih = L(() => import('./pages/Tasbih'));
 const Permainan = L(() => import('./pages/Permainan'));
 const Pencapaian = L(() => import('./pages/Pencapaian'));
@@ -83,6 +84,7 @@ export default function App() {
                   <Route path="ilmu/solat-sunat" element={<SolatSunat />} />
                   <Route path="ilmu/solat-sunat/:id" element={<SolatSunatDetail />} />
                   <Route path="ilmu/puasa" element={<Puasa />} />
+                  <Route path="ilmu/qurban-haji" element={<QurbanHaji />} />
                   <Route path="ilmu/tasbih" element={<Tasbih />} />
                   <Route path="ilmu/quran" element={<Quran />} />
                   <Route path="ilmu/quran/ayat/:id" element={<QuranAyat />} />
