@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
-import { BookAudio, Calculator, Moon, Tent, BookHeart, BookMarked, BookOpenText, BookOpen, Clapperboard, HandHeart, Landmark, MoonStar, NotebookText, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
+import { CalendarHeart, Compass, BookAudio, Calculator, Moon, Tent, BookHeart, BookMarked, BookOpenText, BookOpen, Clapperboard, HandHeart, Landmark, MoonStar, NotebookText, Scale, ScrollText, Sparkles, CircleDot } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { Mascot } from '../components/Illustrations';
 
 const ITEMS = [
   { to: '/ilmu/panduan-solat', t: 'Panduan Solat', d: 'Asas, berjemaah & permasalahan harian', icon: Landmark, c: ['#6ee7b7', '#145a46'] },
   { to: '/ilmu/puasa', t: 'Puasa & Ramadan', d: 'Sejarah, ayat, niat, sunat, kelebihan, amalan, tarawih & doa selepas tarawih', icon: Moon, c: ['#fde68a', '#1e3a5f'] },
+  { to: '/tarikh-penting', t: 'Tarikh Penting Islam', d: 'Countdown Israk Mikraj, Nisfu Syaaban, 1 Ramadan, Nuzul al-Quran, hari raya, Maal Hijrah & lain-lain', icon: CalendarHeart, c: ['#c4b5fd', '#6d28d9'] },
+  { to: '/kiblat', t: 'Arah Kiblat', d: 'Kompas kiblat dengan GPS, kiraan darjah & semakan Istiwa A‘zam', icon: Compass, c: ['#fde68a', '#9a3412'] },
   { to: '/ilmu/qurban-haji', t: 'Qurban, Haji & Zulhijjah', d: 'Kelebihan 10 awal Zulhijjah, haiwan korban, rukun haji & umrah, platform korban & bank', icon: Tent, c: ['#fcd34d', '#7c2d12'] },
   { to: '/ilmu/solat-sunat', t: 'Solat Sunat Pilihan', d: 'Tatacara 14 solat sunat — tahajjud, taubat, hajat, tasbih, gerhana…', icon: MoonStar, c: ['#a5b4fc', '#4338ca'] },
   { to: '/ilmu/bacaan-solat', t: 'Maksud Bacaan Solat', d: 'Arab, rumi & terjemahan ayat demi ayat', icon: BookMarked, c: ['#7dd3fc', '#0369a1'] },

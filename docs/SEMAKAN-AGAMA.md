@@ -74,6 +74,12 @@ Semua kandungan agama terbina dalam aplikasi dilabel **"Menunggu semakan"** sehi
 - **Haji & umrah**: rukun & wajib haji mengikut Nota KAH Tabung Haji 1446H; jenis haji; perjalanan 8–13 Zulhijjah (ringkasan umum); talbiyah, doa Rukun Yamani & doa Arafah (Hisnul Muslim).
 - **Platform qurban**: senarai penyedia (TH, Maybank Islamic MyQurban, Bank Rakyat Tabung Qurban, Agrobank Agro Korban-i, EZ Qurban, QurbanAid, IKHLAS, MyQurbani) disemak 26 Disember 2026 daripada laman rasmi & laporan media — **bukan pengesahan atau saranan surau**; harga/tarikh tutup berubah setiap tahun dan perlu dikemas kini menjelang Zulhijjah.
 
+### Tarikh Penting Islam & Arah Kiblat (`src/data/tarikhPenting.ts`, `src/data/takwimHijri.ts`, `src/utils/kiblat.ts`)
+- Tarikh Masihi dikira daripada takwim Hijrah JAKIM e-Solat (WLY01); 2026–2027 disemak sama dengan e-Solat dan jadual cuti umum 2027. Skrip `scripts/fetch-takwim-hijri.mjs` mengemas kini data setiap minggu. Di luar julat data, tarikh ditanda "anggaran".
+- Ringkasan & amalan setiap peristiwa (Maal Hijrah, ‘Asyura, Maulidur Rasul, Awal Rejab, Israk & Mikraj, Nisfu Syaaban, Ramadan, Nuzul al-Quran, 10 malam akhir, Aidilfitri, 10 Zulhijjah, Arafah, Aidiladha) — draf pembangun; dalil diberi nombor riwayat dan rujukan Mufti WP (al-Kafi #728, #731; Irsyad al-Hadith #3, #70; Bayan Linnas #80). **Semak:** status hasan bagi hadis Nisfu Syaaban (Ibn Majah 1390, al-Nasa’i 2357) dan pemilihan pendapat tarikh Israk Mikraj/Maulid/Nuzul.
+- Istiwa A‘zam: 28 Mei & 16 Julai (27 Mei & 15 Julai tahun lompat), masa anggaran ikut pengumuman JAKIM 2026 — kemas kini masa tepat setiap tahun.
+- Arah kiblat dikira dengan formula azimut bulatan agung ke Kaabah (21.4225° U, 39.8262° T); semakan: Ipoh 291°54′ (sama dengan Jabatan Mufti Perak), KL ≈ 292.5°. Aplikasi menasihati pengguna supaya tidak mengubah kiblat masjid/surau berdasarkan aplikasi.
+
 ## C. Tidak dijana oleh aplikasi
 - Waktu solat (diambil terus daripada JAKIM e-Solat; tiada pengiraan sendiri).
 - Fatwa (aplikasi hanya memaut ke Pejabat Mufti WP; tiada jawapan hukum dijana automatik).

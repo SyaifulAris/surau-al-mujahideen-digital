@@ -1,6 +1,6 @@
 import { Suspense, useEffect } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
-import { BookOpen, Ellipsis, Gamepad2, House, Landmark, Lock, Settings, Smartphone, HandCoins, MessageSquareText, ScrollText, Sparkles } from 'lucide-react';
+import { CalendarHeart, Compass, BookOpen, Ellipsis, Gamepad2, House, Landmark, Lock, Settings, Smartphone, HandCoins, MessageSquareText, ScrollText, Sparkles } from 'lucide-react';
 import { cx } from '../utils/misc';
 import { LogoSurau } from '../components/Logos';
 import { BadgePopup } from '../components/Feedback';
@@ -15,6 +15,8 @@ const NAV = [
 ];
 
 const EXTRA = [
+  { to: '/kiblat', label: 'Arah Kiblat', icon: Compass },
+  { to: '/tarikh-penting', label: 'Tarikh Penting Islam', icon: CalendarHeart },
   { to: '/ilmu/hadis-40', label: 'Hadis 40', icon: ScrollText },
   { to: '/ilmu/zikir-doa', label: 'Zikir & Doa', icon: Sparkles },
   { to: '/infak', label: 'Jom Infak', icon: HandCoins },

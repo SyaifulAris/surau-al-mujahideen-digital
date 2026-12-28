@@ -3,6 +3,7 @@ import { BookOpen, CalendarDays, Clapperboard, Gamepad2, HandCoins, Info, Landma
 import { LogoPair } from '../components/Logos';
 import { MosqueHero } from '../components/Illustrations';
 import { PrayerCard } from '../components/PrayerCard';
+import { KadPintasIslam } from '../components/HomeWidgets';
 import { HadithOfDay } from '../components/HadithOfDay';
 import { AnnouncementCard } from '../components/AnnouncementCard';
 import { DataStatus } from '../components/DataStatus';
@@ -81,6 +82,9 @@ export default function Home() {
 
       {/* B. Waktu solat */}
       <PrayerCard />
+
+      {/* B2. Tarikh penting Islam & arah kiblat */}
+      <KadPintasIslam />
 
       {/* F. Menu pintas */}
       <section aria-label="Menu pintas">

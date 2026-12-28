@@ -1,9 +1,11 @@
 import { Link } from 'react-router-dom';
-import { Calculator, ChevronRight, Ellipsis, HandCoins, Lock, MessageSquareText, Settings, Smartphone, Sparkles, ScrollText, Trophy, CalendarRange, CircleDot } from 'lucide-react';
+import { CalendarHeart, Compass, Calculator, ChevronRight, Ellipsis, HandCoins, Lock, MessageSquareText, Settings, Smartphone, Sparkles, ScrollText, Trophy, CalendarRange, CircleDot } from 'lucide-react';
 import { PageHeader } from '../components/ui';
 import { LogoPair } from '../components/Logos';
 
 const ITEMS = [
+  { to: '/kiblat', t: 'Arah Kiblat (Kompas)', icon: Compass, c: ['#fcd34d', '#7c2d12'] },
+  { to: '/tarikh-penting', t: 'Tarikh Penting Islam (Countdown)', icon: CalendarHeart, c: ['#c4b5fd', '#6d28d9'] },
   { to: '/ilmu/hadis-40', t: 'Hadis 40', icon: ScrollText, c: ['#fde68a', '#b45309'] },
   { to: '/ilmu/zikir-doa', t: 'Zikir & Doa', icon: Sparkles, c: ['#f9a8d4', '#be185d'] },
   { to: '/ilmu/tasbih', t: 'Tasbih Digital', icon: CircleDot, c: ['#86efac', '#15803d'] },
