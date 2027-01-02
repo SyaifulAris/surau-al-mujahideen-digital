@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlarmClock, CalendarRange, RefreshCw, Sunrise, TriangleAlert, Sun, CloudSun, Sunset, MoonStar, Moon } from 'lucide-react';
+import { AlarmClock, BellRing, CalendarRange, RefreshCw, Sunrise, TriangleAlert, Sun, CloudSun, Sunset, MoonStar, Moon } from 'lucide-react';
 import { usePrayerData, usePrayerToday } from '../hooks/usePrayerTimes';
 import { PRAYERS, ZONE_LABEL, type PrayerKey } from '../services/prayerTimes';
 import { countdown, format12, formatISO } from '../utils/date';
@@ -91,6 +91,9 @@ export function PrayerCard() {
             <button onClick={() => refresh(true)} className="btn3d ghost sm" aria-label="Muat semula waktu solat">
               <RefreshCw size={16} className={loading ? 'animate-spin' : ''} />
             </button>
+            <Link to="/waktu-solat" className="btn3d ghost sm" aria-label="Notifikasi waktu solat" title="Notifikasi waktu solat">
+              <BellRing size={16} />
+            </Link>
             <Link to="/waktu-solat" className="btn3d sm">
               <CalendarRange size={16} /> Bulanan
             </Link>

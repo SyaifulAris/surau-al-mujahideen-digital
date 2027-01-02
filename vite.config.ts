@@ -39,6 +39,7 @@ export default defineConfig(({ command, mode, isPreview }) => {
           ]
         },
         workbox: {
+          importScripts: ['sw-push.js'],
           globPatterns: ['**/*.{js,css,html,png,svg,jpg,woff2,json}'],
           globIgnores: ['**/videos/**', '**/images/aktiviti/**', '**/*vietnamese*', '**/404.html'],
           maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,

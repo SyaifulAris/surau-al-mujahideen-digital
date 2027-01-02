@@ -1,0 +1,32 @@
+﻿SURAU AL-MUJAHIDEEN - PERINGATAN WAKTU SOLAT KE WHATSAPP (separuh automatik)
+==========================================================================
+
+APA YANG BERLAKU
+Tepat masuk waktu Subuh, Zohor, Asar, Maghrib dan Isyak (zon Kuala Lumpur, ikut JAKIM):
+  1. WhatsApp di laptop dibuka dengan mesej siap ditaip.
+  2. Anda pilih group "Surau Al-Mujahideen" dan tekan Hantar.
+  3. Mesej yang sama juga disalin - jika perlu, buka group dan tekan Ctrl+V, kemudian Enter.
+  4. Notifikasi Windows muncul di penjuru skrin (klik "Buka WhatsApp" untuk buka semula).
+Tiada mesej dihantar tanpa anda tekan Hantar sendiri.
+
+CARA PASANG (sekali sahaja)
+  1. Klik dua kali PASANG.bat
+  2. Klik dua kali UJI.bat untuk mencuba (mesej ujian bertanda [UJIAN] - jangan hantar ke group).
+
+SYARAT
+  - Laptop hidup, tidak "sleep", dan ada internet ketika waktu solat.
+  - Jika laptop baru dihidupkan lebih 15 minit selepas masuk waktu, waktu itu dilangkau.
+  - Pada hari Jumaat, waktu Zohor guna teks dalam mesej-jumaat.txt.
+
+UBAH TEKS MESEJ
+  Buka mesej.txt atau mesej-jumaat.txt dengan Notepad, ubah, dan Simpan.
+  {WAKTU} = nama waktu solat, {JAM} = masa (contoh 7:15 malam).
+  *teks* = tebal, _teks_ = condong dalam WhatsApp.
+
+HENTIKAN
+  Klik dua kali BUANG.bat
+
+FAIL LAIN (dicipta sendiri oleh program)
+  log.txt                 - rekod ringkas (untuk semakan jika ada masalah)
+  cache-waktu-solat.json  - simpanan jadual waktu solat (guna jika tiada internet)
+  telah-dipaparkan.txt    - waktu yang sudah dipaparkan hari ini

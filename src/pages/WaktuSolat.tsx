@@ -1,5 +1,6 @@
 import { CalendarRange, ExternalLink, Printer } from 'lucide-react';
 import { PageHeader } from '../components/ui';
+import { NotifikasiSolat } from '../components/NotifikasiSolat';
 import { usePrayerData } from '../hooks/usePrayerTimes';
 import { JAKIM_PAGE, PRAYERS, ZONE_LABEL } from '../services/prayerTimes';
 import { formatHijri, formatISO, formatTarikh, HARI, dowOf, klParts, todayKey } from '../utils/date';
@@ -16,6 +17,7 @@ export default function WaktuSolat() {
   return (
     <div>
       <PageHeader title="Jadual Waktu Solat" subtitle={`Zon ${ZONE_LABEL}`} icon={CalendarRange} c={['#a5b4fc', '#3730a3']} right={<button onClick={() => window.print()} className="btn3d ghost sm no-print" aria-label="Cetak"><Printer size={18} /></button>} />
+      <NotifikasiSolat className="no-print mb-4" />
       <div className="clay mb-4 p-4 text-sm text-navy-500 dark:text-navy-100">
         <p>
           Sumber: <b>{data?.source || '—'}</b>

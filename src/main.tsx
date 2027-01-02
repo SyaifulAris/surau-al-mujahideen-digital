@@ -21,6 +21,8 @@ registerSW({
     };
     setInterval(check, 20 * 60 * 1000);
     document.addEventListener('visibilitychange', () => document.visibilityState === 'visible' && check());
+    // Pastikan langganan notifikasi waktu solat di pelayan masih terkini
+    setTimeout(() => import('./services/notifikasi').then((m) => m.sinkron()).catch(() => undefined), 5000);
   }
 });
 

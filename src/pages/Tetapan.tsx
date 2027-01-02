@@ -1,5 +1,6 @@
 import { Moon, Settings, Sun, SunMoon, Type, Vibrate, Eye, Sparkles, Trash2, RefreshCw } from 'lucide-react';
 import { Card, PageHeader } from '../components/ui';
+import { NotifikasiSolat } from '../components/NotifikasiSolat';
 import { useSettings, type Theme } from '../hooks/useSettings';
 import { useProgress } from '../hooks/useProgress';
 import { useToast } from '../components/Feedback';
@@ -20,6 +21,7 @@ export default function Tetapan() {
     <div>
       <PageHeader title="Tetapan Aplikasi" icon={Settings} c={['#cbd5e1', '#334155']} />
       <div className="grid gap-4">
+        <NotifikasiSolat />
         <Card>
           <p className="mb-3 font-extrabold">Tema paparan</p>
           <div className="grid grid-cols-3 gap-2">
